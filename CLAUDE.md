@@ -1,15 +1,48 @@
 # blackberry-passport
 
-<!-- Project overview: one or two sentences on what this project is. -->
+Research and engineering project: bring a FOSS Unix environment to the
+BlackBerry Passport (SQW100-1) **software-only** — no soldering, no hardware
+modification. Victory condition is L2 (graphical, daily-drivable Linux atop
+QNX); cold-boot native kernel (L3) is a stretch goal. See `README.md`.
 
 ## Commands
 
-<!-- Build, test, lint, and run commands Claude should use. -->
+Documentation-only phase; no build system yet. Sprint 0 (see
+`docs/roadmap/plan.md`) will add a Makefile wrapping the device loop:
+
+- `make deploy` — push artifacts to the device (unsigned BAR via bb10root /
+  blackberry-deploy)
+- `make run` — launch on device
+- `make logs` — capture device logs for analysis
+
+Never run destructive flashes outside the documented downgrade test (Q4 in
+`docs/open-questions.md`) and only on the lab device.
 
 ## Architecture
 
-<!-- Key directories and how the pieces fit together. -->
+- `docs/research/` — verified facts, each claim with a source and confidence.
+- `docs/avenues/00-index.md` — catalogue of all 13 candidate approaches,
+  scored on three axes (manual effort, predicted success, AI automatability).
+- `docs/roadmap/plan.md` — sprint sequencing; the executable plan.
+- `docs/decisions/` — ADRs. Decisions are append-only; supersede, never edit.
+- `docs/open-questions.md` — ledger of unknowns with cheapest-resolution
+  tests and status (OPEN/TESTING/ANSWERED/WONTFIX).
+- `docs/journal/` — one dated entry per work session, newest at top.
+
+Main line is A1 (graft: hosted Linux userland + syscall bridge over the QNX
+kernel). Background probes: A2 (EDL), A3 (autoloaders/downgrade), A4 (SD
+scan). Reserves: A5 (signature fuzzing, continuous compute), A6 (updater
+pipeline), A8 (kexec), A9 (TrustZone).
 
 ## Conventions
 
-<!-- Code style, naming, and workflow rules not enforced by tooling. -->
+- Software-only constraint (ADR-0001) is absolute. Any approach requiring
+  hardware modification is rejected wherever it reappears.
+- Read-only first: no destructive device action until simulated or
+  corpus-proven; lab device only for risky work.
+- Every factual claim in `docs/research/` carries a source and confidence
+  level. Unsourced claims go to `docs/open-questions.md` instead.
+- Every result — positive or negative — gets a journal entry the same day.
+- ADRs are immutable once written; supersede with a new ADR referencing the
+  old one.
+- Canadian spelling.

@@ -1,0 +1,216 @@
+# Open Questions Ledger
+
+Each entry: question, why it matters, cheapest way to resolve, status.
+Statuses: OPEN / TESTING / ANSWERED / WONTFIX / DEFERRED (per ADR-0005).
+
+## Q1. Does bb10root work on the Passport specifically?
+
+Verified on 10.3.3.3216 on a Classic. Our device is the same firmware family.
+Why: everything downstream depends on root.
+Cheapest test: run it. Status: OPEN (Phase 0, step 2).
+
+## Q2. Can EDL mode be entered from software on BB10?
+
+Standard Qualcomm technique is software-set reboot reason from a root shell;
+untested on BB10/QNX. Alternative: USB key combos (still software-only — no
+disassembly). Battery-pull sequences are EXCLUDED: the Passport's battery is
+sealed, and opening the device would violate ADR-0001.
+Why: gates A2 entirely.
+Cheapest test: probe from rooted shell. Status: OPEN (Phase 0, step 10 gate).
+
+## Q3. Will the Passport's EDL accept a third-party MSM8974 firehose programmer?
+
+Superseded in scope by ADR-0005: A2 is identification-only (HWID, OEM PK
+hash). Aleph Security documents identical programmer hashes across OEMs on
+this SoC, which suggests those OEMs did NOT fuse their own key; BlackBerry
+very probably did. The PK hash from the handshake settles the question
+without uploading any programmer.
+Why: programmer acceptance is no longer the goal; identifying the fuse state
+is.
+Cheapest test: read-only Sahara handshake via bkerler/edl. Status: OPEN
+(Phase 0, conditional on Q2).
+
+## Q4. Does anti-theft downgrade enforcement survive offline?
+
+Beta-era announcements said anti-theft blocks 10.3.3 -> 10.3.2 downgrades;
+the enforcement mechanism's dependence on dead BlackBerry ID/activation
+servers is unknown.
+Why: gates the A3 downgrade test. Also a RISK: if enforcement survives and
+cannot be cleared, a downgrade could lock the device permanently.
+Cheapest test: one autoloader downgrade on the lab device — but deferred by
+ADR-0005 until a dedicated ADR covers anti-theft removal, a
+checksum-verified recovery autoloader for the exact variant, and a confirmed
+sacrificial lab device. Status: DEFERRED.
+
+## Q5. Is any part of the prototype-derived secure-boot bypass software-usable?
+
+The Android-on-Passport community holds prototype bootloaders/exploits;
+their published route to retail devices currently involves eMMC replacement
+but the exact software/hardware split is undocumented in our sources.
+Sharpened per the 2026-11-28 review, two specific sub-questions:
+(a) Are retail and prototype boot chains signed under the same root key?
+(b) Why does their retail route need an eMMC swap rather than a raw write —
+    is it because nobody had raw write access from root?
+Why: if (a) and (b) both resolve favourably, a software-only L3 route may
+exist via A16.
+Cheapest test: ask the community (Discord linked from the Helmbold video
+description); owner sends messages personally. Status: OPEN (Phase 0, step
+9; also feeds A16).
+
+## Q6. How far does QNX MAP_PHYS go for a bb10root-rooted process on 10.3.3?
+
+QNX docs say physical mapping = total compromise, but BB10 may layer extra
+checks (see Q19 on the kernel version and abilities question).
+Why: foundational for A8 (runtime takeover), and for read-only boot-chain
+dumping (Q13/A16).
+Cheapest test: map a known physical address read-only, verify contents.
+Status: OPEN (Phase 0, step 7).
+
+## Q7. Do any pre-QNX boot stages scan external storage?
+
+No evidence either way in our sources.
+Why: a signature-checkless boot medium would be total (A4).
+Cheapest test: instrument boot logs with prepared microSD. Status: DEFERRED
+with A4 (ADR-0005); revisit if A16 dumps show boot-stage code referencing
+external storage.
+
+## Q8. What can BB10 escreens actually DO (write surface)?
+
+Community generators prove access; functionality depth unaudited.
+Why: potential factory backdoor.
+Cheapest test: systematic enumeration on lab device. Status: DEFERRED with A7
+(ADR-0005).
+
+## Q9. Syscall fidelity limits of a custom bridge (A1d)?
+
+Which modern-userland expectations (glibc, futexes, TLS register ownership,
+/proc semantics) break first. ADR-0006 demoted the custom bridge to last
+resort; this question only matters if A1d is reached.
+Cheapest test: only reached in Phase 2. Status: DEFERRED (kept for A1d).
+
+## Q10. What exactly does the on-device OS-update verification pipeline do?
+
+Which processes verify, what they check, in what order, whether root can
+interpose.
+Why: gates A6 and A13.
+Cheapest test: binary recon on the 10.3.3 corpus from A3. Status: OPEN
+(reserve; see also Q15, which bounds its value).
+
+## Q11. How exactly does SW7FT's L1 work?
+
+The May 2025 video shows a script (`run_dune`) booting a Debian-based
+environment with root login, a network bridge ("bridging a TCP/IP adapter on
+the QNX side to the Linux image side"), and optional serial. The MECHANISM is
+never stated: full-system emulation (its own Linux kernel)? chroot?
+Something else? The baseline's phrase "incremental on proven L1" assumed we
+knew this. We do not (flagged by the 2026-11-28 review; verified against the
+transcript).
+Why: determines whether A14 is already proven, and which A1 mechanism has a
+working base. Possibly answerable by asking SW7FT directly (Discord, Patron
+community) before we reverse-engineer anything.
+Cheapest test: ask; else reproduce and inspect the image/scripts on our own
+device. Status: OPEN (Phase 0, step 3 — blocking for the A1 mechanism ADR).
+
+## Q12. Where do we get the BB10 NDK / QNX toolchain?
+
+BlackBerry developer downloads are gone or archived; the NDK (Momentics, and
+the native-packager/deploy CLI tools) is prerequisite for ALL A1 mechanisms
+(A14 needs a native host app; A15 needs cross/native compilation; A1b/A1c
+need both). Candidate sources: Internet Archive, BerryMuch's documented
+toolchain (GCC 4.6.3 per its README), BerryCore releases, QNX SDP evaluation
+archives, community mirrors.
+Why: gates Phase 0 step 4 and all of Phase 1.
+Cheapest test: search archives; ask BerryCore/BerryMuch maintainers.
+Status: OPEN (Phase 0, step 4).
+
+## Q13. Can root read the raw eMMC (partition table, boot-chain partitions)?
+
+Unverified that a bb10root shell can open the raw block device or map boot
+partitions read-only. READ ONLY — no writes (ADR-0005; any write is brick
+territory and needs its own ADR).
+Why: gates A16 (the L3 thread) and feeds Q5(b).
+Cheapest test: read-only block-device open and dump attempt from the root
+shell. Status: OPEN (Phase 0, step 7).
+
+## Q14. Does root survive a reboot, and how is it re-established?
+
+bb10root's persistence model (survives restart? needs a re-run at each boot?
+how long does re-exploitation take?) is undocumented in our sources.
+Why: an L2 environment that dies on reboot is not "daily-drivable"; the L2
+acceptance test assumes we can relaunch quickly.
+Cheapest test: reboot after rooting, observe. Status: OPEN (Phase 0, step 2).
+
+## Q15. Does the boot chain verify only boot/kernel images, or the whole OS
+filesystem?
+
+A13 (OEM impersonation: shipping modified-but-legitimately-flashed content)
+only works if the chain does NOT verify everything. Nothing in our sources
+establishes the verification scope.
+Why: bounds A13 and A6's value; irrelevant to L2 (which runs as an unsigned
+app), so purely an L3 question.
+Cheapest test: analyze the A3 corpus / A16 dumps. Status: OPEN (deferred
+with A13, ADR-0005).
+
+## Q16. Device inventory: how many Passports, which variants, which firmware?
+
+Owner's devices: count, hardware variant (SQW100-1/-3/-4), firmware builds,
+and whether a separate sacrificial lab device exists at all. The old plan
+assumed one; assumption unchecked.
+Why: all destructive-action policies (ADR-0005) require a designated lab
+device; variant determines which autoloaders/programmers apply.
+Cheapest test: owner inspects devices and reports. Status: OPEN (Phase 0,
+step 1 — owner action).
+
+## Q17. How did BB10's Android runtime load native Android libraries on QNX?
+
+If BlackBerry's runtime used a libc-shim-like mechanism to run native
+ARM-android binaries atop QNX, it is prior art for A1c. Its architecture is
+known publicly in part (runtime-based translation of Android apps) but the
+native-library path specifically is unverified in our sources.
+Why: cheapest existing evidence for the A1c mechanism choice.
+Cheapest test: read the runtime's loader components from our own device
+(read-only); community write-ups. Status: OPEN (Phase 0, step 8).
+
+## Q18. Is an x86 BB10 Simulator image still obtainable?
+
+BlackBerry shipped a VMWare-based BB10 simulator for app development. If an
+image survives in archives, QNX-side code (display server, bridge host)
+could be developed and CI-tested off-device.
+Why: removes the device from the inner development loop; large AI-
+automation multiplier.
+Cheapest test: search Internet Archive, NDK bundles, community mirrors.
+Status: OPEN (Phase 0, step 6).
+
+## Q19. Which QNX kernel does BB10 10.3.3 actually run, and does it have the
+abilities model?
+
+Our baseline claimed "QNX 6.6-era, predates abilities hardening" with only
+medium confidence. The 2026-11-28 review countered that BB10 "reports itself
+as QNX 8.0.0" — also unsourced. Either way it is unverified. The version
+STRING on the device is the ground truth, and `procmgr_ability`'s presence or
+absence is the operative fact for Q6.
+Why: determines how much resistance root meets when mapping physical memory
+(Q6/A16/A8).
+Cheapest test: `uname -a` (or equivalent) from the root shell; check for
+`procmgr_ability`. Status: OPEN (Phase 0, step 7).
+
+## Q20. Which published QSEE/TrustZone exploitation research applies to our
+exact SoC and software?
+
+Baseline section 10 records only that "published exploitation research for
+MSM8974-era devices exists (circa 2015-2016), details not re-verified" —
+per our own rules this is provisional, not fact.
+Why: gates A9 if it is ever triggered.
+Cheapest test: locate and read the specific papers/advisories against
+MSM8974 + QNX. Status: OPEN (reserve; A9 is research-phase only).
+
+## Q21. How complete is mainline Linux support for MSM8974, really?
+
+Baseline section 12 says kernel/SoC work is "substantially pre-done" by
+other device communities (OnePlus One, Sony Xperia Z1 family) — recorded as
+"general knowledge, not fully re-verified", which our own convention marks
+provisional.
+Why: only matters if L3 is pursued via A8 (kexec) or a mainline port; not
+needed for L2.
+Cheapest test: check mainline/postmarketOS device trees for msm8974 boards.
+Status: OPEN (reserve; A8-adjacent).
