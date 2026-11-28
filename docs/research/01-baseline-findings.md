@@ -82,7 +82,9 @@ in `../open-questions.md` instead.
   memory voids the system's security guarantees.
 - BB10 (10.3.3) runs a QNX 6.6-era kernel, predating modern QNX "abilities"
   hardening. Confidence: high for the API facts; medium that BB10's root
-  retains unrestricted MAP_PHYS on every mapping (to be tested).
+  retains unrestricted MAP_PHYS on every mapping (to be tested). The exact
+  kernel version is UNVERIFIED — conflicting claims exist (see Q19); ground
+  truth to be read from the device in Phase 0.
 
 ## 8. Autoloaders (signed firmware writers)
 
@@ -107,8 +109,9 @@ in `../open-questions.md` instead.
 
 - Published exploitation research against QSEE trustlets and the secure-world
   loading mechanisms on MSM8974-era Snapdragon devices exists (circa
-  2015-2016). Confidence: medium-high (existence of the research; details not
-  re-verified in this session).
+  2015-2016). Confidence: medium — existence recalled but specific papers not
+  re-verified this session; per project rules treated as provisional and
+  tracked as Q20 until the actual sources are pinned.
 
 ## 11. Android runtime inside BB10
 
@@ -122,4 +125,25 @@ in `../open-questions.md` instead.
   (OnePlus One, Sony Xperia Z1/Z Ultra family). Kernel and driver work for the
   SoC is substantially pre-done by other communities; the Passport-specific
   device tree (panel, keyboard matrix, sensors, radios) is the bespoke part.
-  Confidence: medium-high (general knowledge, not fully re-verified).
+  Provisional (general knowledge, not fully re-verified; tracked as Q21).
+
+## 13. BerryMuch / BerryCore: a maintained native FOSS userland for BB10 (NEW, 2026-11-28)
+
+- BerryMuch, "Power user Unix distribution for Blackberry 10"
+  (https://github.com/BerryFarm/berrymuch, updated Feb 2026): packaged
+  cross-compiled command-line Unix apps for BB10 QNX, GCC 4.6.3 toolchain,
+  install via Term49. Confidence: high (repo README).
+- BerryCore (https://berrystore.sw7ft.com; GitHub sw7ft/berrystore-public)
+  is SW7FT's maintained modernization of the BerryMuch ecosystem: `qpkg`
+  package manager, Python 3.14, Git, GCC, SSH, nano, tmux, **claimed X11
+  support for graphical Linux applications**, and a Chromium 120 build for
+  QNX (claims per project site and the "BerryCore Full System Walkthrough"
+  video, 2026). Significance: SW7FT is the SAME author as the L1 hosted-
+  Linux demo, and a working X11 stack for QNX would cover most of the L2
+  display-server critical path (ADR-0006). Confidence: high that the project
+  exists and is maintained; MEDIUM that the X11/Chromium claims hold on the
+  Passport — to be validated in Phase 0 step 8 before relying on them.
+- Related: a QNX community pkgsrc project exists
+  (https://community.qnx.com/sf/projects/pkgsrc/) — secondary evidence that
+  native POSIX porting to QNX is a walked path. Confidence: medium (URL not
+  re-verified this session).

@@ -1,7 +1,18 @@
 # Decision Records
 
 Decisions made in this project, most recent last. Format follows a
-lightweight ADR style: context, decision, consequences.
+lightweight ADR style: context, decision, consequences. ADR bodies are
+immutable; the status table below is the only part of this file that is
+updated in place.
+
+| ADR | Title | Status |
+|-----|-------|--------|
+| 0001 | Software-only constraint | Accepted |
+| 0002 | Victory condition reframed | Accepted |
+| 0003 | Prioritization axes | Accepted |
+| 0004 | Endgame composites | Superseded in part by ADR-0005 (track order, L2 dependency) |
+| 0005 | L2 critical path first; L3 probes deferred | Accepted |
+| 0006 | A1 mechanism left open; native display server for L2 | Accepted |
 
 ## ADR-0001: Software-only constraint
 
@@ -70,3 +81,80 @@ A5 continuous compute; A6/A8/A9 reserves.
 
 **Consequences.** Clear dependency graph: A13 <- (A5 OR A6); L3 <- (A5 OR A13
 OR Discord recon finding); L2 <- A1 OR A8.
+
+## ADR-0005: L2 critical path first; L3 probes deferred
+
+Date: 2026-11-28. Supersedes in part: ADR-0004 (track order; the
+dependency "L2 <- A1 OR A8").
+
+**Context.** A critical review of the baseline docs (journal, 2026-11-28)
+found that five of the seven Sprint 0 items served L3 (A2, A3 corpus,
+A3 downgrade, A4, Discord recon), contradicting ADR-0002, which limits L3
+to background research. Meanwhile the real L2 risks — toolchain
+availability, the graphics path, and measured performance — had no Sprint 0
+work at all. The A3 downgrade test was also scheduled in week 1, before any
+corpus analysis, in tension with the "read-only first" rule, and it carries
+a risk of an anti-theft lock that cannot be cleared now that BlackBerry ID
+servers are gone. Root already exists via bb10root, so older vulnerable
+firmware buys little. Separately, A8 (kexec into a mainline kernel) replaces
+QNX, so it cannot deliver L2 as defined ("Linux atop QNX").
+
+**Decision.**
+1. Phase 0 (ground truth) is read-only and L2-oriented: device inventory,
+   L1 reproduction with its mechanism identified and measured, toolchain
+   acquisition, device loop, and read-only device reconnaissance.
+2. Deferred until Phase 0 completes and a dedicated ADR approves them: the
+   A3 downgrade test, A4 SD scan, A5 compute, A9, A13.
+3. A2 (EDL) is kept only as hardware identification (HWID, OEM PK hash from
+   the Sahara handshake), and only if EDL can be entered by software alone.
+   Programmer acceptance is not expected and is not the goal.
+4. L3 runs as a single read-only background thread: Discord recon plus the
+   boot-chain certificate comparison (A16). No device writes on this thread
+   without a dedicated ADR.
+5. Corrected dependencies: L2 <- A1 (any mechanism in ADR-0006).
+   L3 <- (A16 finding + a proven write path) OR A5 OR A8.
+   A13 <- (A5 OR A6) AND "boot chain does not verify the full OS
+   filesystem" (Q15).
+
+**Consequences.** Slower start on the prestige routes; L2 risks surface in
+the first two weeks instead of sprint 3+. The downgrade test needs its own
+ADR covering anti-theft removal, a verified recovery autoloader, and
+confirmation of a sacrificial lab device.
+
+## ADR-0006: A1 mechanism left open; native display server for L2
+
+Date: 2026-11-28. Refines ADR-0003's choice of A1 as main line (A1 remains
+main line; its definition changes).
+
+**Context.** A1 was written as a syscall bridge "incremental on proven L1".
+The baseline does not establish how SW7FT's L1 works; its description
+(a Linux *image*, a bridged network adapter, a serial console) is
+consistent with full-system emulation, which would make a syscall bridge a
+from-scratch project. A raw syscall bridge on QNX also faces structural
+problems: Linux `svc` calls land in the QNX kernel with Linux numbering, so
+they can only be caught by binary translation or slow debug-interface
+tracing; glibc expects to own the ARM TLS register, which QNX's kernel
+manages; futex, clone/fork and /proc semantics differ. Cheaper mechanisms
+exist and were missing from the catalogue (A14 system emulation, A15 native
+ports such as BerryMuch). Every mechanism needs the same graphics component.
+
+**Decision.**
+1. A1 is redefined as "FOSS Unix userland atop the QNX kernel, mechanism to
+   be chosen". Candidates, cheapest first: A14 system emulation (likely what
+   L1 already is); A15 native POSIX ports (BerryMuch / pkgsrc); QEMU
+   linux-user ported to a QNX host (bsd-user as template); a libc-level shim
+   (BlackBerry's Android runtime, which loaded native Android libraries on
+   QNX, is probable prior art — unverified, see Q17); a
+   custom syscall bridge, last resort only.
+2. The choice is made in a follow-up ADR at the end of Phase 0, based on
+   measured L1 performance and toolchain availability.
+3. The L2 critical-path component is a display server (X11 or Wayland)
+   compiled natively for QNX, software-rendered, drawing into a libscreen
+   window, with keyboard and touch input mapped. GPU surface sharing across
+   the QNX/Linux boundary is out of L2 scope.
+4. L2 gets a written acceptance test (roadmap, "L2 acceptance test") before
+   Phase 1 implementation starts.
+
+**Consequences.** The Sprint 1 "first ten syscalls" milestone is withdrawn.
+The display server is useful regardless of which userland mechanism wins,
+so Phase 1 work is not wasted by a later mechanism change.
