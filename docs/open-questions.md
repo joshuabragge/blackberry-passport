@@ -98,6 +98,13 @@ Cheapest test: binary recon on the 10.3.3 corpus from A3. Status: OPEN
 
 ## Q11. How exactly does SW7FT's L1 work?
 
+SUBSTANTIALLY ANSWERED (2026-11-28, see docs/research/02-q11-l1-mechanism.md):
+the BerryCore `bb10-linux` package ships mini-rv32ima (RISC-V userspace
+emulator) + a RISC-V kernel Image + a QNX network bridge. The L1 is emulated
+RISC-V Linux inside a rooted QNX process; console is ttyS0-style; memory
+256 MB. Remaining residue: on-device performance measurement, and confirming
+our device reproduces the same behaviour (Phase 0 step 3).
+
 The May 2025 video shows a script (`run_dune`) booting a Debian-based
 environment with root login, a network bridge ("bridging a TCP/IP adapter on
 the QNX side to the Linux image side"), and optional serial. The MECHANISM is
