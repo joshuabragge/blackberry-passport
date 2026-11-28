@@ -11,3 +11,12 @@ CLAUDE.local.md
 .DS_Store
 .idea/
 .vscode/
+
+# Local tools and artifacts (kept in repo tree, not tracked)
+tools/
+downloads/
+build/
+artifacts/
+*.bar
+*.ndk
+*.img

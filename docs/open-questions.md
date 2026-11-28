@@ -214,3 +214,32 @@ Why: only matters if L3 is pursued via A8 (kexec) or a mainline port; not
 needed for L2.
 Cheapest test: check mainline/postmarketOS device trees for msm8974 boards.
 Status: OPEN (reserve; A8-adjacent).
+
+## Q22. What USB/device state does bb10mt `info` require to respond?
+
+`bb10mt info` (documented as read-only "Show connected device info") hangs
+with zero output against the connected, normally-booted SQW100-1 on
+10.3.3.2137, while the tool's own --version/--help work. Likely needs a
+different device state (development mode, RAM-loader/flash state) or another
+transport (the `connect` subcommand takes ip/password/ssh-key).
+Why: `info` is our cheapest ground-truth probe (HWID, loader mapping) and is
+currently unusable; the flashing commands obviously cannot be tried at all.
+Cheapest test: enable Development Mode on the device, retry `info`; then try
+`connect` over Wi-Fi with the device password. Status: OPEN (Phase 0).
+
+## Q23. What read-only backup can we take of the single device, and what
+restore path exists for it?
+
+No lab device exists, so the restore path defines the safety envelope for
+everything else. Pieces identified: (a) stock SQW100-1 10.3.3.2137 autoloader
+as firmware-level restore point — locating/downloading needs verification
+(nothing downloaded yet); (b) mass-storage-mode file copy for personal data
+— blocked because the Passport exposes no mounted volume in its current USB
+state (device-side toggle: Settings -> Storage and Access); (c) raw eMMC
+image — needs root, Phase 0 step 7 material, not yet available. Host disk has
+only ~26 GB free, constraining what we can image locally.
+Why: without a verified restore path, no risk-bearing step is justifiable
+later; user data on the device is irreplaceable.
+Cheapest test: owner enables USB Mass Storage on device; verify mount;
+size up irreplaceable-content subset; search for the exact stock autoloader.
+Status: OPEN (Phase 0).
