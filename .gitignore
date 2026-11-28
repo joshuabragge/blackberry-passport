@@ -20,3 +20,10 @@ artifacts/
 *.bar
 *.ndk
 *.img
+
+# Device backups (personal data - never in repo)
+downloads/bb-backup/
+downloads/bb-transfer/
+downloads/*.exe
+downloads/*.zip
+tools/vendor/berrycore/

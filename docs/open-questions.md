@@ -250,3 +250,23 @@ later; user data on the device is irreplaceable.
 Cheapest test: owner enables USB Mass Storage on device; verify mount;
 size up irreplaceable-content subset; search for the exact stock autoloader.
 Status: OPEN (Phase 0).
+
+## Q25. Why does every on-device .bar install fail with "Unable to install"?
+
+Owner reports that the Files app, long-press context menu, and even
+browser-initiated installs ALL fail for EVERY .bar attempted, including
+random/trivial ones. This is not a signature problem with one file — the
+entire install pipeline is refusing. Working hypotheses (ordered):
+(a) the DEV-signed OS (Q24) enforces a stricter/different install policy
+than retail; (b) the prior owner's AutoRoot mods damaged the installer
+service; (c) device storage or policy state blocks sideloads entirely.
+Note: the classic "Files app cannot invoke installer" quirk does NOT fit,
+because it should at least attempt installation, not reject every bar.
+Why: unlocking .bar install on-device is the gate to Term49 -> BerryCore
+-> SSH -> everything else.
+Cheapest test: confirm exact error wording variations across entry points;
+try installing a PROPERLY store-signed bar if one is obtainable (would
+separate signature-validation failure from pipeline failure); try DBBT or
+Sachesi over USB from a Windows-class host; or crack bb10mt connect (its
+documented purpose includes pushing/installing bars). Status: OPEN
+(blocking Phase 0 step 3-5).
