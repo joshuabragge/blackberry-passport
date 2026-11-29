@@ -207,6 +207,8 @@ Why: determines how much resistance root meets when mapping physical memory
 Cheapest test: `uname -a` (or equivalent) from the root shell; check for
 `procmgr_ability`. Status: OPEN (Phase 0, step 7).
 
+RESOLUTION (2026-11-29, research note 06 update 3): via qconn root execution, `uname` reports **QNX 6.5.0** (armv7le, build stamp `2024/10/30 09:13:18 EDT 2023` - odd future-ish date, consistent with the DEV-image rebuild picture of Q24). The port-9000 UPnP string `QNX/8.0.0` is a USERSPACE service banner, not the kernel. Status: ANSWERED.
+
 ## Q20. Which published QSEE/TrustZone exploitation research applies to our
 exact SoC and software?
 
@@ -313,9 +315,16 @@ to 192.168.1.195:4455 with placeholder password "1234" and the full
 handshake succeeded (AES session, key transfer). Either the
 challenge/response validates shape only, or the prior owner left a
 trivial password. Why: affects security posture and whether the
-handshake proves possession of a secret. Cheapest test: repeat with a
-second random password; if both work, auth is shape-only. Status: OPEN
-(non-blocking).
+handshake proves possession of a secret. Discriminator FIRED (2026-11-29 late): a second random password
+("QqRrSs99random") got a connect attempt off, but the result was
+INCONCLUSIVE: no auth failure appeared in the log, however the daemon's
+4455 listener stopped accepting new sessions during the probe (timeout)
+and the probe's output was inconclusive — possibly a single-session-slot
+collision with the running keep-alive connect. Retry when no keep-alive
+session is active. Secondary evidence (shape-only leaning): the M3
+idempotency check observed the daemon behaving normally on subsequent
+runs. Status: OPEN (retry with no concurrent session; near-closed on
+prior evidence).
 
 ## Q27. Where is root sshd reachable, and does dev mode expose a USB
 network interface on macOS?
@@ -330,4 +339,22 @@ Why: root SSH is the Phase 0 step 7 entry point. Cheapest test: replug
 USB in dev mode (NOT mass storage) and watch for a new enX on the Mac;
 then `ssh root@169.254.0.1`. Alternative: speak the 4455 protocol's
 service-start frame ourselves (frames 0x0600/0x0200/0x0b00 mapped).
-Status: OPEN (top priority, blocking Phase 0 step 7).
+UPDATE (2026-11-29 later, research note 06 update): post-reboot the phone
+re-enumerates over USB ONLY as the MSC gadget (idProduct 0x8004) even with
+mass storage OFF; no network gadget / new enX appeared on macOS in ANY
+state tried. USB-NIC assumption now unproven on macOS; channel pivoted to
+4455-over-WiFi (alive again post-reboot: ping OK, 4455 open, 1337-1339
+closed until a fresh STARTSERVICES). Root SSH pursuit continues via the
+Wi-Fi channel; USB parked pending author confirmation or need.
+BREAKTHROUGH (2026-11-29 late, research note 06 update 3): with a
+backgrounded bb10mt connect keep-alive session live, port 8000 opens
+(QCONN banner) - the QNX qconn debug agent. Its launcher service spawns
+processes as ROOT with no further auth (PlayBook-era mechanism). Fingerprint
+round-trip proven; root filesystem read via launcher; kernel reported as
+QNX 6.5.0. Devuser authorized_keys2 contains our key but with
+from=192.168.1.109 restriction (explains all SSH pubkey failures; the sshd
+on 22 is the native dev-mode sshd, /var/etc/ssh has only host keys -
+AutoRoot patchdata never landed). Root code execution: ACHIEVED over Wi-Fi.
+Remaining for full closure: append unrestricted key to
+/accounts/devuser/.ssh/authorized_keys2 via qconn; USB NIC question moot.
+Status: ANSWERED (Phase 0 step 7 entry point open).
