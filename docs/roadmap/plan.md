@@ -7,6 +7,16 @@ critical path). Avenue definitions: `docs/avenues/00-index.md`.
 The earlier plan (Sprint 0 with EDL/downgrade/SD probes, Sprint 1 "first ten
 syscalls") is withdrawn; see the 2026-11-28 journal entry for the review.
 
+## Gate G1: code execution on device (CURRENT BLOCKING GATE)
+
+Discovered during early Phase 0 work (Q25): every on-device `.bar` install
+fails universally, so no code can currently be installed on the device.
+Until G1 opens, Phase 0 steps 2-5 and the device-validation half of step 8
+are blocked. The device-loop work of sessions 2-3 was, in hindsight, G1 work,
+not roadmap-list work. Attack G1 with cheap route discriminators (USB dev-mode
+deploy, bb10root's own delivery path) before any deep tool archaeology.
+Tracked with misses and rankings in `docs/reviews/`.
+
 ## L2 acceptance test
 
 Written before Phase 1 implementation (ADR-0006). Draft — refine in Phase 0

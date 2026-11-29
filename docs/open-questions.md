@@ -274,8 +274,13 @@ Cheapest test: confirm exact error wording variations across entry points;
 try installing a PROPERLY store-signed bar if one is obtainable (would
 separate signature-validation failure from pipeline failure); try DBBT or
 Sachesi over USB from a Windows-class host; or crack bb10mt connect (its
-documented purpose includes pushing/installing bars). Status: OPEN
-(blocking Phase 0 step 3-5).
+documented purpose includes pushing/installing bars). REVIEW CAVEAT
+(2026-11-28): the "no dev-mode deploy service" finding rests on a LAN-port
+scan only — Development Mode's deploy service may bind to the USB
+self-assigned interface (169.254.x.x), invisible to a LAN scan. Probe
+`blackberry-deploy` against the USB interface (44199) before trusting the
+"network deploy unavailable" conclusion. Status: OPEN
+(blocking Phase 0 steps 3-5).
 
 ## Q24. Why does the device report OS 10.3.3.3216 DEV while Settings says
 10.3.3.2137 (retail)?

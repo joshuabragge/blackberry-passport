@@ -13,6 +13,7 @@ docs/
   roadmap/      # Sequenced plan, phases, milestones
   decisions/    # Architecture decision records (ADRs)
   journal/      # Dated work log (newest at top)
+  reviews/      # Adversarial reviews: objectives, misses, low-value paths
 ```
 
 ## Mission statement

@@ -47,17 +47,27 @@ that is compatible with our current stance. If not, autoroot v4 waits.
 
 ## Snapshot / restore-point status (single-device safety envelope)
 
-- Stock firmware autoloader: **DOWNLOADED AND SHA-1 VERIFIED** —
+- Stock firmware autoloader: DOWNLOADED AND SHA-1 VERIFIED —
   `downloads/Autoload-SQW100-1-10.3.2.159.exe`
   (sha1 a680beffe3f939f414cb8133df6e7a279c34e328, matches archive.org
-  metadata). Restore point exists as a file; flashing it is a WRITE and
-  remains postponed under the single-device rule. NOTE: the device's
-  bootrom enforces an OS blocklist; any future flash decision must be
-  checked against it (see docs/research/03-bootrom-inventory.md).
-- Personal user data: being backed up over SMB (Wi-Fi) via
-  `tools/bb_backup.py` -> `downloads/bb-backup/` (gitignored; verified).
-  Camera/documents/photos/misc (~160 MB total).
-- Raw eMMC image: still requires root (Phase 0 step 7).
+  metadata). RESTORE-POINT CAVEAT (per the 2026-11-28 review, M4): the device
+  runs a DEV-signed 10.3.3.3216 image (Q24), so flashing this archived
+  *retail 10.3.2.159* image would be a downgrade to something DIFFERENT from
+  what is installed — subject to the bootrom MFI/SFI blocklist and date-based
+  OS blocking (docs/research/03) and unknown anti-theft enforcement (Q4).
+  A restore point for THIS unit's exact image does not exist yet; hunting a
+  10.3.3.3216 autoloader and taking a raw eMMC read once root exists (Q13)
+  are the corrective actions. Flashing remains a WRITE and stays postponed
+  under the single-device rule.
+- Personal user data: backing up over SMB (Wi-Fi) via `tools/bb_backup.py` ->
+  `downloads/bb-backup/` (gitignored; verified). Camera/documents/photos/misc
+  (~160 MB total). NOT COVERED (review M9): app data, settings/accounts,
+  authenticator material, messages, and the `removable_sdcard` share —
+  no vendor fallback exists (BlackBerry Link defunct). Enumerate the sdcard
+  share and record an explicit accept-as-lost list before any risk-bearing
+  step.
+- Raw eMMC image: still requires root (Phase 0 step 7). Host disk (~26 GB
+  free) cannot hold a full ~29.5 GB user-partition image; free space first.
 - Settings/app data: BlackBerry Link defunct; not addressed this session.
 
 

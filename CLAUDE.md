@@ -27,6 +27,12 @@ Never run destructive flashes outside the documented downgrade test (Q4 in
 - `docs/decisions/` — ADRs. Decisions are append-only; supersede, never edit.
 - `docs/open-questions.md` — ledger of unknowns with cheapest-resolution
   tests and status (OPEN/TESTING/ANSWERED/WONTFIX).
+- `docs/reviews/` — adversarial reviews: current objectives (O1-O5), miss
+  ledger (M1-M9), low-value path watchlist, and standing stop-loss rules.
+  **Read the latest review before starting any session.** Rule: each journal
+  entry names the objective row (O1-O5) it served. Cheap discriminators
+  (<1 h, splits a hypothesis tree) outrank deep analysis; tools are timeboxed
+  to one session without progress.
 - `docs/journal/` — one dated entry per work session, newest at top.
 
 Main line is A1 (graft: hosted Linux userland + syscall bridge over the QNX
