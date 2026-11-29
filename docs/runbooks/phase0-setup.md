@@ -47,17 +47,19 @@ that is compatible with our current stance. If not, autoroot v4 waits.
 
 ## Snapshot / restore-point status (single-device safety envelope)
 
-- User-data file copy: BLOCKED — device exposes no mountable volume in
-  current USB state. Owner must enable USB Mass Storage on the device
-  (Settings → Storage and Access). Host disk free space (~26 GB) constrains
-  scope; copy only irreplaceable content once we can size it.
-- Stock firmware autoloader (10.3.3.2137, SQW100-1): the firmware-level
-  restore point; NOT yet downloaded or verified. Search in progress.
-  NOTE: flashing is a write and remains postponed; the file itself is
-  merely a safety net.
-- Settings/app data: BlackBerry Link is defunct-era software and does not
-  run on modern macOS; alternatives (Sachesi/DBBT-class tools) unverified.
-- Raw eMMC image: requires root; Phase 0 step 7 material. Impossible now.
+- Stock firmware autoloader: **DOWNLOADED AND SHA-1 VERIFIED** —
+  `downloads/Autoload-SQW100-1-10.3.2.159.exe`
+  (sha1 a680beffe3f939f414cb8133df6e7a279c34e328, matches archive.org
+  metadata). Restore point exists as a file; flashing it is a WRITE and
+  remains postponed under the single-device rule. NOTE: the device's
+  bootrom enforces an OS blocklist; any future flash decision must be
+  checked against it (see docs/research/03-bootrom-inventory.md).
+- Personal user data: being backed up over SMB (Wi-Fi) via
+  `tools/bb_backup.py` -> `downloads/bb-backup/` (gitignored; verified).
+  Camera/documents/photos/misc (~160 MB total).
+- Raw eMMC image: still requires root (Phase 0 step 7).
+- Settings/app data: BlackBerry Link defunct; not addressed this session.
+
 
 ## Known gaps
 

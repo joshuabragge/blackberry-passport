@@ -191,6 +191,12 @@ Status: OPEN (Phase 0, step 6).
 ## Q19. Which QNX kernel does BB10 10.3.3 actually run, and does it have the
 abilities model?
 
+STRING-LEVEL ANSWER (2026-11-28, see docs/research/04): the device's own
+UPnP service (tcp/9000) advertises `Server: QNX/8.0.0`. The review's
+contested claim is confirmed at the string level on our own hardware.
+Remaining residue: `uname`-equivalent from a root shell (Phase 0 step 7)
+to pin the actual kernel line, and `procmgr_ability` presence for Q6.
+
 Our baseline claimed "QNX 6.6-era, predates abilities hardening" with only
 medium confidence. The 2026-11-28 review countered that BB10 "reports itself
 as QNX 8.0.0" — also unsourced. Either way it is unverified. The version
@@ -250,3 +256,37 @@ later; user data on the device is irreplaceable.
 Cheapest test: owner enables USB Mass Storage on device; verify mount;
 size up irreplaceable-content subset; search for the exact stock autoloader.
 Status: OPEN (Phase 0).
+
+## Q25. Why does every on-device .bar install fail with "Unable to install"?
+
+Owner reports that the Files app, long-press context menu, and even
+browser-initiated installs ALL fail for EVERY .bar attempted, including
+random/trivial ones. This is not a signature problem with one file — the
+entire install pipeline is refusing. Working hypotheses (ordered):
+(a) the DEV-signed OS (Q24) enforces a stricter/different install policy
+than retail; (b) the prior owner's AutoRoot mods damaged the installer
+service; (c) device storage or policy state blocks sideloads entirely.
+Note: the classic "Files app cannot invoke installer" quirk does NOT fit,
+because it should at least attempt installation, not reject every bar.
+Why: unlocking .bar install on-device is the gate to Term49 -> BerryCore
+-> SSH -> everything else.
+Cheapest test: confirm exact error wording variations across entry points;
+try installing a PROPERLY store-signed bar if one is obtainable (would
+separate signature-validation failure from pipeline failure); try DBBT or
+Sachesi over USB from a Windows-class host; or crack bb10mt connect (its
+documented purpose includes pushing/installing bars). Status: OPEN
+(blocking Phase 0 step 3-5).
+
+## Q24. Why does the device report OS 10.3.3.3216 DEV while Settings says
+10.3.3.2137 (retail)?
+
+Bootrom branding region reports `OS Version: 10.3.3.3216 DEV`, build user
+"developer", 2018-02-21. Settings on-device shows 10.3.3.2137. Evidence
+accumulating toward "prior owner reflashed a DEV-signed image": Android-
+runtime-heavy Downloads inventory (research note 04), AutoRoot listeners
+on 1111/4455, no dev-mode deploy port despite dev mode enabled.
+Why: determines whether install signatures/policies differ from retail
+(Q25 tie-in), and what "restore" even means for this unit.
+Cheapest test: root shell -> read OS image metadata directly; or compare
+installed-bar author signatures with a known-retail device.
+Status: OPEN (evidence leaning DEV-OS).
