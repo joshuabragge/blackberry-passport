@@ -43,6 +43,71 @@ Progress levels:
 | L2 | Graphical Linux environment, daily-drivable | Main objective |
 | L3 | Native Linux kernel, cold boot, full chain-of-trust victory | Stretch goal |
 
+## Milestones
+
+Achievements to date, split into what is **new** (first done in this project)
+versus what is **established** (already done by others and used as ground truth).
+Keep the single most recent milestone in sync with `docs/journal/`.
+
+### New (done in this project)
+
+- **2026-11-29: Root code execution achieved (Gate G1 opens).** Using the patched
+  `bb10mt connect` over Wi-Fi to hold AutoRoot services open, port 8000 revealed
+  the QCONN debug agent, whose launcher spawns processes as root. Round-trip
+  proven; kernel identified as **QNX 6.5.0 (armv7le)** via `uname` (Q19, Q27
+  answered). This is the project's biggest single result so far.
+- **2026-11-29: bb10mt macOS bug found and patched.** Binary analysis showed
+  `GETBLACKBERRYINTERFACES` can provably never succeed on macOS (Linux-only
+  AF constants; the interface list is always empty). A one-branch binary patch
+  fixed `connect`, enabling authenticated key transfer to the device.
+- **2026-11-29: First controlled device write.** Our SSH public key placed on
+  the device via AutoRoot's designed mechanism, verified byte-identical and
+  idempotent across sessions (M3). Later root-caused to carry a `from=`
+  IP restriction — explains all SSH failures and gives the fix.
+- **2026-11-29: Channel pivot to Wi-Fi.** USB on this device re-enumerates only
+  as the mass-storage gadget on macOS (no network gadget), so Wi-Fi
+  (4455/qconn) is now the proven root transport.
+- **2026-11-28/29: SMB file bridge established.** macOS SMB failed against the
+  device's Samba; a custom impacket-based tool (`tools/bb_backup.py`) succeeded,
+  enabling a personal-data backup (~160 MB) and verified BAR staging.
+- **2026-11-28: BootROM path proven end-to-end.** Hardware ID dump
+  (`HWID 0x87002C0A`), loader table (`LDR_77`), and discovery that the device
+  runs a **DEV-signed OS 10.3.3.3216** rather than retail — pivotal for restore
+  and install-policy reasoning (Q24).
+- **2026-11-28: On-device install failure characterized (Q25).** Every `.bar`
+  install fails universally, regardless of file or entry point; this became the
+  blocking Gate G1 in the roadmap.
+- **2026-11-28: L1 mechanism identified (Q11).** Community L1 is
+  RISC-V emulation (mini-rv32ima inside BerryCore), not a native Linux kernel —
+  this reshaped the strategy and scoreboard.
+
+### Established (ground truth, not our work)
+
+- **L1 done by community (May 2025):** SW7FT demonstrated a Debian shell
+  environment on BB10 devices. This project builds on, rather than repeats,
+  that result.
+- **BerryCore ecosystem (SW7FT et al.):** maintained QNX FOSS packages — qpkg,
+  Python 3.14, GCC, Git, tmux, claimed X11 and Chromium 120. Validating it on
+  this device is a Phase 0 step; not yet verified here.
+- **bb10root:** community break of the BAR-signing deadlock (unsigned installs
+  reportedly work). The device's DEV-signed state blocks our on-device
+  installs (Q25), so this does not transfer directly.
+- **Android-on-Passport community:** secure-boot bypass demonstrated only via
+  hardware access so far (landfill prototype dumps); the software-only route
+  this project pursues is unproven elsewhere.
+- **Aleph Security EDL/Sahara research (MSM8974):** published ground truth for
+  the emergency-download path; reserved, deferred.
+
+### Tracker summary (as of 2026-11-29)
+
+| Signal | State |
+|--------|-------|
+| Root code execution | Achieved (qconn over Wi-Fi) |
+| Device writes performed | SSH key only (designed path, idempotent) |
+| Blocking gate | Post-root: unrestricted shell access remaining |
+| Ledger questions answered | Q19, Q27 answered; Q11, Q22 mostly closed |
+| Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
+
 ## Working principles
 
 - Software-only. No desoldering, no eMMC swaps, no hardware surgery.
