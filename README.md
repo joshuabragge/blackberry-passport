@@ -4,6 +4,19 @@ Research and engineering project: bring a FOSS Unix (Linux) environment to the
 BlackBerry Passport (SQW100-1), **software-only** — no soldering, no hardware
 modification.
 
+## Scope & authorization statement
+
+- The device used in this project is **owned by the project author**; no
+  third-party devices, networks, or accounts are touched.
+- Constraint: **software-only** — no soldering, no hardware modification,
+  single device (no sacrificial hardware), destructive tests deferred
+  behind explicit ADRs.
+- Third-party tooling used on the device (e.g. AutoRoot) is treated as
+  **untrusted code**; all device-originated traffic is treated as hostile
+  input (see docs/conventions/disclosure-and-sanitization.md).
+- Details like live LAN IPs, full hardware serials, and credentials are
+  kept out of the repository per that policy.
+
 ## Repository layout
 
 ```

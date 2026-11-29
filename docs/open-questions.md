@@ -315,9 +315,16 @@ to 192.168.1.195:4455 with placeholder password "1234" and the full
 handshake succeeded (AES session, key transfer). Either the
 challenge/response validates shape only, or the prior owner left a
 trivial password. Why: affects security posture and whether the
-handshake proves possession of a secret. Cheapest test: repeat with a
-second random password; if both work, auth is shape-only. Status: OPEN
-(non-blocking).
+handshake proves possession of a secret. Discriminator FIRED (2026-11-29 late): a second random password
+("QqRrSs99random") got a connect attempt off, but the result was
+INCONCLUSIVE: no auth failure appeared in the log, however the daemon's
+4455 listener stopped accepting new sessions during the probe (timeout)
+and the probe's output was inconclusive — possibly a single-session-slot
+collision with the running keep-alive connect. Retry when no keep-alive
+session is active. Secondary evidence (shape-only leaning): the M3
+idempotency check observed the daemon behaving normally on subsequent
+runs. Status: OPEN (retry with no concurrent session; near-closed on
+prior evidence).
 
 ## Q27. Where is root sshd reachable, and does dev mode expose a USB
 network interface on macOS?
