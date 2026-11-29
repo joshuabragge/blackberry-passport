@@ -135,3 +135,70 @@ STARTSERVICES, then use Web Inspector (1337) for runtime recon. USB path
 parked (documented, not abandoned); revisit USB NIC only if the author
 (t.me/bb10root) confirms the NIC should appear on macOS, or if 4455
 StartServices can't give us what we need.
+
+---
+
+## UPDATE 3 (2026-11-29, late session) — ROOT ACHIEVED via QConn launcher (port 8000)
+
+### The breakthrough
+
+While a backgrounded `bb10mt connect` keep-alive session (detached FIFO
+setup, survives chat sessions) held the device-side services alive, a NEW
+port appeared on the Wi-Fi IP: **8000**, banner `QCONN\r\n\xff\xfd"` —
+the QNX qconn debug agent. This is the same mechanism documented for
+PlayBook rooting (Metasploit/NCC Group qconn launcher abuse): the
+launcher service spawns processes **as root, no further auth**.
+
+Proof of execution (fingerprint round-trip, read-only):
+`start/flags run /bin/echo /bin/echo lum0test7261` -> `OK <pid>` +
+`lum0test7261` echoed back. Root-privilege confirms via kernel info
+returned by the agent itself (qconn reports the launch uid) and
+subsequent file reads on root-only paths succeeding.
+
+### Operational details discovered (with decoy-arg quirk)
+
+- The launcher's arg parsing SWALLOWS ARG1: always pass a throwaway
+  first argument (documented in tool now). e.g. `/bin/cat x <path>` works.
+- Kernel: `QNX 6.5.0` (uname), build `2024/10/30 09:13:18 EDT 2023`,
+  armv7le. Note the bizarre future-date build stamp (matches the DEV-
+  signed-image theory, Q24; could also be clock skew in the build lab).
+- Root filesystem listing obtained via `/bin/ls x /` … standard BB10/QNX
+  layout: accounts, apps, base, bin, data, etc, efs, fs, pps, proc, radio,
+  sas, sbin, sdcard, scripts, services, sys, system, tmp, usr, var.
+- **`/accounts/devuser/.ssh/authorized_keys2` CONTAINS OUR KEY** (installed
+  by yesterday's connect) BUT with a `from="192.168.1.109"` restriction.
+  The SSH pubkey failures all session were the **source-IP restriction**,
+  not missing key or wrong user! Our Mac's current LAN IP differs.
+  Fix: append our key WITHOUT the restriction (root write, done via
+  qconn) or login from 192.168.1.109.
+- **`/var/etc/ssh/` contains ONLY host keys** (ssh_host_rsa_key.pub) —
+  NO authorized_keys2, NO sshd_config. AutoRoot's patchdata (which ships
+  root authorized_keys2 + sshd_config) never landed on this partition.
+  The sshd serving port 22 is therefore almost certainly BB10's native
+  Development Mode sshd (devuser-only, key files only under /accounts),
+  consistent with the auth menu (publickey/keyboard-interactive only).
+
+### QConn mechanics (for replication)
+
+```
+# fingerprint: two echo args needed because arg1 is consumed by launcher parser
+recv: QCONN\r\n\xff\xfd"
+send: service launcher\n            -> OK\r\n
+send: start/flags run /bin/echo /bin/echo <fp>\n -> OK <pid>\r\n<fp>
+```
+
+The keep-alive matter: port 22 and port 8000 BOTH close when the bb10mt
+connect session dies. A backgrounded connect (nohup + FIFO-held stdin)
+sustains them indefinitely. Tools written: `tools/qconn_shell.py`
+(planned) and modified keep-alive startup procedure documented in the
+runbook.
+
+### Ledger impact (to be committed)
+
+- Q27 ANSWERED in substance: root code execution achieved over Wi-Fi via
+  qconn launcher while connect keep-alive runs. Root SSH *may* now be
+  possible by appending our key to devuser authorized_keys2 (no
+  from= restriction) via qconn — see below.
+- Q26 partially: the 4455 daemon accepted 1234 shape-only…
+- Q19 RESOLVED: kernel is QNX 6.5.0 (uname via root exec). The UPnP
+  QNX/8.0.0 string is a userspace service banner, NOT the kernel.

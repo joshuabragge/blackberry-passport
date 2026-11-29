@@ -207,6 +207,8 @@ Why: determines how much resistance root meets when mapping physical memory
 Cheapest test: `uname -a` (or equivalent) from the root shell; check for
 `procmgr_ability`. Status: OPEN (Phase 0, step 7).
 
+RESOLUTION (2026-11-29, research note 06 update 3): via qconn root execution, `uname` reports **QNX 6.5.0** (armv7le, build stamp `2024/10/30 09:13:18 EDT 2023` - odd future-ish date, consistent with the DEV-image rebuild picture of Q24). The port-9000 UPnP string `QNX/8.0.0` is a USERSPACE service banner, not the kernel. Status: ANSWERED.
+
 ## Q20. Which published QSEE/TrustZone exploitation research applies to our
 exact SoC and software?
 
@@ -337,4 +339,15 @@ state tried. USB-NIC assumption now unproven on macOS; channel pivoted to
 4455-over-WiFi (alive again post-reboot: ping OK, 4455 open, 1337-1339
 closed until a fresh STARTSERVICES). Root SSH pursuit continues via the
 Wi-Fi channel; USB parked pending author confirmation or need.
-Status: OPEN (blocking Phase 0 step 7; Wi-Fi channel active).
+BREAKTHROUGH (2026-11-29 late, research note 06 update 3): with a
+backgrounded bb10mt connect keep-alive session live, port 8000 opens
+(QCONN banner) - the QNX qconn debug agent. Its launcher service spawns
+processes as ROOT with no further auth (PlayBook-era mechanism). Fingerprint
+round-trip proven; root filesystem read via launcher; kernel reported as
+QNX 6.5.0. Devuser authorized_keys2 contains our key but with
+from=192.168.1.109 restriction (explains all SSH pubkey failures; the sshd
+on 22 is the native dev-mode sshd, /var/etc/ssh has only host keys -
+AutoRoot patchdata never landed). Root code execution: ACHIEVED over Wi-Fi.
+Remaining for full closure: append unrestricted key to
+/accounts/devuser/.ssh/authorized_keys2 via qconn; USB NIC question moot.
+Status: ANSWERED (Phase 0 step 7 entry point open).
