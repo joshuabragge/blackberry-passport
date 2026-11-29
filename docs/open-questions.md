@@ -230,6 +230,16 @@ Status: OPEN (reserve; A8-adjacent).
 
 ## Q22. What USB/device state does bb10mt `info` require to respond?
 
+PARTIALLY ANSWERED (2026-11-29, research note 05): bb10mt's network
+commands are gated by a hardcoded host-interface preflight
+(GETBLACKBERRYINTERFACES) that provably can never succeed on macOS
+(Linux-only AF constants + per-entry family split). Any bb10mt command
+that consults this preflight exhibits the same instant-fail/hang. For
+`connect` this is cracked (binary patch, see note 05). For `info`, the
+BootROM path was instead proven end-to-end (research note 03) without
+bb10mt's network stack. Residue: does `info` have any use beyond the
+cracked paths? Status: MOSTLY CLOSED.
+
 `bb10mt info` (documented as read-only "Show connected device info") hangs
 with zero output against the connected, normally-booted SQW100-1 on
 10.3.3.2137, while the tool's own --version/--help work. Likely needs a
@@ -295,3 +305,29 @@ Why: determines whether install signatures/policies differ from retail
 Cheapest test: root shell -> read OS image metadata directly; or compare
 installed-bar author signatures with a known-retail device.
 Status: OPEN (evidence leaning DEV-OS).
+
+## Q26. Why did the AutoRoot daemon accept device password "1234"?
+
+(2026-11-29, research note 05): the patched bb10mt connect authenticated
+to 192.168.1.195:4455 with placeholder password "1234" and the full
+handshake succeeded (AES session, key transfer). Either the
+challenge/response validates shape only, or the prior owner left a
+trivial password. Why: affects security posture and whether the
+handshake proves possession of a secret. Cheapest test: repeat with a
+second random password; if both work, auth is shape-only. Status: OPEN
+(non-blocking).
+
+## Q27. Where is root sshd reachable, and does dev mode expose a USB
+network interface on macOS?
+
+(2026-11-29, research note 05): SSH key installed on device via
+AutoRoot's designed mechanism, but full 1-65535 scan of the Wi-Fi IP
+shows NO sshd listener. AutoRoot design (patch.txt) starts root sshd
+(`use.sshd`), and bb10mt's preflight hunts a host 169.254.x.x interface,
+implying USB link-local networking (phone side: 169.254.0.1 per dev-mode
+self-report). macOS may not configure the USB NIC the way Windows does.
+Why: root SSH is the Phase 0 step 7 entry point. Cheapest test: replug
+USB in dev mode (NOT mass storage) and watch for a new enX on the Mac;
+then `ssh root@169.254.0.1`. Alternative: speak the 4455 protocol's
+service-start frame ourselves (frames 0x0600/0x0200/0x0b00 mapped).
+Status: OPEN (top priority, blocking Phase 0 step 7).
