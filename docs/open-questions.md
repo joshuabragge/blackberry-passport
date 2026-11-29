@@ -330,4 +330,11 @@ Why: root SSH is the Phase 0 step 7 entry point. Cheapest test: replug
 USB in dev mode (NOT mass storage) and watch for a new enX on the Mac;
 then `ssh root@169.254.0.1`. Alternative: speak the 4455 protocol's
 service-start frame ourselves (frames 0x0600/0x0200/0x0b00 mapped).
-Status: OPEN (top priority, blocking Phase 0 step 7).
+UPDATE (2026-11-29 later, research note 06 update): post-reboot the phone
+re-enumerates over USB ONLY as the MSC gadget (idProduct 0x8004) even with
+mass storage OFF; no network gadget / new enX appeared on macOS in ANY
+state tried. USB-NIC assumption now unproven on macOS; channel pivoted to
+4455-over-WiFi (alive again post-reboot: ping OK, 4455 open, 1337-1339
+closed until a fresh STARTSERVICES). Root SSH pursuit continues via the
+Wi-Fi channel; USB parked pending author confirmation or need.
+Status: OPEN (blocking Phase 0 step 7; Wi-Fi channel active).
