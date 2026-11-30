@@ -1,0 +1,33 @@
+# Runbook: Post-reboot dev-services revive (4455-designed path)
+
+Proven: session 5 (2026-11-28/29) and session 10 (2026-12-01). Use when the
+Passport has rebooted and port 22 / 8000 refuse connections but 4455 answers.
+
+Preconditions: device IP known (DHCP stable at 192.168.1.195 to date); device
+password 1234; dev mode previously enabled; Mac link-local route available
+(en7 169.254.99.99 per note 05) if USB networking is used; Wi-Fi works.
+
+Steps:
+
+1. Confirm reachability: `nc -z -G 3 192.168.1.195 4455` must succeed. If
+   4455 is dead too, stop — this runbook does not apply (see note 05
+   BootROM procedure instead).
+2. `source tools/env.sh` (vendored dylibs for the patched binary).
+3. Background the connect (it outlives short tool timeouts):
+
+       cd tools/autoroot_v4
+       (./bb10mt_aarch64_darwin_patched2 connect \
+         -i 192.168.1.195 -p 1234 -k ~/.ssh/id_rsa.pub \
+         > /tmp/bb10mt_connect_$(date +%s).log 2>&1 &)
+
+4. Poll for up to 60 s: `nc -z 192.168.1.195 22 && nc -z 192.168.1.195 8000`.
+   Expect both OPEN within ~30 s. 1337-1339 (Web Inspector) may stay closed;
+   they are optional extras, not a failure signal.
+5. Verify login: `python3 tools/ssh_key_login.py 192.168.1.195 devuser \
+   ~/.ssh/id_rsa --cmd "id"` (expect devuser uid).
+6. Proceed with session work.
+
+Safety: the connect is the designed key-transfer + service-start function;
+no novel writes. Single-device rule unaffected. Leave Wi-Fi Sharing and
+USB MSC state notes in the session journal — MSC ON may suppress the SMB
+listener (Q32 hypothesis, session 10).
