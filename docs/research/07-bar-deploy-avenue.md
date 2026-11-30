@@ -1,7 +1,62 @@
 # Research Note 07: `.bar` Deployment Avenue (Q29) — Root and Capability Levers
 
-Date: 2026-11-30
-Status: HYPOTHESIS / PLAN (no device-side results yet)
+## 9. SESSION 7 RESULTS (2026-11-30): avenue probed live — resolved
+
+Obtained a working `blackberry-deploy` (v1.5.0, from Docker image
+`accupara/bbndk:latest`, BBNDK 10.3.1.12 host tools, linux/amd64 under
+OrbStack emulation; env vars QNX_HOST/QNX_TARGET/qcc chain verified).
+
+Deploy-channel results against BLACKBERRY-326A (192.168.1.195,
+dev password `1234`):
+
+- `-listInstalledApps`: SUCCESS. Full app inventory returned (~45+
+  apps incl. dev-source bars, Android-runtime apks, websl bundles).
+- `-listDeviceInfo`: SUCCESS. PIN 0x2bef326a, hwid 0x87002c0a,
+  scmbundle 10.3.3.3216. Devmode PPS object exposes the token
+  validator fields: debug_token_installed=false,
+  debug_token_validation_error="no debug token found", code 1,
+  debug_token_timeout=10d.
+- `-installApp` with unsigned dev-mode bar (portprobe.bar, built
+  in-image with qcc gcc_ntoarmv7le + nativepackager -devMode):
+  `result::failure 881 no debug token found`. Reproducible, exact.
+
+CONCLUSIONS:
+
+1. The 4455 deploy service EXISTS and fully speaks the protocol. The
+   port-8000 agent having no deploy service (NUM_SRVCS=1) is moot —
+   deploy goes through qconnDoor on 4455.
+2. The ONLY gate on installing our own bars on this STOCK device is
+   the debug token (failure 881). Token issuance servers are dead
+   (community-confirmed: PocketJS 2026 post states stock devices are
+   in a deadlock; their workaround was rooting FIRST, then unsigned
+   bars install without any token).
+3. Therefore the bar-install route is CIRCULAR for root on stock
+   firmware: bars need a token (unobtainable offline), tokens needed
+   signing servers, and the community's own workaround is root via
+   pre-rooted AUTOLOADER (flash) — which is out of scope for this
+   project (single irreplaceable device, no reflash).
+4. Residual live avenue within bar-space: the deploy INSTALLER
+   processes attacker-supplied bar payloads with ELEVATED privileges
+   (it must — it writes to root-owned /apps, which devuser cannot).
+   Installer-side parsing flaws (archive handling, symlink/name
+   traversal in MANIFEST/META-INF) would be a root privesc surface.
+   This is vulnerability research, untested, and the only remaining
+   software-only route from inside bar-space. Ranked AFTER exploit-
+   class options elsewhere; CVE-2014-1468 (qconnDoor buffer overflow,
+   pre-10.2) shows this service class has had memory-corruption bugs,
+   though 10.3.3.3216 is far patched.
+
+VERDICT (Q29): ANSWERED for the practical question — bar install
+cannot succeed on stock 10.3.3.3216 without a token, and no offline
+token minting exists in the community. The avenue's value is now as
+RECON and as an installer-privesc research lead, not as a direct root
+lever. G1b pointers shift to: (a) installer parsing weaknesses, (b)
+any future community root primitive for 10.3.3 live-patchless, (c)
+remaining exotic options (setup-skip/firstlaunch PPS vectors — all
+need write access we lack).
+
+Artifacts kept (local, not committed): /tmp/bb10-hello/portprobe.bar;
+docker image accupara/bbndk:latest cached locally.
 Stacked on: session 6 (PR #6); supersedes nothing.
 Related: Q25 (sideload failures), Q27/G1b (root), Q28 (publickey rejection).
 

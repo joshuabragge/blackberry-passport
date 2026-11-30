@@ -433,5 +433,16 @@ Known gaps: debug-token signing infrastructure availability in 2026;
 honors. Why: persistence + capabilities are the two deficits of the
 current G1a channel. Cheapest test: qconn service enumeration, then a
 single dry-run deploy verb with exact-error recording.
-Status: OPEN (planned; research note 07; ranked after
-keyboard-interactive and debug-sshd levers).
+Status: ANSWERED (2026-11-30 session 7, live-probed): deploy channel
+WORKS over 4455 (`blackberry-deploy` v1.5.0 from Docker image
+`accupara/bbndk:latest`); -listInstalledApps and -listDeviceInfo
+succeed; unsigned dev-mode bar install FAILS with `result::failure
+881 no debug token found` — the debug token is the ONLY gate.
+Official token issuance is dead (community-confirmed; signing
+servers decommissioned) and no offline token minting method exists
+publicly. Bar-install for root on STOCK firmware is therefore
+CIRCULAR (bars need a token; the community's own workaround is
+root-first via pre-rooted autoloader — a flash, out of scope here).
+Residual value: recon channel (listInstalledApps/listDeviceInfo work
+perfectly) and a theoretical installer-parsing privesc surface.
+Details: research note 07 §9.

@@ -104,3 +104,44 @@ Via publickey SSH exec:
    deploy hinges entirely on the 4455 channel. Rank accordingly.
 4. Consider debug-sshd experiment moot for Q28 (solved) but still
    useful to learn AuthorizedKeysFile behaviour — LOW priority now.
+
+## CHECKPOINT 7 — blackberry-deploy HUNT COMPLETE; deploy channel live-probed; Q29 ANSWERED
+
+- Sourced a working toolchain WITHOUT any downloads beyond one Docker
+  pull: image `accupara/bbndk:latest` (BBNDK 10.3.1.12 host tools,
+  linux/amd64) contains blackberry-deploy v1.5.0, blackberry-connect,
+  -nativepackager, -signer, -debugtokenrequest, and the full qcc
+  target toolchain. Runs under OrbStack Rosetta emulation on the Mac.
+  Env recipe: QNX_HOST=/.../host_10_3_1_12/linux/x86,
+  QNX_TARGET=/.../target_10_3_1_995/qnx6, PATH+=$QNX_HOST/usr/bin.
+- Built portprobe.bar IN-IMAGE (qcc -Vgcc_ntoarmv7le; minimal ELF;
+  nativepackager -devMode; descriptor needs entry="true" asset form).
+- LIVE PROBES (all read-only or one failed-install, non-destructive):
+  - `-listInstalledApps`: SUCCESS — ~45+ apps listed, mix of dev
+    bars, apks, websl bundles. Deploy service fully functional.
+  - `-listDeviceInfo`: SUCCESS — PIN 0x2bef326a, hwid 0x87002c0a,
+    scmbundle 10.3.3.3216, devmode PPS shows
+    debug_token_installed:false, validation_error "no debug token
+    found" (code 1).
+  - `-installApp portprobe.bar`: `result::failure 881 no debug
+    token found`. Clean, exact, reproducible.
+- Q29 ANSWERED: bar install on STOCK 10.3.3.3216 is gated SOLELY by
+  debug token; official issuance dead; no known offline minting;
+  community workaround is root-first-via-autoloader (flash, out of
+  scope). Route is circular for root. Residual value: recon verb set
+  (listInstalledApps/listDeviceInfo), and theoretical
+  installer-parsing privesc surface (bar payload processed by an
+  ELEVATED installer that writes to /apps).
+- Cross-session consistency: Q28 entry in open-questions.md was
+  independently resolved by the debug-sshd experiment with the SAME
+  root cause and fix found here via ssh_key_login.py. Two
+  independent confirmations; problem closed with high confidence.
+- Artifacts: /tmp/bb10-hello/portprobe.bar kept locally (NOT committed
+  per repo hygiene; bar is reproducible from note 07 §9 recipe).
+  Docker image cached: accupara/bbndk:latest.
+
+NEXT ranked options for G1b (updated): installer-parsing surface
+(bar/sandbox filesystem fuzzing of the deploy INSTALL path),
+qconnDoor 4455 protocol reimplementation for arbitrary
+SERVICE verbs beyond deploy's client vocabulary, or accept
+devuser-plateau and pursue L2/L3 goals that devuser permits.
