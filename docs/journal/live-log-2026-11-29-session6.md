@@ -287,3 +287,31 @@ REMAINING (next):
 - Recon via new shell channel: /proc/partitions etc. (Phase 0 step 7).
 - Keyboard-interactive password path: still worth one trial for the
   record (works without the key if password known).
+
+## CHECKPOINT 11 — first recon sweep via durable SSH (session 6, post-merge)
+
+Channel: production :22 publickey (devuser), tool upgraded (drain-until-EOF
+read fix for large outputs). All commands read-only.
+
+Results:
+- PARTITION MAP (via ls /dev/emmc + df): boot0/boot1, cal_work0, dmi0,
+  nvram0, os0/os1 (+t178/t179 tilt-partition variants), radio0 (+t17x),
+  rpmb0, uda0, user0. /dev/hd5/hd6/hd7 (+t178/t179 variants) as raw disks.
+  Mount table: / = /dev/emmc/user0 (58 GB, 22% used); /base = os0t179
+  (768 MB, full); /radio = radio0t17; /efs = cal_work0. df shows every
+  system volume pinned at 100% (read-only sandboxes), user volume is the
+  writable one.
+- KERNEL/uname via devuser shell: QNX BLACKBERRY-326A 8.0.0 2018/02/21
+  MSM8974AA_ES1.1_PVS14SB1_WINDERMEREEMEA_Rev:05 armle. NOTE: qconn's
+  earlier "QNX 6.5.0" line contradicts; likely different binaries on
+  PATH (session 7 log also corrects to 8.0.0) — reconcile in Q24.
+- /proc/version: Permission denied (procfs restricted even to devuser).
+- QNX lesson: /proc/partitions etc. are LINUX paths; /proc exists but is
+  sparse/perm-restricted. Partition truth comes from /dev/emmc + df.
+- /var/pps listing captured (partial): qconndoor, radio, remote-admin,
+  rimlocp, upd, usb, wlan... — full sweep of install/deploy-relevant
+  PPS objects is the NEXT item (feeds Q29 bar-deploy instrumentation).
+
+NEXT: PPS object inventory (qconndoor, upd, remote-admin detail), OS
+image metadata under /base (Q24), authmaster/keystore locations,
+installer log locations for the Q25 failure evidence hunt.
