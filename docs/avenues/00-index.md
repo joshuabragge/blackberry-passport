@@ -210,39 +210,6 @@ Precondition before any attempt: pin the true kernel identity (Q19 residue:
 6.5.0 vs 8.0.0 readings conflict). Kernel-fuzzing probes are crash-risky on
 the single device — staged, owner-approved, per ADR-0005 discipline.
 
-## A18. Primitive-composition chains [RESEARCH READY; note 10]
-
-Composition framing: treat each published CVE (notes 08/09) as ONE atomic
-primitive at ONE trust boundary, then chain two or three unrelated atoms
-across boundaries. Full framework and per-chain detail in
-`docs/research/10-cve-composition-framework.md`; headline chains:
-
-- **Chain 1 "DoS-to-race"** (SHORTLIST): deterministic crash atom × race
-  window during elevated-service respawn (installsd/compositeservice class).
-  Only chain with an on-demand trigger; killed-process races are well-trodden
-  ground with public methodology. Serves G1b (+G1a persistence side-effects).
-- **Chain 2 "Leak-then-corrupt"** (SHORTLIST, gated on Q19): 3892/9369
-  loader-env layout leak × any corrupt atom (22156/32024/1468-class). Under
-  the no-ASLR 6.5 reading the leak stage is unnecessary (chain simplifies).
-- **Chain 3 "Uid-union"** (CONDITIONAL): browser/WebKit sandbox uid ∪ devuser
-  reads; capped by read-union ≠ grant-union boundary; cheap identity sweep
-  only.
-- **Chain 4 "Qnet hop"** (QUEUED, rides existing Qnet check): 3891 identity
-  forgery as a durable G1a entry vector, composed with any local elevation.
-- **Chain 5 "Samba crossover"** (QUEUED-behind-banner): SambaCry × BB10
-  file-sharing; blocked on owner toggling file sharing ON for the banner.
-- **Chain 6 "Desktop-role flip"** (BACKLOG): invert the direction — use the
-  desktop's trusted role in the pairing/Samba-over-USB protocols; only
-  valuable with a device-bound relay verb; scratch-space rule applies.
-- **Chain 7 "Cross-version harvest"** (DEFERRED): diff 2024-2026 QNX advisory
-  bug classes against the BB10 fork's actual binaries (A16/A3 corpus); best
-  long-term AI-automation workload; sequenced after Q30 parser-reachability
-  facts.
-
-Parent avenue: A17 remains the ATOM-hunting avenue; A18 composes its atoms.
-Q31 opened alongside (crash-atom victim identification; procfs version
-bracket) — see open-questions.md.
-
 ## Cross-avenue: Discord recon
 
 Ask the Android-on-Passport community (Discord linked from the Helmbold
