@@ -31,3 +31,9 @@ Safety: the connect is the designed key-transfer + service-start function;
 no novel writes. Single-device rule unaffected. Leave Wi-Fi Sharing and
 USB MSC state notes in the session journal — MSC ON may suppress the SMB
 listener (Q32 hypothesis, session 10).
+
+Session-10 addendum (owner-confirmed): the 31 GB FAT32 "NO NAME" disk that
+appears when USB MSC is ON IS the Passport's media card — if it mounts,
+inspect it read-only first; expect occasional vanishing from the bus (note
+06 regression). With MSC ON, expect SMB (445/139) to be unreachable even
+with Wi-Fi Sharing ON — toggle MSC OFF before any SMB-dependent work.

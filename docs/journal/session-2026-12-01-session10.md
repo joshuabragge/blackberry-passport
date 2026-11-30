@@ -79,10 +79,12 @@ generation: 8.0-era, root-gated strings probe still open).
 - **Q32 (new): Why is SMB unreachable while Wi-Fi Sharing reads ON?**
   Candidate hypotheses recorded in F2. Decision-relevant for Chain 5.
   First discriminator: toggle USB MSC OFF → re-probe 445/139.
-- **Q8b refinement:** the phantom 31 GB FAT32 disk — was it the Passport's
-  media card via MSC, or another bus occupant (the RTL9210B is an NVMe-to-
-  USB bridge; a non-Passport drive is plausible)? Needs a controlled
-  re-test with ONLY the Passport on the USB bus.
+- **Q8b refinement:** ~~the phantom 31 GB FAT32 disk~~ **RESOLVED by owner
+  confirmation (2026-12-01):** it was the Passport's media card exposed via
+  USB MSC. The disappearance before read-only mount remains consistent with
+  the note 06 USB-MSC regression; a controlled retest (Passport alone on
+  the bus, MSC ON, immediate mount) is still worthwhile for note 06, but
+  attribution is no longer in question.
 - **Q19 residue:** still root-gated (procnto strings probe remains the
   decisive step; unchanged).
 
@@ -111,4 +113,6 @@ Device healthy at session close (sshd/qconn responding).
 
 Findings PR branch: `sessions/session-10-msc-samba` (this file + live log
 + runbook snippet + avenue/open-questions ledger updates). Merged-main
+baseline: d3d6549.
+nippet + avenue/open-questions ledger updates). Merged-main
 baseline: d3d6549.
