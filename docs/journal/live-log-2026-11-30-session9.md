@@ -45,3 +45,66 @@ forward).
 See note 09: ranked attack-surface survey; then group-name hunt
 (option a) as the next live experiment; 4455 client-side surface
 analysis handed to the parallel agent with our findings.
+
+## CHECKPOINT 3 — setuid census (partial; FS walk interrupted by device sleep)
+
+Partial results before the session dropped (dirs scanned: /bin,
+/sbin, /usr/bin, /usr/sbin, /var/etc):
+- /usr/bin/ping: setgid 0o275
+- /usr/bin/ping6: setgid 0o275
+- /usr/bin/traceroute: setgid 0o275
+- /usr/bin/traceroute6: setgid 0o275
+- NO setuid root binaries found in any scanned dir.
+Interpretation: classic QNX setuid-privesc surface appears ABSENT
+(devuser -> root via suid gadget is not a lever here). The four
+setgid-dialup-ish binaries are likely relics, not privesc vectors.
+Tooling: tools/device-probes/setuid_scan.py (SFTP walker; needed
+QNX st_mode masking fixes; full-FS scan version exists but the
+auth failed once SSH dropped, rerun pending when device window
+returns).
+
+## CHECKPOINT 4 — device session dropped mid-survey
+
+- SSH 22: connection refused. Port 8000: closed. Ping OK (RTT rose
+  to 72-140 ms), 4455: OPEN.
+- Pattern consistent with prior runbooks: device sleep/dev-mode
+  expiry killed the sshd + qconn channels; 4455 daemon still answers.
+- Recovery per runbook requires bb10mt connect (owner interaction or
+  the documented keep-alive relaunch). NOT attempted autonomously
+  beyond checking state; parked until owner returns or next window.
+
+## CHECKPOINT 5 — CVE/methodology research recorded (note 09)
+
+Attack-surface survey drafted in
+docs/research/09-attack-surface-survey.md. Highlights:
+- BB10/QNX published CVE corpus is thin; kernel CVEs mostly out of
+  range for kernel 8.0.0 (most published bugs target 6.x/7.0 SDP).
+- Methodology sources: MWR Troopers "99 Problems But a Microkernel
+  Ain't One" (syscall fuzzer, messaging/PPS attacks, BB10-specific),
+  BlackHat Asia 2018 "Analyzing & Breaking QNX" (RELRO break
+  CVE-2017-3893, LD_DEBUG=imposter local bypass, exploit mitigations
+  state), Midnight Blue CVE-2017-3891 (Qnet UID forgery; Qnet
+  presence = severe).
+- Local surface classes for devuser on THIS device: (1) setuid
+  binaries — census says none exist; (2) Qnet — untested on-device,
+  high-value check; (3) procmgr abilities abuse (interrupt attach,
+  custom ISRs in kernel space) per BlackHat talk; (4) qconnDoor 4455
+  service verbs beyond deploy client vocabulary (parallel agent's
+  thrust); (5) deploy service installer parsing (elevated-writer);
+  (6) PPS write paths (denied for devuser in current census but
+  read-only census incomplete).
+- Historical reminder: CVE-2014-1468 qconnDoor buffer overflow =>
+  pre-10.2 devices; ours (10.3.3.3216) is past that fix, but the
+  service class has a memory-corruption history worth respecting.
+
+## STATUS
+
+Awaiting device window. Highest-value next live experiments, ranked:
+1. Qnet presence check (pidin for io-net/qnet; /dev/qnet existence)
+   — one command; CVE-2017-3891 would be a genuine root-class lever
+   if Qnet is loaded.
+2. Window-group hunt (option a from display probe): find navigator
+   group names via slog2/PPS readables; screen_join_window_group();
+   retest pixels.
+3. Input-provider context probe (SCREEN_INPUT_PROVIDER_CONTEXT).
+4. Full-FS setuid rescan (background tool is ready).

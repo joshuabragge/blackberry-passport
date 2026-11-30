@@ -446,3 +446,28 @@ root-first via pre-rooted autoloader — a flash, out of scope here).
 Residual value: recon channel (listInstalledApps/listDeviceInfo work
 perfectly) and a theoretical installer-parsing privesc surface.
 Details: research note 07 §9.
+
+## Q30. What component/patch inventory does the device actually run (CVE applicability gate)?
+
+(2026-11-30, research note 08; PARTIALLY EXECUTED same day — see
+docs/research/q30-inventory-checklist.md + q30-raw-2026-11-30.txt):
+(a) kernel identity: BOTH channels now report QNX 8.0.0 armle
+(MSM8974AA_ES1.1_PVS14SB1_WINDERMEREEMEA, build 2018/02/21 — matching the
+DEV-image date, Q24); the session-5 6.5.0 reading is attributed (working
+theory) to a different binary invocation, but the KERNEL-GENERATION
+question (6.5-era vs 8.0-era codebase) stays OPEN — /proc/boot/procnto*
+is EPERM to devuser, so the decisive strings probe is ROOT-GATED;
+(b) Samba: 445/139 REFUSED at census time (file sharing toggled OFF) —
+version UNKNOWN, needs an owner toggle + impacket negotiate re-run;
+(c) slinger: no listener/banner evidence — closed as a live surface;
+(d) phrelay/4868: CLOSED — CVE-2013-2687 dormant;
+(e) BMP codec: CONFIRMED ON-DEVICE (/proc/boot/img_codec_bmp.so,
+libimg.so, img_ifs.conf) — CVE-2021-32024 upgraded from theoretical to
+artifact-confirmed; which daemon loads it is root-gated;
+(f) sshd/OpenSSL banners unchanged (6.2 / 1.0.2g).
+Why it still matters: items (a), (b), (e) are the live gates on A17
+Tier-1 execution. Cheapest next tests: owner toggles file sharing ON for a
+Samba-version probe; the root session (via a note-07/A17 lever) runs the
+procnto strings probe and loaded-lib map. Status: PARTIALLY CLOSED
+(device-side facts recorded; Samba version + kernel-generation + daemon
+attribution remain).

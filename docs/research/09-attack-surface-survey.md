@@ -121,3 +121,64 @@ surface (parallel agent, in progress), (2) Qnet if present,
 (4) procmgr abilities abuse if the audit surprises us. Meanwhile the
 devuser track (display groups, persistence, daemons) delivers project
 value regardless of whether root ever arrives.
+
+---
+
+## 6. ADDENDUM (2026-12-01): reconciliation with note 08 (parallel agent)
+
+A parallel agent produced docs/research/08-cve-leverage-survey.md covering
+the same territory from the OPPOSITE kernel-identity reading. Points of
+agreement and divergence:
+
+**Agreement (high confidence, both notes):**
+- Published CVE corpus is thin; no confirmed direct devuser→root lever
+  for THIS build in the public record.
+- CVE-2014-1468 (qconnDoor overflow) fixed in our build's ancestry; not
+  directly usable but defines the bug class to hunt in the 4455 protocol
+  work.
+- MWR Troopers deck is the canonical methodology source (their copy:
+  2014 edition; my copy: 2016 edition; both document syscall fuzzing +
+  messaging/PPS attacks; the 2014 deck additionally claims "2 exploitable
+  kernel bugs" and an arbitrary kernel r/w primitive for QNX 6.5).
+
+**Divergence — kernel identity (Q19) is now the decisive question:**
+- Note 08 assumes the "QNX 6.5.0" qconn-spawned `uname` reading is TRUE,
+  making CVE-2021-32025 (kernel EoP, SDP 6.4.0-7.0) the top G1b lead and
+  CVE-2021-22156 (BadAlloc calloc overflow, ≤6.5.0 SP1) a strong
+  supporting primitive.
+- This note weighs the "8.0.0" reading (three independent sources:
+  qconn Info, pidin, devuser SSH uname) as the real kernel version, with
+  6.5.0 possibly a compat string or a different-binary artifact.
+- Note 08's strongest counterargument: the qconn Metasploit module
+  (EDB-21520) was authored for QNX 6.5.0 and works against our device's
+  launcher semantics, and the frozen-2018 argument means ANY
+  pre-2018-discovered bug is unpatched regardless of version-string
+  labeling.
+
+**Ledger additions note 08 contributes that this note lacked:**
+- CVE-2021-32024 (BMP codec RCE, 6.4-7.1) — high value if any elevated
+  process parses images from user-writable paths.
+- CVE-2020-6932 (slinger httpd, CVSS 10, file read + RCE) — needs only a
+  presence check.
+- CVE-2013-2687 (Phrelay/Phditto port 4868 stack overflow) — needs only
+  a presence check.
+- Samba family (CVE-2017-7494 SambaCry et al.) — SMB already answers on
+  our device (bb_backup.py works); a version banner costs one packet.
+- CVE-2017-3891/3892/9369 as exploit-enablement (PRNG/loader-env), not
+  standalone.
+
+**Unified ranked live-experiment queue (merging both notes):**
+1. KERNEL IDENTITY SETTLEMENT (Q19): repeated uname from multiple
+   spawned contexts; qnxosinfo/kerminfo reads; compare binary
+   timestamps of /proc/boot. EVERYTHING in the CVE plan hinges here.
+   Zero risk, minutes.
+2. Qnet presence (pidin/io-net modules; /dev/qnet).
+3. Samba version banner via existing SMB tooling.
+4. Listener inventory (sin/pidin/netstat-equivalent) — decides slinger
+   and Phrelay presence in one sweep.
+5. BMP-parser surface inventory (who parses BMPs: thumbnailer? home
+   screen background renderer?).
+6. Display window-group hunt (independent track, per proposal PR #9).
+7. 4455 protocol verbs (parallel agent owns).
+8. THEN choose the memory-corruption target by what 1-5 reveal;
+   syscall-fuzzer work only with owner-approved crash staging.

@@ -51,6 +51,28 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-11-30 (session 8, same-day continuation): Q30 partial inventory
+  EXECUTED read-only over the live device — CVE-2021-32024 surface
+  ARTIFACT-CONFIRMED.** First CVE-survey ground truth: `/proc/boot/
+  img_codec_bmp.so` + `libimg.so` present on-device; slinger and
+  phrelay/4868 closed as live surfaces; Samba off at census (version
+  pending owner toggle); both exec channels now print `uname` QNX 8.0.0
+  armle (2018/02/21 DEV build), kernel-generation question now root-gated
+  (`procnto` unreadable as devuser). Raw capture:
+  `docs/research/q30-raw-2026-11-30.txt`.
+- **2026-11-30 (session 8): CVE leverage survey — A17 opened (desk research,
+  no device interaction).** Systematic sweep of published vulnerabilities
+  against the frozen 10.3.3/QNX stack
+  (`docs/research/08-cve-leverage-survey.md`). Top G1b leads:
+  CVE-2021-32025 (QNX kernel elevation of privilege, SDP 6.4.0-7.0 —
+  precondition is local code execution, which devuser SSH already gives),
+  CVE-2021-22156 (BadAlloc calloc() overflow, 6.5.0 SP1 and earlier), and
+  the MWR Labs Troopers 2014 QNX 6.5 kernel research (no CVEs; published
+  syscall-fuzzing methodology plus claims of two exploitable kernel bugs
+  and an arbitrary kernel r/w primitive). Component leads (Samba version,
+  slinger httpd, phrelay) gated behind new Q30 inventory. Includes
+  explicitly set-aside items (2025-26 SDP 7.x/8.x CVEs, browser/Flash,
+  Android runtime, BlueBorne) with reasons recorded.
 - **2026-11-29 (session 6): qconn privilege reality CORRECTED; devuser
   code execution stands, root claim withdrawn.** Privilege probes (file
   ownership, root-owned-file reads, pidin EPERM) prove the port-8000
