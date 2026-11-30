@@ -243,3 +243,47 @@ MAJOR CORRECTION to session 5 claim "ROOT ACHIEVED via qconn":
   Command path per runbook: `service launcher` + `start/flags run <cmd>`
   with decoy arg1. Existing tooling: tools/ssh_legacy.py (legacy KEX) —
   but first the qconn write happens over port 8000 protocol.
+
+## CHECKPOINT 10 — Q28 SOLVED: publickey login WORKS on production sshd :22 (session 6, late)
+
+Root cause chain (all evidence on record):
+- Debug-sshd experiment (OpenSSH_6.2 QNX build on device port 2222, our
+  uploaded PEM host key) delivered the exact rejection line:
+  "userauth_pubkey: unsupported public key algorithm: rsa-sha2-512".
+- paramiko 5.1.0 _finalize_pubkey_algorithm() picks the USERAUTH signature
+  algorithm from transport.preferred_pubkeys — a DIFFERENT list from the
+  host-key list (preferred_keys). We had set only the latter; rsa-sha2-512
+  was silently chosen. (Transport.server_sig_algs patch attempt invalid —
+  attribute doesn't exist in 5.1.0.)
+- FIX: set t._preferred_pubkeys = ("ssh-rsa",) alongside the existing
+  legacy KEX/MAC patches. Applied permanently in tools/ssh_key_login.py.
+
+PROOF:
+- Debug sshd 2222: "PUBLICKEY AUTH OK on 2222 (ssh-rsa/SHA-1 signature)",
+  command executed (DBG_KEYLOGIN_OK echoed; channel/throughput lines clean).
+- PRODUCTION sshd :22 via patched tool: "PUBLICKEY AUTH OK (devuser)" +
+  uname output: "QNX BLACKBERRY-326A 8.0.0 2018/02/21 ... MSM8974AA ...
+  WINDERMEREEMEA" + PRODUCTION_KEYLOGIN_OK. First shell command set run
+  as interactive-equivalent devuser session over durable port 22.
+- Note: uname via devuser shell differs from earlier qconn "uname"
+  (QNX 6.5.0) — reconcile in Q24 ledger (kernel vs uname utility sources).
+
+SIDE DISCOVERY (upload debugging): qconn launcher NEEDS the inner
+sh -c command double-quoted as ONE argument ("\"cmd\""), else only the
+first word reaches sh; symptoms are silent no-op writes with OK pid.
+This retroactively explains the burst-write failures (loops failed,
+paced singles worked) AND is now a hard rule in the qconn workflow.
+Also: nc port probes KILL one-shot debug daemons (sshd -d exits after
+the first connection) — probe with the real client, never nc.
+
+KEEP-ALIVE: died mid-session (ports 22/8000 closed silently);
+re-established cleanly with same recipe (connect pid 80758, log
+/tmp/bb_connect5.log). Durable sshd channel no longer depends on it.
+
+REMAINING (next):
+- Land these results on PR #6 (commit pending).
+- Device housekeeping: rm stale authorized_keys duplicate, /tmp dbg
+  files, seqtest/wraptest/qt_single/dbg* probes; keep backup + key.
+- Recon via new shell channel: /proc/partitions etc. (Phase 0 step 7).
+- Keyboard-interactive password path: still worth one trial for the
+  record (works without the key if password known).

@@ -391,5 +391,47 @@ key store instead. Why: interactive SSH is the durable entry point
 its log names the exact rejection reason. Stage reached: config written
 and verified (/tmp/sshd_test.conf); host key upload pending (PEM via
 chunked echo is quoting-fragile; line-wise echo + read-back next).
-Status: OPEN (debug-sshd experiment staged; keyboard-interactive trial
-queued in parallel).
+Status: ANSWERED (session 6 late, live-log CP10).
+
+RESOLUTION: the debug-sshd experiment (device-side sshd -d on 2222,
+Mac-generated PEM host key uploaded line-wise, config /tmp/sshd_test.conf)
+delivered the ground-truth rejection line: "userauth_pubkey: unsupported
+public key algorithm: rsa-sha2-512". Root cause was CLIENT-side:
+paramiko 5.1.0 picks the userauth signature algorithm from
+transport._preferred_pubkeys (separate from the host-key list we had
+already restricted); unset, it defaults to rsa-sha2-512, which OpenSSH
+6.2 predates and rejects. Fix: set _preferred_pubkeys = ("ssh-rsa",)
+(plus the existing ssh-rsa SHA-1 host-key registration, group14-sha1
+KEX, hmac-sha1 MAC). Applied permanently in tools/ssh_key_login.py.
+PROOF: publickey login succeeded against BOTH the debug sshd (2222) and
+the PRODUCTION dev-mode sshd (:22) as devuser, executing remote
+commands (uname returned "QNX BLACKBERRY-326A 8.0.0 ... MSM8974AA
+WINDERMEREEMEA"). The authorized-key file content, permissions, and
+filenames were never the problem. NOTE for Q24/Q19: uname via devuser
+shell says 8.0.0 where the earlier qconn-spawned uname said 6.5.0 —
+reconcile (different uname binaries / kernel vs utility sources).
+Housekeeping consequence: do NOT remove either authorized_keys or
+authorized_keys2 until we identify which one the production sshd
+actually reads; both must be treated as load-bearing.
+
+## Q29. Can `.bar` installs be made to work via the dev-mode deploy service, and would they grant capabilities beyond devuser?
+
+(2026-11-30, research note 07): Q25 refuted the **on-device UI sideload**
+channel (long-press installs fail universally). The development-mode
+**deploy** channel (qconn-stack service used by `blackberry-deploy` /
+Momentics) is a DIFFERENT code path and has never been tested on this
+device. Precondition probe: enumerate the qconn service list on port
+8000 for a deploy/app-install service (read-only, minutes). If present,
+minimal no-op bar deploy; if it runs, we gain Tier A (durable code exec
+channel, replaces fragile keep-alive). Central unverified hypothesis:
+whether bar-deploy on this OS build grants elevated QNX capabilities
+(Tier B — would unblock the Q28 debug-sshd experiment by allowing
+port-bind/daemon-spawn) or even root (Tier C — long shot; requires
+deploy-service flaw or capability escalation beyond anything verified).
+Known gaps: debug-token signing infrastructure availability in 2026;
+`blackberry-deploy` binary archaeology; which capabilities this build
+honors. Why: persistence + capabilities are the two deficits of the
+current G1a channel. Cheapest test: qconn service enumeration, then a
+single dry-run deploy verb with exact-error recording.
+Status: OPEN (planned; research note 07; ranked after
+keyboard-interactive and debug-sshd levers).
