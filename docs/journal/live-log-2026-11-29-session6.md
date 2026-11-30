@@ -336,3 +336,19 @@ NEXT probes (all read-only): /dev/slog2 interface, /pps/services/hw_info
 attempt the deployment-manager history objects (depmgr equivalents:
 /ppss/services/enterpriseappworld etc.), check authentication object for
 the devuser's ability grants.
+
+## CHECKPOINT 13 — hw_info inventory captured; PR opened for recon work (session 6, cont.)
+
+- /pps/services/hw_info/inventory: FULL hardware inventory captured
+  (WINDERMEREEMEA Rev:05, MSM8974AA ES1.1 PVS14SB1, 4x Krait 2265MHz,
+  3GB Samsung SDRAM, Toshiba eMMC 032GE4 mfg 2014-08, PM8941/PM8841
+  PMICs, camera/sensor part IDs, Processor_UID 0d49f10e-0000000b).
+  Feeds Q16/Q24 ground truth.
+- /pps/services/settings/: control, keypress_shortcuts, status only —
+  no installer object. Installer is not a PPS publisher (model note).
+- /var/pps/services/ listing returned EMPTY via devuser SSH — empty
+  vs denied unresolved (discriminate next).
+- system_info/control exists; status sub-object naming differs from
+  hw_info (inventory) — pattern: hw_info uses inventory, settings uses
+  status/control.
+- Branch: sessions/8-recon-via-ssh; PR to be opened now.
