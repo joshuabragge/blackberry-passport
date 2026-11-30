@@ -22,7 +22,9 @@ REVISED (2026-11-29 session 6) into two criteria:
   reasons (Q28). Candidate levers, cheapest first: keyboard-interactive
   auth with the real dev-mode password; debug-sshd ground-truth log;
   AutoRoot patchdata levers (sud.cfg etc.) — which themselves need root
-  unless applied through the designed 4455 channel.
+  unless applied through the designed 4455 channel; bar-deploy
+  capability escalation via the dev-mode deploy service (Q29, see
+  research note 07).
 
 Original problem statement (retained for the record): every on-device
 `.bar` install fails universally (Q25), so no code can be installed by
