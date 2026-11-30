@@ -28,7 +28,7 @@ Effort: L / M / H (lower better). Success and AI automatability: L / M / H
 | A1c | libc-level shim | H | M | M | L2 | A1 CANDIDATE |
 | A1d | Custom syscall bridge | H | L-M | M | L2 | A1 CANDIDATE (last resort) |
 | A16 | Boot-chain certificate comparison | L | unknown | H | L3 | L3 THREAD |
-| A17 | CVE patch-gap leverage | M | L-M | M-H | G1b (+L3 raw material) | RESEARCH READY (note 08) |
+| A17 | CVE patch-gap leverage | M | L-M | M-H | G1b (+L3 raw material) | RESEARCH READY — Q30 partial inventory done (note 08 + checklist) |
 | A2 | EDL hardware identification | L | L (acceptance) | M | L3 | L3 THREAD (identification only) |
 | A3 | Autoloader corpus + downgrade | L / H risk | L-M | M | L3 | DEFERRED |
 | A4 | SD rescue-boot scan | L | very L | L | L3 | DEFERRED |

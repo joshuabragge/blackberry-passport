@@ -1,0 +1,360 @@
+KEX OK; host key: cf:1a:b7:5f:d4:05:f9:0e:c4:1c:62:87:48:a7:96:22
+PUBLICKEY AUTH OK (devuser)
+===UNAME===
+QNX BLACKBERRY-326A 8.0.0 2018/02/21-10:54:19EST MSM8974AA_ES1.1_PVS14SB1_WINDERMEREEMEA_Rev:05 armle
+===WHICH_UNAME===
+/bin/uname
+-rwxr-xr-x   1 root      nto            6204 Feb 21  2018 /bin/uname
+===PIDIN_ARG===
+
+KEX OK; host key: cf:1a:b7:5f:d4:05:f9:0e:c4:1c:62:87:48:a7:96:22
+PUBLICKEY AUTH OK (devuser)
+===PIDIN===
+===EXIT===
+0
+===PIDIN_INFO===
+
+KEX OK; host key: cf:1a:b7:5f:d4:05:f9:0e:c4:1c:62:87:48:a7:96:22
+PUBLICKEY AUTH OK (devuser)
+===IO_NET===
+1
+17
+187
+2
+24
+29
+autoconnect
+config
+netmanager
+pppmgr
+===NETSTAT===
+===SOCKINFO===
+===PS===
+
+[pid 23924937]
+QNX BLACKBERRY-326A 8.0.0 2018/02/21-10:54:19EST MSM8974AA_ES1.1_PVS14SB1_WINDERMEREEMEA_Rev:05 armle
+[pid 23945417]
+     pid Arguments
+couldn't open /proc/1/as: Operation not permitted
+couldn't open /proc/12390402/as: Operation not permitted
+couldn't open /proc/73731/as: Operation not permitted
+couldn't open /proc/1286148/as: Operation not permitted
+couldn't open /proc/3182597/as: Operation not permitted
+couldn't open /proc/8198/as: Operation not permitted
+couldn't open /proc/16391/as: Operation not permitted
+couldn't open /proc/16392/as: Operation not permitted
+couldn't open /proc/28681/as: Operation not permitted
+couldn't open /proc/16394/as: Operation not permitted
+couldn't open /proc/57355/as: Operation not permitted
+couldn't open /proc/167948/as: Operation not permitted
+couldn't open /proc/49165/as: Operation not permitted
+couldn't open /proc/98318/as: Operation not permitted
+couldn't open /proc/98319/as: Operation not permitted
+couldn't open /proc/49168/as: Operation not permitted
+couldn't open /proc/122897/as: Operation not permitted
+couldn't open /proc/98322/as: Operation not permitted
+couldn't open /proc/249875/as: Operation not permitted
+couldn't open /proc/20787220/as: Operation not permitted
+couldn't open /proc/167957/as: Operation not permitted
+couldn't open /proc/188438/as: Operation not permitted
+couldn't open /proc/241687/as: Operation not permitted
+couldn't open /proc/507928/as: Operation not permitted
+couldn't open /proc/446489/as: Operation not permitted
+couldn't open /proc/127002/as: Operation not permitted
+couldn't open /proc/188443/as: Operation not permitted
+couldn't open /proc/139292/as: Operation not permitted
+couldn't open /proc/512029/as: Operation not permitted
+couldn't open /proc/10768414/as: Operation not permitted
+couldn't open /proc/266271/as: Operation not permitted
+couldn't open /proc/200736/as: Operation not permitted
+couldn't open /proc/458785/as: Operation not permitted
+couldn't open /proc/466978/as: Operation not permitted
+couldn't open /proc/282659/as: Operation not permitted
+couldn't open /proc/548900/as: Operation not permitted
+couldn't open /proc/327717/as: Operation not permitted
+couldn't open /proc/786470/as: Operation not permitted
+couldn't open /proc/23339047/as: Operation not permitted
+couldn't open /proc/12296232/as: Operation not permitted
+couldn't open /proc/2396201/as: Operation not permitted
+couldn't open /proc/1482794/as: Operation not permitted
+couldn't open /proc/729131/as: Operation not permitted
+couldn't open /proc/712748/as: Operation not permitted
+couldn't open /proc/2498605/as: Operation not permitted
+couldn't open /proc/2510894/as: Operation not permitted
+couldn't open /proc/2527279/as: Operation not permitted
+couldn't open /proc/2535472/as: Operation not permitted
+couldn't open /proc/8323121/as: Operation not permitted
+couldn't open /proc/2560050/as: Operation not permitted
+couldn't open /proc/2564147/as: Operation not permitted
+couldn't open /proc/2568244/as: Operation not permitted
+couldn't open /proc/2613301/as: Operation not permitted
+couldn't open /proc/3182646/as: Operation not permitted
+couldn't open /proc/23339063/as: Operation not permitted
+couldn't open /proc/3059768/as: Operation not permitted
+couldn't open /proc/23339065/as: Operation not permitted
+couldn't open /proc/3117114/as: Operation not permitted
+[pid 24035529]
+adc-msm.so                             libpmconfig-windermere.so
+adc-pm89xx.conf                        libpmconfig-windermere.so.1
+adc-pm89xx.so                          libpmem_client.so
+adc-qpmic-8941.so                      libpmemext.so
+adc-qpmic.conf                         libpmic.so
+adc_drv_asic_BF.so                     libpmic_client.so
+authentication                         libpmic_lib.so
+backlight                              libpmic_main.so
+bam_drv.so                             libpmic_npa.so
+batid-crypto-dsrb-qpmic_8941.so        libpmic_qcore.so
+batid-nrb-qpmic.so                     libpng.so
+batid-nrb-qpmic_8941.so                libpng16.so.0
+battmgr                                libpool.so
+batusb.so                              libpower-main.so
+bb10-0001.png                          libpower-main.so.1
+bb10-0003.png                          libpower-pps.so
+bb10_common.spf                        libpower-pps.so.1
+bbsanity                               libpower-qpmic-8941.so
+bide-msm8x60                           libpower-qpmic-8941.so.1
+bkltctl                                libpower_utils_asic_BF.so
+bmetrics                               libpowerdown.so
+bmetrics_cli                           libpowerdown.so.1
+cam-disk.so                            libpowusb.so
+charge_and_drain.png                   libpowusb.so.1
+charge_device.png                      libpps.so
+charge_monitor                         libpps.so.1
+chrg-qpmic-8941.so                     libpwrd-common.so
+chrgalg-lion.so                        libpwrd-common.so.1
+cpuctl                                 libqdi.so
+create_symlinks                        libqdi_asic_BF.so
+dalconfig-devalphax.so                 libqdidsihost.so
+dalconfig-euphrates.so                 libqdidsihost_asic_BF.so
+dalconfig-mjolnir.so                   libqdiedphost.so
+dalconfig-mtp8974.so                   libqdiedphost_asic_BF.so
+dalconfig-ontario.so                   libqdiplatform_asic_BF.so
+dalconfig-parana.so                    libqdss.so
+dalconfig-tigris.so                    libqrs_asic_BF.so
+dalconfig-windermere.so                libquip_encryption.so
+dalconfig-windermerewichita.so         libquip_encryption.so.1
+dalconfig.so                           libramdump-qc8974.so
+dallas.spf                             libramdump-qc8974.so.1
+dallas_control.spf                     libramdump.so.1
+dallas_log.spf                         libreset-cause-common.so
+devalphax.spf                          libreset-cause-common.so.1
+devb-sdmmc-rim-msmsdcc                 librpm_qcore_asic_BF.so
+devc-sermsm8x60                        librtas.so
+devc-uartdm_bf-pm                      librtas.so.1
+devcfg_ce_asic_BF.so                   libsanity-common.so
+devcfg_clock.so                        libsanity-common.so.1
+devcfg_i2c_asic_BF.so                  libsbgse56.so
+devcfg_sd_asic_BF.so                   libsbgse56.so.0
+devcfg_slimbus_asic_BF.so              libsbgse56.so.0.0
+devcfg_uart_asic_BF.so                 libsbgse56.so.6
+devcfg_usb8974.so                      libsecure_dispatcher-msm8x60.so
+devpm-msm8974.so                       libsecure_dispatcher-msm8x60.so.1
+displayctl                             libsecure_dispatcher.so
+dmi_link_script                        libservice_utils.so
+do_sanitychecking                      libservices.so
+drain_battery.png                      libshm_lock.so
+dresize                                libshm_lock.so.1
+dumper                                 libslog2.so
+early_init                             libslog2.so.1
+entropy-msm8x60.so                     libslog2parse.so
+entropy.so                             libslog2parse.so.1
+error_battery.png                      libslog2shim.so
+euphrates.spf                          libslog2shim.so.1
+fg-qpmic-8941.so                       libsmdl_asic_BF.so
+fs-dos.so                              libsmem_asic_BF.so
+fs-qnx6.so                             libsmmu_client.so
+fs-rcfs.so                             libsocket.so
+fs-udf.so                              libsocket.so.3
+fsevmgr                                libspmi_asic_BF.so
+fsf-crypt.so                           libspmi_client.so
+fsf-cryptrelay.so                      libthermal.so
+fsf-media.so                           libthermal_client.so
+fsf-verifier.so                        libthermalmgr_drv.so
+ft_qc8974.so                           libtsens_asic_BF.so
+fuelgauge_reader                       libulog_asic_BF.so
+generic.spf                            libusb_descriptor_generation.so
+generic_control.spf                    libusb_descriptor_generation.so.1
+generic_physical.spf                   libusb_lua_descriptors.so
+getconf                                libusb_lua_descriptors.so.1
+gpio_drv_asic_BF.so                    libusbchgdet-msm8974.so
+group                                  libusbchgdet-msm8974.so.1
+gtimer.conf                            libusbmgr.so
+hold_boot                              libusbmgr.so.1
+hwio-msm8974.so                        libusbtd-common.so
+hwio_startup                           libusbtd-common.so.1
+i2c_qc                                 libwmal.so
+id_tables-bridgetown.so                libz.so
+id_tables-cardiff.so                   libz.so.2
+id_tables-qc8941.so                    ln
+ifs.tdf                                login
+ifs_variables.sh                       ls
+img_codec_bmp.so                       mips_aggr_8974.cfg
+img_codec_png.so                       mjolnir.spf
+img_ifs.conf                           mkdir
+io-blk.so                              mount
+io_service                             mq
+iswarmreset                            msm8974.pm
+kringbuffer                            no_battery.png
+ksh                                    nvram_bits
+kypdbl-pm8x41.so                       nvram_resource_manager
+late_init                              ocmem_drv.so
+ldo-devalphax.conf                     ocmem_service
+ldo-euphrates.conf                     ocmem_target_config_asic_8974.so
+ldo-mjolnir.conf                       on
+ldo-msm                                ontariofdd.spf
+ldo-ontario.conf                       ontariona.spf
+ldo-parana.conf                        ontariovzw.spf
+ldo-pm8x41.so                          os_boot_lock_devices.txt
+ldo-tigris.conf                        os_device_image_check
+ldo-windermere.conf                    parana.spf
+ldo-windermerewichita.conf             passwd
+ldo_start                              pathtrust
+led-dallas.conf                        pathtrust.sh
+led-qct-aq-series.conf                 persist-tool
+led-qct-o-series.conf                  persist_mgr
+led-qct-w-series-white.conf            pidin
+led-qct-w-series.conf                  pipe
+led.conf                               pmic8941_led.so
+led_control                            pmic8941_wled.so
+libOSAbstraction.so                    pmic_89xx.so
+libadc-gen.so                          power-init_script
+libadc-gen.so.1                        powerauth
+libadc_asic_BF.so                      powerauth.ini
+libadc_client.so                       powerman
+libamp.so                              powerman_start
+libamp.so.1                            powermgr_asic_8974.so
+libamss_asic_8974.so                   preservedmem
+libamss_misc_asic_BF.so                preservedmem.so
+libbam_asic_BF.so                      procnto-smp-instr
+libbatid-crypto-common.so              pubclnt-chrgmon.so
+libbatid-crypto-common.so.1            pubclnt-pps.so
+libbatid-crypto-dsrb-common.so         pwrd-qpmic-8941.so
+libbatid-crypto-dsrb-common.so.1       qcomload
+libbatid-nrb-common.so                 qcomload.txt
+libbatid-nrb-common.so.1               qcore
+libbatt_lib.so                         qcthermal
+libbatt_lib.so.1                       qgic_asic_BF.so
+libbb_power.so                         qpmic-intsvr
+libbb_power.so.1                       qpmic_crypto-badbatid-8974.conf
+libc.so                                qpmic_nrb-cardiff.conf
+libc.so.3                              qpmic_nrb-msm8974-wlc.conf
+libcam.so                              qpmic_nrb-msm8974.conf
+libcam.so.2                            qrs_rdv
+libce_asic_BF.so                       radio_image_check
+libchgprof-method-rim.so               radio_required_image_check
+libchgprof-method-rim.so.1             ramdump
+libchgprof-tables-rim.so               random
+libchgprof-tables-rim.so.1             reset-cause
+libchrg-common.so                      reset-cause-msm8960.so
+libchrg-common.so.1                    resource_seed
+libcommonUtils.so                      rfs_validator
+libcontext.so                          rpmb-msm8x60
+libcontext.so.1                        sanityChecking
+libcpp.so                              sanity_ifs_boot.cfg
+libcpp.so.4                            sanity_ifs_runtime.cfg
+libcpudll.so                           setfacl
+libcpudll.so.1                         show_device_image
+libcsm.so                              shutdown
+libcsm.so.1                            shutdown-qct.so
+libdalcfg.so                           shutdown_nvram.so
+libdalinterrupt.so                     slay
+libdalspi_asic_BF.so                   sleep
+libdalsys.so                           slog2info
+libdaluart_asic_BF.so                  slogger
+libdiag_lsm.so                         slogger2
+libdisplay_shim_util.so                sloginfo
+libdisputil.so                         smmu_drv_asic_BF.so
+libdisputil.so.2                       smmu_service
+libdll_utils.so                        smmu_target_config_asic_8974.so
+libefuse-authen.so                     spf2-init_script
+libelfcore.so                          spf2.0
+libelfcore.so.1                        spf2.0_QCAdc_temp.so
+libfg-common.so                        spf2.0_backlight.so
+libfg-common.so.1                      spf2.0_batmon.so
+libforensics.so                        spf2.0_battery_temp.so
+libforensics.so.1                      spf2.0_camera.so
+libfscore.so                           spf2.0_freq.so
+libfscore.so.1                         spf2.0_powerman.so
+libfsrelay.so                          spf2.0_pps.so
+libfsrelay.so.1                        spf2.0_pps_bool.so
+libgetboardinfo.so                     spf2.0_ti_tmp103.so
+libgetboardinfo.so.1                   splash.png
+libgpio_client.so                      spmi_drv.so
+libgtimer_manager.so                   srandom-msm8x60
+libgtimer_manager.so.1                 start_bide
+libhaldsi_asic_BF.so                   start_dmi
+libhaledp_asic_BF.so                   start_hold_boot
+libhalhdmi_asic_BF.so                  start_led_control
+libhalmdp_asic_BF.so                   start_logo
+libhalmdputil_asic_BF.so               start_misc_services
+libhalmdss_asic_BF.so                  start_mmc
+libhdmihdcp_bf.so                      start_mount_user_tmp
+libhuapi.so                            start_nvram
+libhuapi.so.5                          start_ramdump
+libhuapi.so.5.6                        start_random
+libhuapi.so.6                          start_rpmb
+libhwio-gen.so                         start_serial
+libhwio-gen.so.1                       start_trustzone
+libhwio.so                             thermal_sensor.cfg
+libhwio_asic_8974.so                   thermal_sensor_parana.cfg
+libi2c-qc8974.so                       tigris.spf
+libi2cmt.so                            trustzone-msm8x60
+libimg.so                              umount
+libimg.so.1                            uname
+liblcd.so                              unplug_source.png
+liblcd.so.1                            usbmgr
+liblibstd.so                           usbmgr_script
+libm.so                                usbmgrdll-msm8974-dwcotg3.so
+libm.so.2                              usbtd-msm-8941.so
+libmct.so                              usbtd-msm.so
+libmct.so.1                            vfs-hooks-rim.so
+libmdss_security_asic_BF.so            waitfor
+libmigsl.so                            watchdog
+libmmap_peer.so                        watchdog_script
+libmmpm2_asic_8974.so                  windermere.pm
+libmmpm2_client_bf.so                  windermere2row.spf
+libmq.so                               windermere4row.spf
+libmq.so.1                             windermere_model.spf
+libnpa_asic_BF.so                      windermereemea.spf
+libnpa_client.so                       windermereemea_control.spf
+libnpa_drv.so                          windermereemea_log.spf
+libnpa_services_asic_BF.so             windermereemea_physical.spf
+libnvram.so                            windermerena.spf
+libnvram.so.1                          windermerena_control.spf
+libopenwfd.so                          windermerena_log.spf
+libopenwfd_asic_BF.so                  windermerena_physical.spf
+libpersist.so                          windermerevzw.spf
+libpersist.so.1                        windermerewichita.spf
+libplanedef.so                         wlc.so
+libpmconfig-8974.so
+libpmconfig-8974.so.1
+[pid 24080585]
+airwebview                getconf                   setconf
+analyticd                 grep                      setlock
+arp                       hogs                      setuidgid
+audio_out                 img_thumbnail             sleep
+audioman                  jsc                       smbhash
+basename                  kinit                     smbpasswd
+bb10_boot                 less                      smbstatus
+callmon-e911              localization-service      snapshot
+cfs-pin                   more                      softlimit
+cfs-url                   muninfw                   sort
+chat                      netstat                   ssh-keygen
+chat_service              netstat-bbio              tai64n
+chattr                    nfc_ctrlinit              tai64nlocal
+cksum                     nfcservice                tail
+context                   nfcservice-nfca3          tar
+cut                       notification_service      touch
+date                      nvs_write_bin             traceroute
+dig                       nws                       traceroute6
+dirname                   pdebug                    unzip
+discoveryd                ping                      use
+drmclock                  ping6                     vvm_service
+drminit                   pnsagent                  wc
+emalauncher               ppsreq                    weblauncher
+env                       proxyinfod                which
+envdir                    python3.2                 wisprd
+envuidgid                 python3.2-config          zip
+expr                      python3.2m-config
+find                      sbversion
+fullpath                  scp
