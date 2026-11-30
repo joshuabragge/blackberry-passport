@@ -471,3 +471,21 @@ Samba-version probe; the root session (via a note-07/A17 lever) runs the
 procnto strings probe and loaded-lib map. Status: PARTIALLY CLOSED
 (device-side facts recorded; Samba version + kernel-generation + daemon
 attribution remain).
+
+## Q31. Which component dies (and does it respawn) per crash-class atom; and what is the true procfs version bracket?
+
+(2026-12-01, research note 10 — A18 composition chains; child of Q30):
+(a) VICTIM IDENTIFICATION: for each crash-class bug (2025-8090, 2026-0515,
+others), WHICH component dies — kernel (unusable under ADR-0005 single-
+device rule by default) or a respawning userland service (chain fuel)?
+First stage desk-only (advisory wording study); device-side confirmation
+merges into the root-session daemon-attribution probe for
+libimg.so/img_codec_bmp.so (Q30 e). Success = each crash atom labeled with
+victim + respawn facts, enabling Chain 1.
+(b) PROCFS VERSION BRACKET: note 08 §4.3 rows CVE-2017-9371 at ≤6.5.0 SP1
+while note 09 pairs CVE-2019-8998 with it; whether 8998 is in-range for a
+6.5-era libc is unresolved. Arbitrate against A3/A16 corpus binaries before
+any chain quotes the procfs leak atoms as applicable (affects Chain 2).
+Why it matters: Chain 1 (doS-to-race) is the top shortlisted composition
+avenue and is gated entirely on (a); Chain 2 quotes procfs atoms contingent
+on (b). Cheapest first steps are pure desk work and can start immediately.
