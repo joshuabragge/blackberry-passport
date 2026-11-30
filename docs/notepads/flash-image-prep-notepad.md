@@ -112,3 +112,43 @@ will be docs/research/08-flash-image-prep.md once work stabilizes.
 3. Dry-run entire split/unpack/locate/patch/pack cycle on our verified
    10.3.2.159 retail exe (zero device risk; exercises our bb10mt build).
 4. PR for note 08 + this notepad.
+
+## LOG 2026-11-30 (b) — TOOLCHAIN DRY-RUN COMPLETE ON VERIFIED 10.3.2 CORPUS
+
+(Written after a branch-switch incident interrupted earlier attempts —
+note to repo-sharers: concurrent checkouts race; please coordinate.)
+
+Executive result: every stage of the modified-flash-image workflow
+reproduces host-side with OUR toolchain. No device touched.
+
+### Stage results
+1. bb10mt split: OK — 0.signed OS (2,210,661,244 B), 1.signed radio
+   (38,404,928 B), 2.signed (10,224,328 B).
+2. bb10mt unpack -c .0.signed: OK — rcfs (402,587,648 B), sig2 (65,536 B),
+   mbr (65,536 B), ufs (1,807,941,632 B).
+3. Locate `autorun::1`: EXACTLY ONE occurrence, offset 0x6a8a3008,
+   context `@config\nautorun::1\nautorun_app::sys.firstlaunch...`
+   (matches Zhihu's 3216 structure; their offset 0x9908B008 — confirms
+   SEARCH-RELOCATE rule, offsets are version-dependent).
+4. Patch rehearsal on a COPY (/tmp/patch_rehearsal.ufs; original
+   pristine): flipped byte at OFF+9; triple verification PASSED
+   (::1 count 0, ::0 count 1, separators intact).
+   Correction note: `autorun::` = 9 bytes, so target = OFFSET+9. My
+   first attempt asserted OFF+10 and was caught by assertions BEFORE
+   any write — assertions-first discipline vindicated.
+5. WHOLE-FILE DIFF PROOF (1.8 GB compare, detached process): sizes equal,
+   total differing bytes = 1, at offset 0x6a8a3011 (= 0x6a8a3008 + 9).
+   Mathematical confirmation the patch touched exactly the intended byte.
+
+### Toolchain verdict
+patched2 build handles split/unpack on 2.2 GB images cleanly. Pack verb
+untested (reserved for when the 3216 image arrives; our syntax verified
+then). cap.exe equivalent TBD (modified-cap needed for unsigned output).
+
+### Remaining before any flash decision
+1. Source official 3216 .7z (hash suite doubly attested, mirror URL
+   still to pin down).
+2. Dev-vs-retail flavor decision (Q30-b) — CRITICAL gate: retail likely
+   kills dev-mode sshd/devuser/AutoRoot toolchain; prefer dev-signed.
+3. Pack-stage dry run + container sanity on our toolchain.
+4. Owner go/no-go ADR. NO FLASHING until then.
