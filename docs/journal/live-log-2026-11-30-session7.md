@@ -145,3 +145,27 @@ NEXT ranked options for G1b (updated): installer-parsing surface
 qconnDoor 4455 protocol reimplementation for arbitrary
 SERVICE verbs beyond deploy's client vocabulary, or accept
 devuser-plateau and pursue L2/L3 goals that devuser permits.
+
+## CHECKPOINT 8 — build-upload-exec PIPELINE PROVEN; Tier-A feasibility set complete
+
+- SFTP confirmed working (paramiko SFTPClient over the legacy
+  transport). File transfer no longer needs shell echo tricks.
+- Cross-compile in BBNDK container -> SFTP upload -> on-device exec
+  proven end-to-end with a FRESH binary (/tmp/probe_up,
+  UPLOAD_EXEC_PROBE_OK, rc=0). pathtrust does NOT block /tmp exec
+  for devuser.
+- Dynamic linking works (8.7 KB dyn binary ran; static fallback
+  138 KB available).
+- Silent-output trap hit twice: shell &&-chains with comments and
+  multiple statements suppress output unpredictably over the
+  exec channel — always decompose into separate invocations and
+  capture rc explicitly.
+- /tmp listing shows parallel-session artifacts (sess8_slog.txt,
+  sshd_dbg*.log): consistent with the concurrent session-8 recon
+  branch; no conflicts.
+- Proposal doc written: docs/proposals/linux-from-devuser-tiers.md
+  (Tier A available now; B gap-analysis with display probe as the
+  single highest-value next experiment; C root stays parked).
+
+NEXT: owner decision on probes 1-3 (display, home-dir persistence,
+network daemon). PR opened for the proposal: [pending].
