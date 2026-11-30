@@ -435,3 +435,19 @@ current G1a channel. Cheapest test: qconn service enumeration, then a
 single dry-run deploy verb with exact-error recording.
 Status: OPEN (planned; research note 07; ranked after
 keyboard-interactive and debug-sshd levers).
+
+## Q30. What component/patch inventory does the device actually run (CVE applicability gate)?
+
+(2026-11-30, research note 08): the CVE leverage survey (A17) hinges on
+device-side facts never measured: (a) the TRUE kernel identity — qconn-spawned
+`uname` said QNX 6.5.0, devuser-shell `uname` says 8.0.0 (Q19 residue,
+unreconciled); (b) Samba version behind the working SMB bridge (CVE-2017-7494
+class applicability); (c) whether any httpd/slinger listener exists
+(CVE-2020-6932); (d) whether phrelay/port 4868 responds (CVE-2013-2687);
+(e) which processes parse BMPs from user-writable paths (CVE-2021-32024);
+(f) openssl/sshd versions already partly known (6.2 / OpenSSL 1.0.2g).
+Why: decides which of the surveyed CVEs are live vs nominal, and is the
+precondition for any Tier-1 attempt at G1b. All probes are read-only from
+the existing devuser SSH channel. Cheapest test: single SSH session
+collecting listener table + binary/version inventory into a committed
+checklist. Status: OPEN (gate for A17 execution; note 08 sections 4/7).

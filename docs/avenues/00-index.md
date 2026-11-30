@@ -28,6 +28,7 @@ Effort: L / M / H (lower better). Success and AI automatability: L / M / H
 | A1c | libc-level shim | H | M | M | L2 | A1 CANDIDATE |
 | A1d | Custom syscall bridge | H | L-M | M | L2 | A1 CANDIDATE (last resort) |
 | A16 | Boot-chain certificate comparison | L | unknown | H | L3 | L3 THREAD |
+| A17 | CVE patch-gap leverage | M | L-M | M-H | G1b (+L3 raw material) | RESEARCH READY (note 08) |
 | A2 | EDL hardware identification | L | L (acceptance) | M | L3 | L3 THREAD (identification only) |
 | A3 | Autoloader corpus + downgrade | L / H risk | L-M | M | L3 | DEFERRED |
 | A4 | SD rescue-boot scan | L | very L | L | L3 | DEFERRED |
@@ -185,6 +186,29 @@ Ship a re-customized BB10 image (root persistence, autostarted Linux host)
 through the legitimate update path. Requires A5 or A6 **and** a boot chain
 that does not verify the full OS filesystem (Q15). Not needed for L2: the
 L2 environment runs as an unsigned app installed via bb10root.
+
+## A17. CVE patch-gap leverage [RESEARCH READY; note 08]
+
+BB10 10.3.3 froze in 2018; its QNX core and bundled services were frozen with
+it. Published vulnerabilities against QNX SDP 6.4-7.0-era components therefore
+remain nominally unpatched on this build. Full survey in
+`docs/research/08-cve-leverage-survey.md`; headline items:
+
+- **CVE-2021-32025** (kernel EoP, SDP 6.4.0-7.0; needs local code execution —
+  which devuser SSH now provides). Top lead for G1b.
+- **CVE-2021-22156** (BadAlloc, calloc() overflow in the QNX C runtime,
+  6.5.0 SP1 and earlier) and **CVE-2021-32024** (BMP codec RCE, 6.4-7.1):
+  supporting primitives.
+- **MWR Labs Troopers 2014 QNX research**: published methodology + "2
+  exploitable kernel bugs" + arbitrary kernel r/w primitive for QNX 6.5 —
+  no CVEs, but directly our kernel line under the 6.5.0 `uname` reading.
+- Component-level leads pending a listener/binary inventory (Q30): Samba
+  version (CVE-2017-7494 class), slinger httpd (CVE-2020-6932), phrelay
+  4868 (CVE-2013-2687).
+
+Precondition before any attempt: pin the true kernel identity (Q19 residue:
+6.5.0 vs 8.0.0 readings conflict). Kernel-fuzzing probes are crash-risky on
+the single device — staged, owner-approved, per ADR-0005 discipline.
 
 ## Cross-avenue: Discord recon
 
