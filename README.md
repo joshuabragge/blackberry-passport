@@ -51,6 +51,50 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-11-30 (session 9, merge day): milestone-board refresh after
+  merging PRs #8-#12 into main.** Five lines of parallel work landed
+  (sessions 7/8/9, flash-image prep, CVE survey, composition framework);
+  this entry brings the scoreboard in line with post-merge state and
+  establishes the standing rule that every PR updates this section
+  (`docs/conventions/contributions.md`).
+- **2026-11-30 (session 9): display-probe ladder executed — screen API
+  GRANTED at devuser, pixels NOT composited, WM context DENIED.**
+  QNX screen service accepts devuser sessions and maps real framebuffer
+  memory (1440x1440 RGBA, stride 5760), but posted windows never reach
+  glass; `screen_create_context(SCREEN_WINDOW_MANAGER_CONTEXT)` returns
+  EPERM. Display reachability sharpened: composition is the gate, not
+  the API or the buffers. Ranked next: window-group hunt via
+  `screen_join_window_group()`. Details: session-9 live log + note 09.
+- **2026-11-30 (session 9): setuid census — no setuid-root binaries
+  found.** Partial FS walk (/bin, /sbin, /usr/bin, /usr/sbin, /var/etc)
+  found only four setgid dialout-era binaries; the classic QNX
+  setuid-privesc surface appears absent on this build. Full-FS rescan
+  queued for the next device window.
+- **2026-11-30 (session 7): Q28 SOLVED — durable SSH established.**
+  Debug-sshd experiment exposed the ground-truth rejection line
+  ("unsupported public key algorithm: rsa-sha2-512"): the fault was
+  client-side (paramiko defaulting to rsa-sha2-512 against
+  OpenSSH_6.2). Fix applied in `tools/ssh_key_login.py`; publickey
+  login now succeeds against the PRODUCTION dev-mode sshd (:22) as
+  devuser. This replaces the fragile keep-alive channel and is the
+  project's durable entry point.
+- **2026-11-30 (session 7): Q29 ANSWERED — bar-deploy channel works
+  but does not yield root.** `blackberry-deploy` (v1.5.0, BBNDK docker)
+  succeeds for recon verbs (-listInstalledApps, -listDeviceInfo) over
+  4455; unsigned installs fail with "no debug token found", and token
+  issuance infrastructure is confirmed dead. Bar-install-as-root is
+  CIRCULAR on stock firmware. Residual value: recon channel.
+- **2026-11-30: Flash-image prep + setup-skip avenue opened (A17-
+  adjacent, notes 08/09).** Running notepad and research note landed;
+  setup-skip / baked-in-root analysis addresses the onboarding-blocked
+  state (BlackBerry activation servers down). Attack-surface survey
+  (note 09) ranks Qnet presence check (CVE-2017-3891) as the top
+  next live experiment.
+- **2026-11-30: A18 opened — CVE composition framework.** Desk
+  research on chaining unrelated published bugs across the trust
+  gradient (note 10). This is the analysis umbrella for combining
+  A17 leads (e.g. devuser exec + BMP codec CVE-2021-32024) into a
+  coherent root campaign rather than one-shot exploits.
 - **2026-11-30 (session 8, same-day continuation): Q30 partial inventory
   EXECUTED read-only over the live device — CVE-2021-32024 surface
   ARTIFACT-CONFIRMED.** First CVE-survey ground truth: `/proc/boot/
@@ -130,14 +174,16 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 - **Aleph Security EDL/Sahara research (MSM8974):** published ground truth for
   the emergency-download path; reserved, deferred.
 
-### Tracker summary (as of 2026-11-29)
+### Tracker summary (as of 2026-11-30, post-merge)
 
 | Signal | State |
 |--------|-------|
-| Root code execution | Achieved (qconn over Wi-Fi) |
+| Code execution | devuser SSH durable (session 7 onward); keep-alive fallback |
+| Root code execution | NOT achieved (G1b open; corrected from earlier claim) |
 | Device writes performed | SSH key only (designed path, idempotent) |
-| Blocking gate | Post-root: unrestricted shell access remaining |
-| Ledger questions answered | Q19, Q27 answered; Q11, Q22 mostly closed |
+| Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight |
+| Display reachability | API/buffers GRANTED at devuser; composition gated (WM context EPERM) |
+| Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
 
 ## Working principles
