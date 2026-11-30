@@ -9,13 +9,27 @@ syscalls") is withdrawn; see the 2026-11-28 journal entry for the review.
 
 ## Gate G1: code execution on device (CURRENT BLOCKING GATE)
 
-Discovered during early Phase 0 work (Q25): every on-device `.bar` install
-fails universally, so no code can currently be installed on the device.
-Until G1 opens, Phase 0 steps 2-5 and the device-validation half of step 8
-are blocked. The device-loop work of sessions 2-3 was, in hindsight, G1 work,
-not roadmap-list work. Attack G1 with cheap route discriminators (USB dev-mode
-deploy, bb10root's own delivery path) before any deep tool archaeology.
-Tracked with misses and rankings in `docs/reviews/`.
+REVISED (2026-11-29 session 6) into two criteria:
+
+- G1a (MET): arbitrary code execution on device, as devuser, over Wi-Fi
+  via the qconn launcher (port 8000, held open by a bb10mt connect
+  keep-alive). Fragile (dies with the keep-alive) but proven and
+  repeatable. NOTE: qconn does NOT spawn as root on this device — the
+  session-5 "root" claim is corrected; all its evidence was
+  world/devuser-readable material.
+- G1b (OPEN): ROOT execution. Blocked by devuser-privilege ceiling in
+  the qconn launcher and dev-mode sshd that rejects our key for unknown
+  reasons (Q28). Candidate levers, cheapest first: keyboard-interactive
+  auth with the real dev-mode password; debug-sshd ground-truth log;
+  AutoRoot patchdata levers (sud.cfg etc.) — which themselves need root
+  unless applied through the designed 4455 channel.
+
+Original problem statement (retained for the record): every on-device
+`.bar` install fails universally (Q25), so no code can be installed by
+the normal route. Until G1 opens, Phase 0 steps 2-5 and the
+device-validation half of step 8 are blocked. Attack G1 with cheap route
+discriminators before any deep tool archaeology. Tracked with misses and
+rankings in `docs/reviews/`.
 
 ## L2 acceptance test
 

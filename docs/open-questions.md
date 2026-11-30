@@ -358,3 +358,38 @@ AutoRoot patchdata never landed). Root code execution: ACHIEVED over Wi-Fi.
 Remaining for full closure: append unrestricted key to
 /accounts/devuser/.ssh/authorized_keys2 via qconn; USB NIC question moot.
 Status: ANSWERED (Phase 0 step 7 entry point open).
+
+CORRECTION (2026-11-29 session 6): the "spawns processes as ROOT" claim
+above is FALSE on this device. Direct privilege probes show qconn
+launcher children run as DEVUSER (file-ownership probe; root-owned-600
+reads denied; pidin EPERM on /proc/1/as). All session-5 "root" evidence
+(uname, root FS listing, authorized_keys2 read) is world/devuser-readable
+material. Revised verdict: Wi-Fi qconn gives ARBITRARY CODE EXECUTION AS
+DEVUSER (gate G1-partial: execution criterion met, root criterion NOT
+met). Also: the unrestricted key WAS successfully appended (byte-exact,
+750 B, verified) yet publickey login still fails for reasons unknown —
+see Q28. Status of this entry: AMENDED (devuser-exec only).
+
+## Q28. Why does the dev-mode sshd reject our byte-exact public key?
+
+(2026-11-29 session 6): /accounts/devuser/.ssh/authorized_keys2 now
+contains our unrestricted ssh-rsa pubkey as a single clean line
+(750 B, byte-exact vs the local key, verified via sed -n l / wc / grep).
+A duplicate authorized_keys (no "2") is also present. Every conventional
+hypothesis is ELIMINATED: content (byte-exact), filename variants,
+StrictModes perms (.ssh 700, key 600, home 750, /accounts 755 — all
+correct owners), signature algorithm (paramiko rsa-sha2 disabled,
+ssh-rsa enforced; legacy KEX group14-sha1 + hmac-sha1 connects fine).
+Keyboard-interactive IS advertised; password path never yet tried with
+the real dev-mode password. Server: OpenSSH_6.2 QNX_Secure_Shell-20130711,
+OpenSSL 1.0.2g. No sshd_config exists on the filesystem, so the running
+instance's AuthorizedKeysFile and any restrictions are unknown — it may
+not read /accounts/devuser/.ssh at all, or may consult a PPS/service
+key store instead. Why: interactive SSH is the durable entry point
+(qconn needs the fragile keep-alive). Cheapest test: debug sshd on port
+2222 from a devuser-readable host key in /tmp with LogLevel DEBUG3 —
+its log names the exact rejection reason. Stage reached: config written
+and verified (/tmp/sshd_test.conf); host key upload pending (PEM via
+chunked echo is quoting-fragile; line-wise echo + read-back next).
+Status: OPEN (debug-sshd experiment staged; keyboard-interactive trial
+queued in parallel).
