@@ -315,3 +315,24 @@ Results:
 NEXT: PPS object inventory (qconndoor, upd, remote-admin detail), OS
 image metadata under /base (Q24), authmaster/keystore locations,
 installer log locations for the Q25 failure evidence hunt.
+
+## CHECKPOINT 12 — PPS census + access-boundary mapping (session 6, cont.)
+
+- FULL PPS services census: 136 objects captured to /tmp/pps_list.txt.
+  Deploy-relevant: no dedicated "install"/"deploy" object in /pps/services
+  (installer apparently not a PPS publisher), but relevant neighbors:
+  escreens, omadm, secconfmgr, sysintegrity, sysmon, slogger2,
+  navigator, launcher, credmgr*, authentication, impostor(!).
+- Access boundaries mapped for devuser: /pps/services/* LISTABLE and most
+  object files readable; /var/pps/services/slogger2 DENIED; /proc/version
+  DENIED. Partial trust boundary documented.
+- slogger2 (system logger) per-object dirs are root-only; the log
+  streaming interface (/dev/slog2?) is the next thing to probe for
+  install-failure evidence hunting (Q25).
+- Branch for continuing work: sessions/8-recon-via-ssh.
+
+NEXT probes (all read-only): /dev/slog2 interface, /pps/services/hw_info
++ system_info objects (Q24/OS image metadata), find slogger2 buffers,
+attempt the deployment-manager history objects (depmgr equivalents:
+/ppss/services/enterpriseappworld etc.), check authentication object for
+the devuser's ability grants.
