@@ -51,11 +51,21 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-11-29: Root code execution achieved (Gate G1 opens).** Using the patched
-  `bb10mt connect` over Wi-Fi to hold AutoRoot services open, port 8000 revealed
-  the QCONN debug agent, whose launcher spawns processes as root. Round-trip
-  proven; kernel identified as **QNX 6.5.0 (armv7le)** via `uname` (Q19, Q27
-  answered). This is the project's biggest single result so far.
+- **2026-11-29 (session 6): qconn privilege reality CORRECTED; devuser
+  code execution stands, root claim withdrawn.** Privilege probes (file
+  ownership, root-owned-file reads, pidin EPERM) prove the port-8000
+  launcher spawns children as **devuser**, not root. Session 5's
+  "root" evidence was all world/devuser-readable material. Gate G1 is
+  now split: G1a (devuser exec over Wi-Fi) MET; G1b (root) OPEN. The
+  unrestricted SSH key was landed byte-exact, yet publickey auth still
+  fails for unknown reasons (Q28); debug-sshd ground-truth experiment
+  staged.
+- **2026-11-29: Code execution achieved (Gate G1a; was labelled "root" — corrected).**
+  Using the patched `bb10mt connect` over Wi-Fi to hold AutoRoot services open, port 8000
+  revealed the QCONN debug agent, whose launcher spawns processes as DEVUSER (correction
+  by session 6; originally claimed root). Round-trip proven; kernel identified as
+  **QNX 6.5.0 (armv7le)** via `uname` (Q19, Q27 partially answered). Still the project's
+  biggest single result so far — code execution on a device where every install fails.
 - **2026-11-29: bb10mt macOS bug found and patched.** Binary analysis showed
   `GETBLACKBERRYINTERFACES` can provably never succeed on macOS (Linux-only
   AF constants; the interface list is always empty). A one-branch binary patch
