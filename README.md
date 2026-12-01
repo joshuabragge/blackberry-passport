@@ -51,6 +51,21 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-01 (session 11): Samba version captured (3.0.37); Q32
+  answered; Chain 5 refocused; Q31(a) crash atoms labelled.** With USB
+  MSC freshly OFF, 445/139 flipped refused→open (Q32: MSC ON suppresses
+  the Wi-Fi-sharing SMB listener — one-variable discriminator). The
+  authenticated session-setup banner gave **Samba 3.0.37** (Q30 b
+  answered). SambaCry is below-range (closed for this build), but 3.0.37
+  — the terminal 3.0.x release, unpatched since 2009 — sits inside the
+  CVE-2012-1182 (unauthenticated PIDL RPC heap overflow, Metasploit
+  module) and CVE-2012-0870 matrices: the first unauthenticated remote
+  G1b candidate against a service we can legitimately reach. Q33 opened
+  (smbd uid + RPC reachability; overflow work ADR-gated). Desk study
+  also labelled both QNX crash atoms (CVE-2025-8090, CVE-2026-0515)
+  kernel-victim, excluding them from Chain 1 by default. Raw capture:
+  `docs/research/q32-samba-banner-raw-2026-12-01-session11.txt`;
+  analysis: research note 11.
 - **2026-12-01 (PR #15): Q25 reclassified — on-device .bar install is no
   longer a gate for the L2-via-devuser mission thread.** The session-7
   proven compile→SFTP→execute pipeline (checkpoint 8) means native
@@ -203,6 +218,7 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 | Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight; SMB unreachable despite Wi-Fi Sharing ON (Q32) gates Chain 5 |
 | Display reachability | API/buffers GRANTED at devuser; composition gated (WM context EPERM) |
 | BAR install path (Q25) | Closed as a gate for L2-via-devuser: devuser+SFTP staging supersedes it (PR #15 reclassification); installer surface stays as a root lead only |
+| Samba/Chain 5 | Version CAPTURED (3.0.37): SambaCry out of range; refocused on 2012-era RPC/smbd CVEs; gated on Q33 (smbd uid + RPC reachability); MSC OFF required for SMB |
 | Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
 
