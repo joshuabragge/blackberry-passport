@@ -451,6 +451,19 @@ Details: research note 07 §9.
 
 (2026-11-30, research note 08; PARTIALLY EXECUTED same day — see
 docs/research/q30-inventory-checklist.md + q30-raw-2026-11-30.txt):
+
+RESOLUTION of item (b) (2026-12-01, session 11, research note 11):
+**Samba version = 3.0.37** — captured via authenticated SMB session-setup
+(NativeLanMan string, impacket; creds BlackBerry/123456 WORKGROUP).
+Below the SambaCry floor (3.5.0) → CVE-2017-7494 CLOSED for this build;
+inside the 2012-era PIDL RPC matrices (CVE-2012-1182 "3.x before
+3.4.16") and the 3.0-native smbd overflow class (CVE-2012-0870) → see
+Q33 for the reachability/uid questions that decide refocused Chain 5.
+Prerequisite fact recorded: SMB listeners require USB MSC OFF (Q32
+resolution). Status of (b): ANSWERED.
+
+(2026-11-30, research note 08; PARTIALLY EXECUTED same day — see
+docs/research/q30-inventory-checklist.md + q30-raw-2026-11-30.txt):
 (a) kernel identity: BOTH channels now report QNX 8.0.0 armle
 (MSM8974AA_ES1.1_PVS14SB1_WINDERMEREEMEA, build 2018/02/21 — matching the
 DEV-image date, Q24); the session-5 6.5.0 reading is attributed (working
@@ -474,7 +487,18 @@ attribution remain).
 
 ## Q31. Which component dies (and does it respawn) per crash-class atom; and what is the true procfs version bracket?
 
-(2026-12-01, research note 10 — A18 composition chains; child of Q30):
+STAGE-1 (a) COMPLETE (2026-12-01, session 11 / note 11 §4): both tabled
+crash atoms are KERNEL-VICTIM by advisory wording — CVE-2025-8090
+("crash the QNX Neutrino kernel", CWE-476) and CVE-2026-0515 ("crash of
+the QNX Neutrino kernel", CWE-233). Both excluded by default under
+ADR-0005. Chain 1's userland-crash requirement is now supplied instead
+by the Samba 3.0.x corpus (CVE-2012-0870 smbd crash/corrupt atom;
+CVE-2012-1182 crash variant) — victims are a respawning userland daemon,
+which is the usable class. Residue: respawn-behaviour facts move to Q33.
+(b) procfs version bracket: UNCHANGED (still open, arbitrated against
+corpus).
+
+Original entry (2026-12-01, research note 10 — A18 composition chains; child of Q30):
 (a) VICTIM IDENTIFICATION: for each crash-class bug (2025-8090, 2026-0515,
 others), WHICH component dies — kernel (unusable under ADR-0005 single-
 device rule by default) or a respawning userland service (chain fuel)?
@@ -506,3 +530,39 @@ or credentials set; (d) genuinely broken/excluded listener on this DEV
 build. Gates Chain 5 (SambaCry applicability): the Samba version banner
 cannot be captured until SOMETHING answers on 445/139. Not a root blocker
 for any other chain.
+
+RESOLUTION (2026-12-01, session 11): hypothesis (a) CONFIRMED by the
+one-variable discriminator. Owner toggled USB Mass Storage OFF; within
+seconds both 445 and 139 flipped from REFUSED to OPEN (all else
+unchanged: Wi-Fi Sharing stayed ON, same network, same boot). USB MSC
+engaged suppresses the Wi-Fi-sharing SMB listener (storage-stack
+contention). Operational rule recorded in the runbook: SMB work requires
+MSC OFF. Status: ANSWERED.
+
+## Q33. What uid does smbd run as on BB10, and is the CVE-2012-1182 RPC surface reachable?
+
+(2026-12-01, research note 11 — child of Q30; gates refocused Chain 5 and
+supplies Chain 1's userland crash-atom class.) The session-11 banner
+capture answered Q30(b): the device runs Samba 3.0.37 (terminal 3.0.x
+release, unpatched since 2009) and accepts authenticated logins. That
+version is BELOW the SambaCry floor (3.5.0), closing CVE-2017-7494
+specifically — but it is squarely inside the matrices of the 2012-era
+PIDL-generated RPC heap overflows, notably CVE-2012-1182 (unauthenticated,
+matrix "3.x before 3.4.16", public Metasploit module) and CVE-2012-0870
+(smbd process.c heap overflow, 3.0-native). Why it matters: (1) if the lsarpc
+endpoint is reachable, an unauthenticated RPC heap overflow on a
+LAN-reachable service is the strongest G1b candidate the ledger has ever
+enumerated; (2) the uid smbd lands as decides whether it is root or
+"another unprivileged uid" (Chain 3 identity-union feed); (3) its
+crash-variant is a smbd-victim (userland, likely respawn) crash atom —
+the class Chain 1 needs now that Q31(a) labelled both 2025/2026 QNX crash
+atoms kernel-victim. Cheapest first steps (ALL read-only): enumerate RPC
+endpoints/pipes over the authenticated SMB session (impacket PIPE opens,
+no payloads); a deliberately-failing lsarpc bind (expected access-denied,
+not an overflow); file-ownership side-channels for smbd's uid; hunt for
+any readable smb.conf. Success = pipe inventory + uid guess, OR recorded
+absence of the RPC surface (which closes refocused-Chain-5 reachability).
+Any OVERFLOW PAYLOAD work requires an owner-approved ADR first
+(single-device rule; smbd respawn behaviour itself unknown).
+Status: OPEN (read-only probes runnable any session with MSC OFF).
+

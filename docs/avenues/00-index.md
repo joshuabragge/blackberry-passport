@@ -229,13 +229,18 @@ across boundaries. Full framework and per-chain detail in
   only.
 - **Chain 4 "Qnet hop"** (QUEUED, rides existing Qnet check): 3891 identity
   forgery as a durable G1a entry vector, composed with any local elevation.
-- **Chain 5 "Samba crossover"** (QUEUED-behind-banner): SambaCry × BB10
-  file-sharing; blocked on owner toggling file sharing ON for the banner.
-  Session 10 (2026-12-01) UPDATE: Wi-Fi Sharing ON yet 445/139 refused
-  with zero-byte negotiate and failed Finder connect — the banner is now
-  blocked on a PRESENCE puzzle (Q32: does USB-MSC-ON suppress the SMB
-  listener?), not just a version string. First discriminator: toggle
-  USB MSC OFF, re-probe 445/139.
+- **Chain 5 "Samba crossover"** (REFOCUSED, 2026-12-01 session 11 — was
+  QUEUED-behind-banner): the banner landed. Samba **3.0.37** captured via
+  authenticated session-setup (note 11); CVE-2017-7494 (SambaCry) is
+  BELOW its 3.5.0 floor → closed for this build. The chain refocuses to
+  the 2009-2012 Samba 3.0.x CVE corpus on a now-confirmed-reachable,
+  credentialed service: flagship candidate CVE-2012-1182 (unauthenticated
+  PIDL RPC heap overflow, "3.x before 3.4.16", public Metasploit module)
+  plus the smbd-native CVE-2012-0870. Gates: Q33 (smbd uid + RPC
+  endpoint reachability). Any overflow payload needs an owner-approved
+  ADR first; read-only pipe enumeration is free. Session-10 history: the
+  Q32 presence puzzle (MSC-ON suppression) was solved by the owner's
+  MSC-OFF toggle — SMB work requires MSC OFF (runbook rule).
 - **Chain 6 "Desktop-role flip"** (BACKLOG): invert the direction — use the
   desktop's trusted role in the pairing/Samba-over-USB protocols; only
   valuable with a device-bound relay verb; scratch-space rule applies.
