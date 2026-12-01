@@ -37,3 +37,13 @@ appears when USB MSC is ON IS the Passport's media card — if it mounts,
 inspect it read-only first; expect occasional vanishing from the bus (note
 06 regression). With MSC ON, expect SMB (445/139) to be unreachable even
 with Wi-Fi Sharing ON — toggle MSC OFF before any SMB-dependent work.
+
+Session-11 CONFIRMATION (2026-12-01): the Q32 discriminator fired positive
+exactly as this addendum predicted — owner toggled MSC OFF, 445/139 went
+OPEN within seconds, and the Samba banner was captured the same session
+(Samba 3.0.37; see research note 11). Operational rule is now standing:
+**SMB work requires MSC OFF.** Use impacket (bb_backup.py credential
+pair in tools/bb_backup.py; password kept out-of-repo per sanitization
+policy) as the SMB client — raw hand-built
+SMB1 NEGOTIATE packets receive zero bytes from this listener
+(silent drop, sessions 10 and 11 both).

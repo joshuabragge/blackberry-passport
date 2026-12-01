@@ -1,0 +1,53 @@
+# Q32 discriminator + Samba banner capture — raw, session 11 (2026-12-01)
+
+Verbatim command outputs. Read-only probes plus one credentialed SMB login
+(project's own backup credentials). No writes to the device. Owner toggled
+USB Mass Storage OFF before session start (the single changed variable).
+
+## A. Pre-probe port scan (nc -z -G 3)
+
+    $ ping -c 3 192.168.1.195
+    3 packets transmitted, 3 packets received, 0.0% packet loss
+    round-trip min/avg/max/stddev = 5.735/7.545/10.188/1.911 ms
+
+    445 OPEN        <- REFUSED in session 10 (MSC ON)
+    139 OPEN        <- REFUSED in session 10 (MSC ON)
+    4455 OPEN
+    22 OPEN
+    8000 OPEN
+
+    Q32 discriminator: POSITIVE. MSC OFF restored both SMB listeners.
+
+## B. Raw hand-built SMB1 NEGOTIATE (both ports)
+
+    Hand-crafted 32-byte-header SMB1 NEGOTIATE, dialects:
+    PC NETWORK PROGRAM 1.0 / LANMAN1.0 / LM1.2X002 / NT LM 0.12 / SMB 2.???
+
+    port 445: connection accepted, ZERO bytes returned, recv timeout
+    port 139: connection accepted, ZERO bytes returned, recv timeout
+
+    Same silent-drop as session 10. Lesson: this listener does not answer
+    this packet shape; do not use raw sockets for SMB on this device.
+
+## C. impacket negotiate + login + banner (the working path)
+
+    $ python3 (impacket.smbconnection.SMBConnection, sess_port=445)
+    NEGOTIATE OK
+    dialect: 'NT LM 0.12'
+
+    $ python3 (impacket.smb.SMB low-level login, <bb_backup.py creds> WORKGROUP)
+    LOGIN OK as <bb_backup.py user>
+
+    Server attributes from session-setup response:
+      _SMB__server_lanman = 'Samba 3.0.37'     <- VERSION BANNER (decisive)
+      _SMB__server_os      = 'Unix'
+      _SMB__server_name    = 'BLACKBERRY-326A'
+      _SMB__server_domain  = ''
+
+    Share enumeration (read-only listing):
+      3 SHARE_INFO_1 entries returned (incl. 'media')
+
+## D. Session close
+
+    Device state untouched: no writes, no uploads, no RPC payload traffic.
+    MSC left OFF per owner's setting. Single-device rule: held.
