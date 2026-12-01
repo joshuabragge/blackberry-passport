@@ -231,6 +231,11 @@ across boundaries. Full framework and per-chain detail in
   forgery as a durable G1a entry vector, composed with any local elevation.
 - **Chain 5 "Samba crossover"** (QUEUED-behind-banner): SambaCry × BB10
   file-sharing; blocked on owner toggling file sharing ON for the banner.
+  Session 10 (2026-12-01) UPDATE: Wi-Fi Sharing ON yet 445/139 refused
+  with zero-byte negotiate and failed Finder connect — the banner is now
+  blocked on a PRESENCE puzzle (Q32: does USB-MSC-ON suppress the SMB
+  listener?), not just a version string. First discriminator: toggle
+  USB MSC OFF, re-probe 445/139.
 - **Chain 6 "Desktop-role flip"** (BACKLOG): invert the direction — use the
   desktop's trusted role in the pairing/Samba-over-USB protocols; only
   valuable with a device-bound relay verb; scratch-space rule applies.
