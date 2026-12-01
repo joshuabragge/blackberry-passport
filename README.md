@@ -51,6 +51,14 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-01 (PR #15): Q25 reclassified — on-device .bar install is no
+  longer a gate for the L2-via-devuser mission thread.** The session-7
+  proven compile→SFTP→execute pipeline (checkpoint 8) means native
+  binaries ship as devuser with neither BAR installs nor root; the
+  priority queue (`docs/proposals/next-priorities-2026-12-01.md`)
+  promotes L2-via-devuser to the mission thread (owner sign-off recorded
+  in PR #15), with the root campaign continuing in the background.
+
 - **2026-12-01 (session 10): 4455 revive codified as a runbook; SMB
   reachability contradiction recorded (Q32).** The `bb10mt connect`
   4455-authenticated revive is now twice-proven and codified as
@@ -194,6 +202,7 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 | Device writes performed | SSH key only (designed path, idempotent) |
 | Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight; SMB unreachable despite Wi-Fi Sharing ON (Q32) gates Chain 5 |
 | Display reachability | API/buffers GRANTED at devuser; composition gated (WM context EPERM) |
+| BAR install path (Q25) | Closed as a gate for L2-via-devuser: devuser+SFTP staging supersedes it (PR #15 reclassification); installer surface stays as a root lead only |
 | Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
 
