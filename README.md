@@ -51,6 +51,17 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-01 (session 10): 4455 revive codified as a runbook; SMB
+  reachability contradiction recorded (Q32).** The `bb10mt connect`
+  4455-authenticated revive is now twice-proven and codified as
+  `docs/runbooks/devservices-revive.md`. New fact: with Wi-Fi Sharing
+  verifiably ON, ports 445/139 still refused every probe (raw SMB1
+  negotiate returned zero bytes; Finder failed) — Chain 5 (SambaCry)
+  is blocked on a listener-presence puzzle (Q32), not just an unknown
+  version string. Prime suspect recorded: USB Mass Storage ON suppresses
+  the Wi-Fi sharing listener; one-toggle discriminator queued next
+  session. Third independent kernel reading agrees (QNX 8.0.0, DEV-image
+  timestamp match).
 - **2026-11-30 (session 8, same-day continuation): Q30 partial inventory
   EXECUTED read-only over the live device — CVE-2021-32024 surface
   ARTIFACT-CONFIRMED.** First CVE-survey ground truth: `/proc/boot/
@@ -130,14 +141,14 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 - **Aleph Security EDL/Sahara research (MSM8974):** published ground truth for
   the emergency-download path; reserved, deferred.
 
-### Tracker summary (as of 2026-11-29)
+### Tracker summary (as of 2026-12-01)
 
 | Signal | State |
 |--------|-------|
-| Root code execution | Achieved (qconn over Wi-Fi) |
+| Root code execution | NOT achieved (qconn spawns devuser; corrected from earlier claim) |
 | Device writes performed | SSH key only (designed path, idempotent) |
-| Blocking gate | Post-root: unrestricted shell access remaining |
-| Ledger questions answered | Q19, Q27 answered; Q11, Q22 mostly closed |
+| Blocking gate | G1b (root escalation); SMB unreachable despite Wi-Fi Sharing ON (Q32) gates Chain 5 |
+| Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
 
 ## Working principles
