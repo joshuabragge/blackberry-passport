@@ -489,3 +489,20 @@ any chain quotes the procfs leak atoms as applicable (affects Chain 2).
 Why it matters: Chain 1 (doS-to-race) is the top shortlisted composition
 avenue and is gated entirely on (a); Chain 2 quotes procfs atoms contingent
 on (b). Cheapest first steps are pure desk work and can start immediately.
+
+## Q32. Why is SMB unreachable while Settings shows Wi-Fi Sharing ON?
+
+(2026-12-01, session 10): owner-confirmed Wi-Fi Sharing toggle ON, device
+reachable (4455/22/8000 alive after the designed-tool revive), yet 445/139
+REFUSED for the whole session; a raw SMB1 negotiate returned zero bytes and
+macOS Finder "Connect to Server" failed. Hypotheses, cheapest-first:
+(a) USB Mass Storage ON suppresses the Wi-Fi sharing listener (storage
+stack contention) — discriminator: toggle USB MSC OFF and re-probe 445/139
+immediately (owner action, seconds); (b) sharing requires the media card
+mounted/inserted — WEAKENED by owner confirmation (2026-12-01) that the
+card was mounted via USB MSC at the very moment 445 refused, yet the
+sharing listener never bound; (c) listener bound only after a share is created
+or credentials set; (d) genuinely broken/excluded listener on this DEV
+build. Gates Chain 5 (SambaCry applicability): the Samba version banner
+cannot be captured until SOMETHING answers on 445/139. Not a root blocker
+for any other chain.

@@ -1,0 +1,82 @@
+# Q30 raw capture — session 10 (2026-12-01), Samba/SMB + revive probes
+
+Verbatim device/client output from the session-10 live work. Read-only
+probes plus one designed-tool connect. No edits to payload text; only
+terminal noise trimmed where marked.
+
+## A. Pre-revive port scan (nc -z, 3s timeout each)
+
+    22: closed/filtered (connection refused via ssh_key_login.py: Errno 61)
+    139: closed/filtered
+    445: closed/filtered
+    8000: closed/filtered
+    9000: OPEN
+    1111: OPEN
+    4455: OPEN
+    5555: OPEN
+    443: OPEN
+    ping: OK, ttl 255, rtts 116-529 ms; arp: a4:e4:b8:19:51:22 (en10)
+
+## B. bb10mt connect (designed-tool revive)
+
+    $ ./bb10mt_aarch64_darwin_patched2 connect -i 192.168.1.195 -p 1234 \
+        -k ~/.ssh/id_rsa.pub
+    Connecting to target 192.168.1.195:4455
+    Authenticating with target 192.168.1.195:4455
+    Authenticating with target credentials.
+    Successfully authenticated with target credentials.
+    Sending SSH key to target
+    SSH key successfully transferred.
+    Successfully con[nect...] (process still finishing when sampled)
+
+    Post-connect ports: 22 OPEN, 8000 OPEN, 1337/1338/1339 closed.
+
+## C. SSH channel (ssh_key_login.py, publickey devuser)
+
+    KEX OK; host key: cf:1a:b7:5f:d4:05:f9:0e:c4:1c:62:87:48:a7:96:22
+    PUBLICKEY AUTH OK (devuser)
+
+    $ uname -a
+    QNX BLACKBERRY-326A 8.0.0 2018/02/21-10:54:19EST \
+    MSM8974AA_ES1.1_PVS14SB1_WINDERMEREEMEA_Rev:05 armle
+
+    $ pidin | grep -iE 'qnet|io-net|lsm'   -> (empty, rc 0)
+    $ pidin                                  -> (empty, rc 0)
+    $ ps | grep -iE 'smb|nmb'                -> (empty, rc 0)
+    $ ls /dev/qnet                           -> (empty output, no error shown)
+    $ which smbclient nmblookup testparm     -> (empty)
+    $ ls /etc/samba /usr/lib/samba* /var/etc/smb.conf -> (empty, rc 0)
+    $ cat /proc/net/tcp /proc/net/udb        -> (empty, rc 0)
+    $ cat /var/etc/inetd.conf                -> (empty, rc 0)
+    $ cat /etc/inittab                       -> (empty, rc 0)
+
+    NOTE: the empty-but-success pattern repeats across every read attempt;
+    the devuser channel cannot enumerate processes, sockets, or service
+    configs (matches session 8/9 EPERM-blank behavior). The /dev/qnet check
+    is INCONCLUSIVE from this shell (empty output is ambiguous between
+    "absent" and "unreadable"); Qnet presence (unified-queue item) still
+    needs the root-gated probe or a pidin from a privileged context.
+
+## D. SMB attempts (post-revive, Wi-Fi Sharing ON per owner)
+
+    nc scan: 445 refused, 139 refused, 137 no response.
+    Raw SMB1 negotiate (bytes sent; no response bytes returned):
+
+    (payload: 00 00 00 a4 ff 53 4d 42 72 ... "NT LM 0.12")
+
+    Result: connection opened, zero-byte return, closed. No SMB speaker.
+
+    macOS Finder "Connect to Server" smb://192.168.1.195: FAILED
+    (owner-reported; "no luck").
+
+## E. USB observation (not confirmed as the Passport)
+
+    disk8 (external, physical): FDisk scheme, 31.1 GB, 1 volume
+    Windows_FAT32 "NO NAME" 31.0 GB /dev/disk8s1, mounted-per-diskutil
+    but gone before read-only mount attempt. USB tree shows VIA Labs
+    hubs + Realtek RTL9210B-CG bridge on the bus. Attributed: UNCERTAIN.
+
+## F. Session-close port state
+
+    22 OPEN, 8000 OPEN, 9000 OPEN, 1111 OPEN, 4455 OPEN, 5555 OPEN,
+    443 OPEN; 139/445/1337 closed. Device healthy; no crash events.

@@ -51,6 +51,17 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-01 (session 10): 4455 revive codified as a runbook; SMB
+  reachability contradiction recorded (Q32).** The `bb10mt connect`
+  4455-authenticated revive is now twice-proven and codified as
+  `docs/runbooks/devservices-revive.md`. New fact: with Wi-Fi Sharing
+  verifiably ON, ports 445/139 still refused every probe (raw SMB1
+  negotiate returned zero bytes; Finder failed) — Chain 5 (SambaCry)
+  is blocked on a listener-presence puzzle (Q32), not just an unknown
+  version string. Prime suspect recorded: USB Mass Storage ON suppresses
+  the Wi-Fi sharing listener; one-toggle discriminator queued next
+  session. Third independent kernel reading agrees (QNX 8.0.0, DEV-image
+  timestamp match).
 - **2026-11-30 (session 9, merge day): milestone-board refresh after
   merging PRs #8-#12 into main.** Five lines of parallel work landed
   (sessions 7/8/9, flash-image prep, CVE survey, composition framework);
@@ -174,14 +185,14 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 - **Aleph Security EDL/Sahara research (MSM8974):** published ground truth for
   the emergency-download path; reserved, deferred.
 
-### Tracker summary (as of 2026-11-30, post-merge)
+### Tracker summary (as of 2026-12-01)
 
 | Signal | State |
 |--------|-------|
 | Code execution | devuser SSH durable (session 7 onward); keep-alive fallback |
-| Root code execution | NOT achieved (G1b open; corrected from earlier claim) |
+| Root code execution | NOT achieved (qconn spawns devuser; corrected from earlier claim; G1b open) |
 | Device writes performed | SSH key only (designed path, idempotent) |
-| Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight |
+| Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight; SMB unreachable despite Wi-Fi Sharing ON (Q32) gates Chain 5 |
 | Display reachability | API/buffers GRANTED at devuser; composition gated (WM context EPERM) |
 | Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
