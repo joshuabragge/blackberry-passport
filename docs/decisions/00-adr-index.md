@@ -158,3 +158,14 @@ ports such as BerryMuch). Every mechanism needs the same graphics component.
 **Consequences.** The Sprint 1 "first ten syscalls" milestone is withdrawn.
 The display server is useful regardless of which userland mechanism wins,
 so Phase 1 work is not wasted by a later mechanism change.
+
+## ADR-0007: Payload-stage work against the device Samba service (PROPOSED)
+
+Date: 2026-12-01. Status: PROPOSED, owner approval required before any
+payload rung. File: `adr-0007-payload-stage-samba.md`. Staged ladder
+(rung 0 recon already clean); CVE-2015-0240 ruled out (3.5.0+ only);
+CVE-2012-1182 presence on fork unproven (Q34 corpus carve gates rung 3);
+respawn probe required before rung 3. A numbering note: a stray
+`adr-0006-payload-stage.md` file (uncommitted) was superseded by this
+ADR-0007 to avoid clashing with the existing accepted ADR-0006
+(display server / A1 mechanism).

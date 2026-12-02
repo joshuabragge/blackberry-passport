@@ -1,0 +1,82 @@
+# Q34 corpus-diff raw — session 13 (2026-12-01)
+
+Verbatim probe results, stock autoloader corpus, fully off-device.
+Files: downloads/Autoload-SQW100-1-10.3.2.159.0.3.ufs (1.8 GB),
+downloads/Autoload-SQW100-1-10.3.2.159.0.signed (2.2 GB).
+
+## A. Container identification
+
+    UFS:   MBR boot sector; partition table entries corrupt-looking
+           (type 0x72/0x06 with implausible LBAs) -> not a live disk layout;
+           351 valid ARM ELFs (machine=40, types 2/3) at 256MB-aligned offsets.
+           Samba strings / startsmbd: ABSENT from UFS entirely.
+    SIGNED: not a zip; contains squashfs-BE (sqsh) magic @0x10a2f37e+,
+           squashfs-LE (hsqs) @0x5f158f0f+, LZMA magic @0x7b42a86+.
+           351 strict-valid ARM ELFs, ALL in 0x2f-0x5d offset range; NONE
+           near the Samba string windows.
+
+## B. Samba representations found in .signed
+
+    Window A: fragmented Samba strings ~0x79M-0x83M (interleaved with
+              structured binary; some fragments have trailing junk chars).
+    Window B: contiguous ~6 MB Samba rodata 0x13900000-0x141c0000
+              (debug strings, identifier tables, NT_STATUS pairs, audit
+              level names; interleaved structured data between entries).
+
+## C. Module identity trailer (window B tail, 0x141b3976)
+
+    NAME=smbd
+    DESCRIPTION=samba <version bytes>
+    DATE=2014/11/22-12:20:06-EST
+    HOST=br361cnc
+    USER=<redacted per sanitization policy>
+    TAGID=11957380
+    sections: .shstrtab .interp .note .gnu.build-id .hash .dynsym .dynstr
+              .rel.plt .text .data .ARM.attributes .eh_frame .init_array
+              .fini_array .dynamic .got .comment .QNX_info .tes...
+    .comment: GCC: (GNU) 4.6.3 ; ARM EABI 5 attribute section present.
+
+## D. Build-path strings (stock lineage proof)
+
+    /var/build/workspace/src/services/samba/3.0.37/dist/source/smbd/mangle.c
+    /var/build/workspace/src/services/samba/3.0.37/dist/source/librpc/ndr_wkssvc.c
+    talloc_new: /var/build/workspace/src/samba/3.0.37/dist/.../librpc/
+
+## E. Identifier harvest (present / positive)
+
+    lsarpc:  lsa_io_dom_info_query | lsa_io_q_lookup_priv_value |
+             lsa_obj_attr | LSA_Q_OPEN_POL2 | "LSA Re..." debug strings
+    netlogon:SCHANNEL: / SCHANNEL_ST / schannel_encode / _SCHANNEL_CHK /
+             NETLOGON pipe strings / WKSSVC_NETRGETJOINABLEOUS2 /
+             WKSSVC_NETRGET... / NetrRemoveAlternateCompu...
+    samr:    samr_io_q_remove_sid_foreign_domain | samr_chgpasswd_user |
+             SAMR_ADD_ALIAS | SAMR_R_ENUM_DOM_USERS
+    misc:    EVENTLOG_Q_OPEN | spoolss_io_q_deleteprinterdriver |
+             spool_io_user_level | SPOOLSS_NOTIFY_MSG |
+             NT_STATUS_OK | NT_STATUS_PASSWORD_MUST_CHANGE |
+             AUDIT_CATEGORY_LOGON | AUDIT_SUCCESS
+    xml:     DeviceVolumes provisioning (stock): volumes media,
+             removable_SDCARD, DesktopConfiguration(path=dtm);
+             each SambaConfiguration/Credentials = dtm
+
+## F. GP3/GP4 probes (absent / negative-leaning)
+
+    setinfopolicy            ABSENT (windows A and B, case-normalised)
+    SetInformationPolicy     ABSENT
+    audit_events             ABSENT
+    POLICY_AUDIT             ABSENT
+    netr_ServerPasswordSet   ABSENT
+    NetrServerPasswordSet    ABSENT
+    PASSWORDSET (any case)   ABSENT
+    ndr_pull_lsa_SidArray    ABSENT (expected absent on 3.0 hand-written
+                             parsers — vintage-consistent, not removal proof)
+    controls present: NT_STATUS_OK, lsa_io_*, samr_io_q_*, cli_oem_
+    change_password..., i.e. sibling identifiers that would co-exist.
+
+## G. Bounds honesty
+
+    - Window-B modules are header-stripped load images: no \x7fELF within
+      1 MB backward of NAME=smbd; .shstrtab/QNX_info trailer survives.
+    - squashfs/LZMA magics prove SOME regions are compressed; a handler
+      with no same-named DEBUG() literal could hide there.
+    - Verdict: GP3/GP4 INCONCLUSIVE-LEANING-NEGATIVE; GP1/GP2/GP5 POSITIVE.
