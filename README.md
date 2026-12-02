@@ -51,6 +51,19 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-02 (session 14, phase A): Samba 3.0.37 source audit +
+  CVE-2012-1182 fingerprinting; methodology playbook landed; Q34a opened.**
+  Playbook rungs 1-2 executed off-device: pristine 3.0.37 tarball verified
+  vulnerable (official 2012 patch applies to it), fingerprints extracted for
+  the Q34 carve, and the COMPILE/LINKAGE AUDIT produced the session's pivotal
+  correction: the public Metasploit CVE-2012-1182 module rides a
+  \lsarpc/SetInformationPolicy path that Samba 3.0.x does not serve (its LSA
+  is hand-written parse_lsa.c); the realistic vulnerable surface is the
+  \wkssvc pipe + USER_INFO_0/1_CONTAINER pidl path — and session 12 never
+  probed \wkssvc. Q34a opened (wkssvc bind probe, next device window, paired
+  with Q33 smbd-uid). Standing playbook for all future agents committed as
+  docs/playbooks/ai-security-methodology.md. Analysis: research note 13;
+  artifacts gitignored in downloads/samba-3.0.37-research/.
 - **2026-12-01 (session 13): autoloader corpus diff — smbd is stock
   Samba 3.0.37 (2014 build); Q34 opened; ADR-0007 proposed.** The
   stock .signed root-FS payload carries the Samba fork in two string
@@ -243,7 +256,7 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 | Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight; SMB unreachable despite Wi-Fi Sharing ON (Q32) gates Chain 5 |
 | Display reachability | API/buffers GRANTED at devuser; composition gated (WM context EPERM) |
 | BAR install path (Q25) | Closed as a gate for L2-via-devuser: devuser+SFTP staging supersedes it (PR #15 reclassification); installer surface stays as a root lead only |
-| Samba/Chain 5 | Version CAPTURED (3.0.37): SambaCry out of range; refocused on 2012-era RPC/smbd CVEs; \lsarpc+\netlogon surfaces CONFIRMED REACHABLE, anonymous LSA opnums answered (session 12); corpus confirms stock-3.0.37-2014 fork, handler presence unproven (session 13, Q34); payload work ADR-0007-gated (PROPOSED); smbd uid open (Q33); MSC OFF required for SMB |
+| Samba/Chain 5 | Version CAPTURED (3.0.37): SambaCry out of range; session 14 source audit refocused the CVE-2012-1182 surface from the public \lsarpc module to the \wkssvc pidl path (Q34a opened: \wkssvc bindability unprobed); corpus confirms stock-3.0.37-2014 fork, patch-state (2009-pristine vs 2012-patched re-release) unresolved until Q34 carve; payload work ADR-0007-gated (PROPOSED); smbd uid open (Q33); MSC OFF required for SMB |
 | Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
 

@@ -567,3 +567,20 @@ Any OVERFLOW PAYLOAD work requires an owner-approved ADR first
 (single-device rule; smbd respawn behaviour itself unknown).
 Status: OPEN (read-only probes runnable any session with MSC OFF).
 
+## Q34a (child of Q34, opened session 14): is \wkssvc bindable on the device?
+
+Opened: 2026-12-02 (research note 13 §C). Research note 13 established that
+the realistic CVE-2012-1182 surface on Samba 3.0.x is the wkssvc pipe path
+(USER_INFO_0/1_CONTAINER pull in gen_ndr/ndr_wkssvc.c, fixed by the 2012
+patch), NOT the public Metasploit module's \lsarpc/SetInformationPolicy path
+(3.0.x serves LSA from hand-written parse_lsa.c). Session 12's pipe sweep
+covered \srvsvc \lsarpc \netlogon \samr \winreg — \wkssvc was NEVER probed.
+On default 3.0.x builds the wkssvc server side builds as a loadable RPC
+plugin (bin/librpc_wkssvc.so), so pipe presence is a device-specific fact.
+Cheapest test: one read-only PIPE-OPEN/BIND attempt on \wkssvc over the
+authenticated SMB session (MSC OFF), seconds of device time, zero risk.
+Success = BIND-OK (avenue stays open, feeds ADR-0007 rung planning);
+absence = PIPE-NOT-FOUND/refused (closes the wkssvc path; CVE-2012-1182
+then has no reachable surface on this build and Chain-5-refocus exits
+per note 13 §E).
+Status: OPEN (next device window; pair with Q33 smbd-uid resolution).
