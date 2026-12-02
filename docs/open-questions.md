@@ -454,7 +454,8 @@ docs/research/q30-inventory-checklist.md + q30-raw-2026-11-30.txt):
 
 RESOLUTION of item (b) (2026-12-01, session 11, research note 11):
 **Samba version = 3.0.37** — captured via authenticated SMB session-setup
-(NativeLanMan string, impacket; creds BlackBerry/123456 WORKGROUP).
+(NativeLanMan string, impacket; the bb_backup.py credential pair,
+password out-of-repo per sanitization policy).
 Below the SambaCry floor (3.5.0) → CVE-2017-7494 CLOSED for this build;
 inside the 2012-era PIDL RPC matrices (CVE-2012-1182 "3.x before
 3.4.16") and the 3.0-native smbd overflow class (CVE-2012-0870) → see
