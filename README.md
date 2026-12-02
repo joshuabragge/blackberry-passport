@@ -51,6 +51,20 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-02 (session 14, device window): \wkssvc CONFIRMED REACHABLE
+  (Q34a ANSWERED POSITIVE); Q33 narrowed — smbd invisible to devuser,
+  uid read owed; agent-context channel-revive fix landed in runbook.**
+  Over the live authenticated SMB session, \wkssvc PIPE-OPEN + BIND-OK
+  anonymously (interface UUID matching samba-3.0.37 ndr_wkssvc.h), with
+  \srvsvc control reproducing the session-12 baseline: the CVE-2012-1182
+  wkssvc surface is reachable on the device, pending only the patch-state
+  carve verdict (note 15) and smbd-uid pricing. Q33: smbd absent from
+  devuser's pidin slice while SMB is live — outside the visibility
+  envelope; launch-mapping still leans against smbd-as-root; payoff
+  question shifted to the worker-context vs devuser capability delta.
+  Same window: 4455-connect deaths root-caused to the agent harness's
+  process-group kill; double-fork detach fix added to the revive runbook.
+  Raw: q34a-wkssvc-bind-raw + q33-smbd-uid-raw (2026-12-02).
 - **2026-12-02 (session 14, phase A): Samba 3.0.37 source audit +
   CVE-2012-1182 fingerprinting; methodology playbook landed; Q34a opened.**
   Playbook rungs 1-2 executed off-device: pristine 3.0.37 tarball verified
@@ -256,8 +270,8 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 | Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight; SMB unreachable despite Wi-Fi Sharing ON (Q32) gates Chain 5 |
 | Display reachability | API/buffers GRANTED at devuser; composition gated (WM context EPERM) |
 | BAR install path (Q25) | Closed as a gate for L2-via-devuser: devuser+SFTP staging supersedes it (PR #15 reclassification); installer surface stays as a root lead only |
-| Samba/Chain 5 | Version CAPTURED (3.0.37): SambaCry out of range; session 14 source audit refocused the CVE-2012-1182 surface from the public \lsarpc module to the \wkssvc pidl path (Q34a opened: \wkssvc bindability unprobed); corpus confirms stock-3.0.37-2014 fork, patch-state (2009-pristine vs 2012-patched re-release) unresolved until Q34 carve; payload work ADR-0007-gated (PROPOSED); smbd uid open (Q33); MSC OFF required for SMB |
-| Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
+| Samba/Chain 5 | Version CAPTURED (3.0.37); session 14 device window: \wkssvc PIPE-OPEN + BIND-OK anonymously — CVE-2012-1182 surface REACHABLE (Q34a answered positive); patch-state verdict pending (note 15 build-and-diff); smbd uid OPEN-narrowed (invisible to devuser pidin; launch mapping leans against root; payoff now hinges on worker-context vs devuser capability delta); payload work ADR-0007-gated (PROPOSED); MSC OFF required for SMB |
+| Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q34a answered POSITIVE (wkssvc bindable — CVE-2012-1182 surface reachable); Q33 narrowed (smbd invisible to devuser; uid read owed); Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
 
 ## Working principles
