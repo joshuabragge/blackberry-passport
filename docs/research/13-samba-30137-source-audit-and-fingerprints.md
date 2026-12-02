@@ -110,11 +110,14 @@ Implication chain for the device target:
 
 ## E. Next steps (rung order)
 
-1. Q34 phase B (this agent, off-device): carve smbd from the .signed
+1. ~~Q34 phase B (this agent, off-device): carve smbd from the .signed
    container; locate container code regions via ndr_print string anchors;
-   fingerprint vulnerable-vs-patched loop form.
+   fingerprint vulnerable-vs-patched loop form.~~ DONE — see note 14
+   (extraction via bb10mt QCFM/rcfs pipeline; smbd ELF fully recovered) and
+   note 15 pending (loop-bound verdict via BBNDK build-and-diff).
 2. Next device window (needs owner): \wkssvc BIND probe (read-only, seconds),
-   plus Q33 smbd-uid resolution in same window.
+   plus Q33 smbd-uid resolution in same window (launch-config evidence now
+   leans AGAINST smbd-as-root — see note 14 §C).
 3. If vulnerable form + bindable pipe + respawn precondition pass → ADR-0007
    rung go/no-go with owner.
 
