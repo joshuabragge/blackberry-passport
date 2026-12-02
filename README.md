@@ -51,6 +51,31 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-01 (session 13): autoloader corpus diff — smbd is stock
+  Samba 3.0.37 (2014 build); Q34 opened; ADR-0007 proposed.** The
+  stock .signed root-FS payload carries the Samba fork in two string
+  representations; its QNX_info trailer seals identity (NAME=smbd,
+  built 2014-11-22, GCC 4.6.3 ARM EABI) and build paths prove stock
+  3.0.37 — version parity with the device banner. RPC machinery
+  families (lsarpc/netlogon/SCHANNEL/samr/eventlog/spoolss) confirmed
+  present; CVE-2012-1182 handler strings absent from all plaintext
+  layers (weighted LOW — container partially compressed, ELF headers
+  stripped). Q34 opened: carve the container to files and symbol-diff
+  vs pristine 3.0.37 (fully off-device). ADR-0007 PROPOSED: staged
+  payload ladder with owner go/no-go, respawn-probe precondition,
+  CVE-2015-0240 formally ruled out. Analysis: research note 12; raw:
+  q34-corpus-diff-raw-2026-12-01-session13.txt; decision:
+  docs/decisions/adr-0007-payload-stage-samba.md.
+- **2026-12-01 (session 12): CVE-2012-1182 RPC surface CONFIRMED
+  REACHABLE (Q33 reachability answered).** Bind-only DCERPC sweep over
+  the authenticated SMB session: \srvsvc, \lsarpc, \netlogon, \samr,
+  \winreg all PIPE-OPEN + BIND-OK anonymously; \epmapper, \spoolss,
+  \browser absent. Anonymous LSA opnums answered (OpenPolicy2 granted;
+  ACCOUNT_DOMAIN "BLACKBERRY-326A" + PRIMARY_DOMAIN "WORKGROUP"
+  disclosed). Payload-stage work is now ADR-gated only; smbd uid
+  remains open (Q33, hypotheses named). Client traps banked (pipe-path
+  form "\srvsvc", canonical UUIDs). Raw: q33-samba-rpc-raw
+  (session 12); analysis: note 11 §7.
 - **2026-12-01 (session 11): Samba version captured (3.0.37); Q32
   answered; Chain 5 refocused; Q31(a) crash atoms labelled.** With USB
   MSC freshly OFF, 445/139 flipped refused→open (Q32: MSC ON suppresses
@@ -218,7 +243,7 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 | Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight; SMB unreachable despite Wi-Fi Sharing ON (Q32) gates Chain 5 |
 | Display reachability | API/buffers GRANTED at devuser; composition gated (WM context EPERM) |
 | BAR install path (Q25) | Closed as a gate for L2-via-devuser: devuser+SFTP staging supersedes it (PR #15 reclassification); installer surface stays as a root lead only |
-| Samba/Chain 5 | Version CAPTURED (3.0.37): SambaCry out of range; refocused on 2012-era RPC/smbd CVEs; gated on Q33 (smbd uid + RPC reachability); MSC OFF required for SMB |
+| Samba/Chain 5 | Version CAPTURED (3.0.37): SambaCry out of range; refocused on 2012-era RPC/smbd CVEs; \lsarpc+\netlogon surfaces CONFIRMED REACHABLE, anonymous LSA opnums answered (session 12); corpus confirms stock-3.0.37-2014 fork, handler presence unproven (session 13, Q34); payload work ADR-0007-gated (PROPOSED); smbd uid open (Q33); MSC OFF required for SMB |
 | Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
 
