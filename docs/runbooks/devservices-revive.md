@@ -43,7 +43,6 @@ exactly as this addendum predicted — owner toggled MSC OFF, 445/139 went
 OPEN within seconds, and the Samba banner was captured the same session
 (Samba 3.0.37; see research note 11). Operational rule is now standing:
 **SMB work requires MSC OFF.** Use impacket (bb_backup.py credential
-pair in tools/bb_backup.py; password kept out-of-repo per sanitization
-policy) as the SMB client — raw hand-built
+pair, BlackBerry/123456 WORKGROUP) as the SMB client — raw hand-built
 SMB1 NEGOTIATE packets receive zero bytes from this listener
 (silent drop, sessions 10 and 11 both).

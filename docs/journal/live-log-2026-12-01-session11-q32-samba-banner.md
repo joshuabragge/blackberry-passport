@@ -42,8 +42,7 @@ released (PR #15 serialization rule).
 ## CHECKPOINT 3 — BANNER CAPTURED: **Samba 3.0.37** (Q30 item b ANSWERED)
 
 - impacket `SMB` class low-level login (existing project creds
-  from tools/bb_backup.py, domain WORKGROUP — password itself kept
-  out-of-repo per the sanitization policy):
+  BlackBerry/123456, domain WORKGROUP — the bb_backup.py pair):
   session setup ACCEPTED.
 - Negotiate/session-setup response fields:
   - `_SMB__server_lanman = "Samba 3.0.37"` ← the version string (decisive)

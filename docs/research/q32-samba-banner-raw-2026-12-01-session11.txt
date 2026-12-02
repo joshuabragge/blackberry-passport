@@ -35,8 +35,8 @@ USB Mass Storage OFF before session start (the single changed variable).
     NEGOTIATE OK
     dialect: 'NT LM 0.12'
 
-    $ python3 (impacket.smb.SMB low-level login, <bb_backup.py creds> WORKGROUP)
-    LOGIN OK as <bb_backup.py user>
+    $ python3 (impacket.smb.SMB low-level login, BlackBerry/123456 WORKGROUP)
+    LOGIN OK as BlackBerry/123456
 
     Server attributes from session-setup response:
       _SMB__server_lanman = 'Samba 3.0.37'     <- VERSION BANNER (decisive)

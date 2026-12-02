@@ -51,16 +51,6 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-01 (session 12): CVE-2012-1182/CVE-2015-0240 RPC surfaces
-  CONFIRMED REACHABLE (Q33 reachability answered).** Bind-only sweep
-  over the authenticated SMB session: \lsarpc and \netlogon accept
-  anonymous DCERPC binds, and the LSA dispatcher answers real opnums
-  (OpenPolicy2 granted; domain identities disclosed). Payload-stage work
-  on the Samba 3.0.37 corpus is now ADR-gated only — reachability, the
-  last pre-payload gate, is established. smbd uid remains open
-  (hypotheses named in Q33). Two false-negative client traps (pipe-path
-  form, UUID constants) recorded in the raw capture. Analysis: note 11
-  §7; raw: q33-samba-rpc-raw-2026-12-01-session12.txt.
 - **2026-12-01 (session 11): Samba version captured (3.0.37); Q32
   answered; Chain 5 refocused; Q31(a) crash atoms labelled.** With USB
   MSC freshly OFF, 445/139 flipped refused→open (Q32: MSC ON suppresses
@@ -228,7 +218,7 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 | Blocking gate | G1b (root escalation); A17 Tier-1 candidates + A18 chain analysis in flight; SMB unreachable despite Wi-Fi Sharing ON (Q32) gates Chain 5 |
 | Display reachability | API/buffers GRANTED at devuser; composition gated (WM context EPERM) |
 | BAR install path (Q25) | Closed as a gate for L2-via-devuser: devuser+SFTP staging supersedes it (PR #15 reclassification); installer surface stays as a root lead only |
-| Samba/Chain 5 | Version CAPTURED (3.0.37): SambaCry out of range; refocused on 2012-era RPC/smbd CVEs; RPC surfaces \lsarpc+\netlogon CONFIRMED REACHABLE (binds + anonymous LSA opnums, session 12); payload work ADR-gated; smbd uid open (Q33); MSC OFF required for SMB |
+| Samba/Chain 5 | Version CAPTURED (3.0.37): SambaCry out of range; refocused on 2012-era RPC/smbd CVEs; gated on Q33 (smbd uid + RPC reachability); MSC OFF required for SMB |
 | Ledger questions answered | Q19, Q27, Q28, Q29 answered; Q30 partially closed; Q11, Q22 mostly closed |
 | Sessions logged | See `docs/journal/2026-11.md` (newest at top) |
 
