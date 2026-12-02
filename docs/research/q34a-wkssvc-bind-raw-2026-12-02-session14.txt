@@ -1,0 +1,26 @@
+Q34a wkssvc probe (PIPE-prefixed path per owner-confirmed form) - 2026-12-02T08:44:39.002700
+anonymous SMB login OK
+\PIPE\srvsvc: PIPE OPEN-OK
+\PIPE\srvsvc: *** BIND-OK *** b'\xc8O2Kp\x16\xd3\x01\x12xZG\xbfn\xe1\x88\x03\x00\x00\x00'
+\PIPE\wkssvc: PIPE OPEN-OK
+\PIPE\wkssvc: *** BIND-OK *** b'\x98\xd0\xffk\x12\xa1\x106\x983F\xc3\xf8~4Z\x01\x00\x00\x00'
+probe complete - read-only
+
+## Result: Q34a ANSWERED POSITIVE
+
+\wkssvc is PIPE-OPEN + BIND-OK anonymously on the live device.
+Interface UUID accepted: 6bffd098-a112-3610-9833-46c3f87e345a (wkssvc 1.0,
+matches samba-3.0.37 ndr_wkssvc.h DCERPC_WKSSVC_UUID). Control \srvsvc
+also BIND-OK, matching session 12 baseline. CVE-2012-1182 surface is
+REACHABLE pending patch-state verdict (note 15) and smbd uid (Q33).
+
+Method notes for the ledger (extends session-12 trap list):
+- impacket 0.13.1 renames: srvs.MSRPC_UUID_SRVS / wkst.MSRPC_UUID_WKST
+  (not SRVSVC/WKSSVC module names from older tutorials).
+- With an ALREADY-OPEN SMBConnection reused via set_smb_connection(),
+  the pipe filename must be "\PIPE\name"; the session-12 bare "\name"
+  form applies to fresh-transport sessions. Both reached the same
+  end-state; keep whichever matches the connection lifecycle in use.
+- Misreads this session: wrong hand-typed UUID produced
+  provider_rejection on ALL pipes (including the known-good control) -
+  false "surface absent" pattern; caught by the control before recording.
