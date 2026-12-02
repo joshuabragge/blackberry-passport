@@ -567,3 +567,28 @@ Any OVERFLOW PAYLOAD work requires an owner-approved ADR first
 (single-device rule; smbd respawn behaviour itself unknown).
 Status: OPEN (read-only probes runnable any session with MSC OFF).
 
+UPDATE (2026-12-01, session 12 — reachability half ANSWERED): the RPC
+surface is CONFIRMED REACHABLE and functionally live. Pipe/bind sweep
+over the authenticated SMB session (binds only, no payloads): \srvsvc,
+\lsarpc, \netlogon, \samr, \winreg all PIPE-OPEN + BIND-OK; \eventlog,
+\svcctl, \lsass pipe-open (presence); \epmapper, \spoolss, \browser
+absent. Anonymous LSA calls answer real opnums: LsarOpenPolicy2 granted
+(MAXIMUM_ALLOWED); LsarQueryInformationPolicy returned ACCOUNT_DOMAIN
+"BLACKBERRY-326A" and PRIMARY_DOMAIN "WORKGROUP" (raw hex in the session
+capture). This puts BOTH note-11 bug surfaces — CVE-2012-1182 (LSA
+SetInformationPolicy dispatch on \lsarpc) and CVE-2015-0240 (netlogon
+ServerPasswordSet on \netlogon) — at the "dispatch path reachable"
+stage; only payload-stage work remains, and that is ADR-gated
+(single-device rule; smbd respawn behaviour unknown).
+Uid half STILL OPEN: this build exposes no owner metadata over SMB
+(listings carry no uid view; SAMR/LSA lack Unix-uid levels). Named
+hypotheses: (a) smbd as root (stock-Unix style user switching),
+(b) dedicated sharing uid, (c) media-owner uid. The decisive
+observation is device-side (ps/pidin on smbd) and devuser-blocked
+(empty-output ceiling, session 10).
+Operational lessons in the raw capture: pipe paths are "\srvsvc" form
+(no \PIPE\ prefix) on this build; canonical MSRPC_UUID_* constants
+required (hand-typed UUIDs gave false rejections; two false "absent"
+sweeps before correction). Status: OPEN (uid half only; reachability
+ANSWERED).
+

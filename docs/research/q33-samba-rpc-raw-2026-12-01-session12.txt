@@ -1,0 +1,84 @@
+# Q33 RPC recon — raw, session 12 (2026-12-01)
+
+Verbatim outputs from the Q33 probes. Bind-only + standard read verbs
+(OpenPolicy2, QueryInformationPolicy). NO overflow/payload structures,
+no write verbs. Authentication: project's own bb_backup.py credential
+pair (password out-of-repo per sanitization policy).
+
+## A. Baseline
+
+    negotiate: OK, dialect NT LM 0.12
+    banner: Samba 3.0.37 / BLACKBERRY-326A / Unix (matches session 11)
+    login: OK
+
+## B. Shares (NetShareEnum level 1 via \\srvsvc)
+
+    IPC$               type 0x80000003 (IPC, implicit)  remark: IPC Service (Samba (BLACKBERRY-326A))
+    removable_SDCARD   type 0 (disk)                    remark: removable_media_SDCARD
+    media              type 0 (disk)                    remark: media
+
+## C. Pipe/DCERPC bind sweep (bind-only)
+
+    \srvsvc     PIPE-OPEN + BIND-OK        (interface: srvsvc 3.0)
+    \lsarpc     PIPE-OPEN + BIND-OK        (interface: LSAD 1.0)
+    \netlogon   PIPE-OPEN + BIND-OK        (interface: NRPC 1.0)
+    \samr       PIPE-OPEN + BIND-OK        (interface: SAMR 1.0)
+    \winreg     PIPE-OPEN + BIND-OK        (interface: RRP 1.0)
+    \eventlog   PIPE-OPEN (presence only)
+    \svcctl     PIPE-OPEN (presence only)
+    \lsass      PIPE-OPEN (presence only)
+    \epmapper   PIPE-ABSENT
+    \spoolss    PIPE-ABSENT
+    \browser    PIPE-ABSENT
+
+Method notes:
+- Pipe paths on this build are "\srvsvc" style (NO "\PIPE\" prefix) for
+  impacket SMBTransport; "\PIPE\name" yields STATUS_OBJECT_NAME_NOT_FOUND.
+- Use impacket's canonical MSRPC_UUID_* constants; hand-typed UUID
+  tuples produced false "abstract_syntax_not_supported" rejections.
+
+## D. Client flaws that produced false negatives this session
+
+- SMBTransport(filename="\PIPE\X") on this build -> OBJECT_NAME_NOT_FOUND
+  (wrong prefix); correct filename is "\X".
+- Wrong/generic interface UUIDs -> provider_rejection
+  (abstract_syntax_not_supported) even on real pipes: read as "bind
+  rejected", NOT "pipe absent".
+- Two of these produced a full-sweep "absent" misreading before
+  correction. Recorded to save future sessions the same loop.
+
+## E. SAMR (anonymous)
+
+    SamrConnect4(server=\\192.168.1.195\, access=ENUMERATE_DOMAINS|LOOKUP): OK
+    SamrEnumerateDomainsInSamServer: response structure not parsed by
+    local impacket version (client-side parse error; server replied)
+
+## F. LSARPC (anonymous, MAXIMUM_ALLOWED)
+
+    LsarOpenPolicy2: OK (policy handle granted)
+    LsarQueryInformationPolicy:
+      class 5  ACCOUNT_DOMAIN : DomainName="BLACKBERRY-326A" (SID parse: raw below)
+      class 3  PRIMARY_DOMAIN : DomainName="WORKGROUP"
+      class 12 DNS_DOMAIN     : STATUS_INVALID_INFO_CLASS (not supported, 3.0-era)
+
+    raw ACCOUNT_DOMAIN response hex:
+      000000220500bdbd1e002000010000000100000010000000000000000f000000
+      42004c0041004300...
+    raw PRIMARY_DOMAIN response hex:
+      000000220300bdbd1200140001000000000000000a0000000000000009000000
+      57004f0052004b00...
+
+## G. Share listing (media root; read-only)
+
+    .  ..  .metadata_never_index
+    books/ camera/ documents/ downloads/ misc/ music/ photos/ print/
+    videos/ voice/
+
+    No file-owner metadata exposed. removable_SDCARD listing ->
+    STATUS_BAD_NETWORK_NAME (media card unmounted presently).
+
+## H. Discipline
+
+    RPC verbs fired: bind x N, LsarOpenPolicy2 x1, LsarQueryInformationPolicy x2
+    No write verbs. No payloads. No crash-inducing structures.
+    Device responsive and healthy at close.

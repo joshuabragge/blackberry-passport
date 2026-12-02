@@ -79,3 +79,45 @@ smbd uid: still open — no reliable side-channel yet; file-owner metadata
 from share listings may hint (deferred to checkpoint 3).
 
 Milestone committed; continuing to uid side-channels + share listing.
+
+## CHECKPOINT 3 — share listings + SAMR/LSA anonymous enumeration
+
+- media root lists normally (books/camera/documents/downloads/misc/music/
+  photos/print/videos/voice + .metadata_never_index marker). No owner/uid
+  metadata exposed by this Samba build's listings.
+- removable_SDCARD share: BAD_NETWORK_NAME — the SD-card share only
+  exists while media card is mounted (consistent with Q8b/Q32-era MSC
+  findings; the card is currently not mounted).
+- SAMR anonymous: SamrConnect4 OK (server handle); EnumerateDomains
+  response unparseable by this impacket version (structure mismatch —
+  parser note, not a device rejection).
+- LSARPC anonymous (MAXIMUM_ALLOWED): **LsarOpenPolicy2 GRANTED.**
+  QueryInformationPolicy: ACCOUNT_DOMAIN_INFO → DomainName
+  "BLACKBERRY-326A"; PRIMARY_DOMAIN_INFO → DomainName "WORKGROUP"
+  (raw response hex preserved in the capture file). DNS info class
+  → STATUS_INVALID_INFO_CLASS (3.0-era server; class unsupported).
+
+Q33 READ: the LSA dispatcher answers real opnums for an anonymous
+caller, not just binds. This is further confirmation the lsarpc surface
+is functionally live (CVE-2012-1182's opnums ride this exact pipe).
+
+## CHECKPOINT 4 — smbd uid: UNRESOLVED over SMB (expected)
+
+- No owner metadata in listings; SAMR/LSA carry no Unix-uid views at
+  the levels this build answers. Guest-mapping hints absent.
+- Record: smbd's BB10 uid is NOT determinable from the network side of
+  this build. The decisive observation is device-side (a process/ps
+  look at smbd) — currently blocked by the devuser empty-output ceiling
+  (session 10). Remaining hypotheses: (a) smbd as root (needed for
+  per-connection user switching on stock Unix; BB10 may simplify),
+  (b) smbd as a dedicated sharing identity, (c) smbd as the media-owner
+  uid. Q33 keeps uid OPEN with these named hypotheses; the RPC
+  REACHABILITY half of Q33 is ANSWERED.
+
+## CHECKPOINT 5 — discipline verification + wrap-up
+
+- Total RPC calls fired: binds + OpenPolicy2 + 2×QueryInformationPolicy.
+  All standard read verbs; zero payload traffic, zero write verbs, no
+  overflow structures. Device healthy throughout (subsequent probes
+  answered normally). Device-session ownership held for this session.
+- Capture file: docs/research/q33-samba-rpc-raw-2026-12-01-session12.txt
