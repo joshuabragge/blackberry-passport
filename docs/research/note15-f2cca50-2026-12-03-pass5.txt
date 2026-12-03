@@ -1,0 +1,120 @@
+            0x002cca50      bb68           ldr r3, [r7, 8]
+            0x002cca52      1b68           ldr r3, [r3]
+            0x002cca54      002b           cmp r3, 0
+        ,=< 0x002cca56      01d1           bne 0x2cca5c
+        |   0x002cca58      fb68           ldr r3, [r7, 0xc]
+       ,==< 0x002cca5a      09e0           b 0x2cca70
+       |`-> 0x002cca5c      bb68           ldr r3, [r7, 8]
+       |    0x002cca5e      1b68           ldr r3, [r3]
+       |    0x002cca60      1846           mov r0, r3
+       |    0x002cca62      41f526ee       blx sym.imp.strlen
+       |    0x002cca66      0246           mov r2, r0
+       |    0x002cca68      fb68           ldr r3, [r7, 0xc]
+       |    0x002cca6a      d318           adds r3, r2, r3
+       |    0x002cca6c      03f10103       add.w r3, r3, 1
+       `--> 0x002cca70      1846           mov r0, r3
+            0x002cca72      07f11007       add.w r7, r7, 0x10
+            0x002cca76      bd46           mov sp, r7
+            0x002cca78      80bd           pop {r7, pc}
+            0x002cca7a      00bf           nop
+            0x002cca7c      90b5           push {r4, r7, lr}
+            0x002cca7e      8db0           sub sp, 0x34
+            0x002cca80      02af           add r7, sp, 8
+            0x002cca82      f860           str r0, [r7, 0xc]
+            0x002cca84      b960           str r1, [r7, 8]
+            0x002cca86      7a60           str r2, [r7, 4]
+            0x002cca88      414c           ldr r4, [0x002ccb90]        ; [0x2ccb90:4]=0xb0572
+            0x002cca8a      7c44           add r4, pc
+            0x002cca8c      414b           ldr r3, [0x002ccb94]        ; [0x2ccb94:4]=0x540
+            0x002cca8e      e358           ldr r3, [r4, r3]
+            0x002cca90      1b68           ldr r3, [r3]
+            0x002cca92      7b62           str r3, [r7, 0x24]
+            0x002cca94      7b68           ldr r3, [r7, 4]
+            0x002cca96      1b68           ldr r3, [r3]
+            0x002cca98      bb61           str r3, [r7, 0x18]
+            0x002cca9a      bb68           ldr r3, [r7, 8]
+            0x002cca9c      03f00103       and r3, r3, 1
+            0x002ccaa0      002b           cmp r3, 0
+        ,=< 0x002ccaa2      02d1           bne 0x2ccaaa
+        |   0x002ccaa4      4ff00003       mov.w r3, 0
+       ,==< 0x002ccaa8      65e0           b 0x2ccb76
+       |`-> 0x002ccaaa      4ff00003       mov.w r3, 0
+       |    0x002ccaae      fb61           str r3, [r7, 0x1c]
+       |    0x002ccab0      4ff00003       mov.w r3, 0
+       |    0x002ccab4      3b61           str r3, [r7, 0x10]
+       |    0x002ccab6      fb68           ldr r3, [r7, 0xc]
+       |    0x002ccab8      9a6a           ldr r2, [r3, 0x28]
+       |    0x002ccaba      fb69           ldr r3, [r7, 0x1c]
+       |    0x002ccabc      03f10203       add.w r3, r3, 2
+       |    0x002ccac0      3549           ldr r1, [0x002ccb98]        ; [0x2ccb98:4]=0xa4026
+       |    0x002ccac2      7944           add r1, pc
+       |    0x002ccac4      0091           str r1, [sp]
+       |    0x002ccac6      1046           mov r0, r2
+       |    0x002ccac8      b969           ldr r1, [r7, 0x18]
+       |    0x002ccaca      4ff00402       mov.w r2, 4
+       |    0x002ccace      3ff785fb       bl 0x20c1dc
+       |    0x002ccad2      0346           mov r3, r0
+       |    0x002ccad4      bb61           str r3, [r7, 0x18]
+       |    0x002ccad6      bb69           ldr r3, [r7, 0x18]
+       |    0x002ccad8      002b           cmp r3, 0
+       |,=< 0x002ccada      04d1           bne 0x2ccae6
+       ||   0x002ccadc      4ff01703       mov.w r3, 0x17
+       ||   0x002ccae0      ccf20003       movt r3, 0xc000
+      ,===< 0x002ccae4      47e0           b 0x2ccb76
+      ||`-> 0x002ccae6      fb69           ldr r3, [r7, 0x1c]
+      ||    0x002ccae8      4fea8303       lsl.w r3, r3, 2
+      ||    0x002ccaec      ba69           ldr r2, [r7, 0x18]
+      ||    0x002ccaee      d318           adds r3, r2, r3
+      ||    0x002ccaf0      4ff00002       mov.w r2, 0
+      ||    0x002ccaf4      1a60           str r2, [r3]
+      ||    0x002ccaf6      fb69           ldr r3, [r7, 0x1c]
+      ||    0x002ccaf8      03f10103       add.w r3, r3, 1
+      ||    0x002ccafc      4fea8303       lsl.w r3, r3, 2
+      ||    0x002ccb00      ba69           ldr r2, [r7, 0x18]
+      ||    0x002ccb02      d318           adds r3, r2, r3
+      ||    0x002ccb04      4ff00002       mov.w r2, 0
+      ||    0x002ccb08      1a60           str r2, [r3]
+      ||    0x002ccb0a      fb68           ldr r3, [r7, 0xc]
+      ||    0x002ccb0c      9b6a           ldr r3, [r3, 0x28]
+      ||    0x002ccb0e      3b62           str r3, [r7, 0x20]
+      ||    0x002ccb10      fb68           ldr r3, [r7, 0xc]
+      ||    0x002ccb12      ba69           ldr r2, [r7, 0x18]
+      ||    0x002ccb14      9a62           str r2, [r3, 0x28]
+      ||    0x002ccb16      07f11003       add.w r3, r7, 0x10
+      ||    0x002ccb1a      f868           ldr r0, [r7, 0xc]
+      ||    0x002ccb1c      b968           ldr r1, [r7, 8]
+      ||    0x002ccb1e      1a46           mov r2, r3
+      ||    0x002ccb20      fef756fe       bl 0x2cb7d0
+      ||    0x002ccb24      0346           mov r3, r0
+      ||    0x002ccb26      7b61           str r3, [r7, 0x14]
+      ||    0x002ccb28      7b69           ldr r3, [r7, 0x14]
+      ||    0x002ccb2a      002b           cmp r3, 0
+      ||,=< 0x002ccb2c      01d0           beq 0x2ccb32
+      |||   0x002ccb2e      7b69           ldr r3, [r7, 0x14]
+     ,====< 0x002ccb30      21e0           b 0x2ccb76
+     |||`-> 0x002ccb32      fb68           ldr r3, [r7, 0xc]
+     |||    0x002ccb34      3a6a           ldr r2, [r7, 0x20]
+     |||    0x002ccb36      9a62           str r2, [r3, 0x28]
+     |||    0x002ccb38      3b69           ldr r3, [r7, 0x10]
+     |||    0x002ccb3a      1b78           ldrb r3, [r3]
+     |||    0x002ccb3c      002b           cmp r3, 0
+     |||,=< 0x002ccb3e      0ed1           bne 0x2ccb5e
+     ||||   0x002ccb40      fb69           ldr r3, [r7, 0x1c]
+     ||||   0x002ccb42      4fea8303       lsl.w r3, r3, 2
+     ||||   0x002ccb46      ba69           ldr r2, [r7, 0x18]
+     ||||   0x002ccb48      d318           adds r3, r2, r3
+     ||||   0x002ccb4a      4ff00002       mov.w r2, 0
+     ||||   0x002ccb4e      1a60           str r2, [r3]
+     ||||   0x002ccb50      00bf           nop
+     ||||   0x002ccb52      7b68           ldr r3, [r7, 4]
+     ||||   0x002ccb54      ba69           ldr r2, [r7, 0x18]
+     ||||   0x002ccb56      1a60           str r2, [r3]
+     ||||   0x002ccb58      4ff00003       mov.w r3, 0
+     ||||   0x002ccb5c      0be0           b 0x2ccb76
+     |||`-> 0x002ccb5e      fb69           ldr r3, [r7, 0x1c]
+     |||    0x002ccb60      4fea8303       lsl.w r3, r3, 2
+     |||    0x002ccb64      ba69           ldr r2, [r7, 0x18]
+     |||    0x002ccb66      d318           adds r3, r2, r3
+     |||    0x002ccb68      3a69           ldr r2, [r7, 0x10]
+     |||    0x002ccb6a      1a60           str r2, [r3]
+     |||    0x002ccb6c      fb69           ldr r3, [r7, 0x1c]
