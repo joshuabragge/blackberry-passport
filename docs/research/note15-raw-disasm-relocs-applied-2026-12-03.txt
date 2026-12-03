@@ -1,0 +1,63 @@
+            ; CALL XREFS from sym.lp_add_one_printer @ 0x1b078(x), 0x1b082(x), 0x1b096(x)
+/ 540: fcn.0001dea0 (int32_t arg1);
+| `- args(r0) vars(2:sp[0x128..0x130])
+|           0x0001dea0      b0b5           push {r4, r5, r7, lr}
+|           0x0001dea2      c8b0           sub sp, 0x120
+|           0x0001dea4      02af           add r7, sp, 8
+|           0x0001dea6      07f10403       add.w r3, r7, 4
+|           0x0001deaa      1860           str r0, [r3]                ; arg1
+|           0x0001deac      834c           ldr r4, [0x0001e0bc]        ; [0x1e0bc:4]=0x35f14e "mba-3.0.37/source/auth/auth_util.c:1587"
+|           0x0001deae      7c44           add r4, pc
+|           0x0001deb0      834b           ldr r3, [0x0001e0c0]        ; [0x1e0c0:4]=0x540
+|           0x0001deb2      e358           ldr r3, [r4, r3]
+|           0x0001deb4      1b68           ldr r3, [r3]
+|           0x0001deb6      c7f81431       str.w r3, [r7, 0x114]
+|           0x0001deba      07f10403       add.w r3, r7, 4
+|           0x0001debe      1b68           ldr r3, [r3]
+|           0x0001dec0      002b           cmp r3, 0
+|       ,=< 0x0001dec2      02d1           bne 0x1deca
+|       |   0x0001dec4      4ff0ff33       mov.w r3, -1
+|      ,==< 0x0001dec8      eae0           b 0x1e0a0
+|      |`-> 0x0001deca      7e4b           ldr r3, [0x0001e0c4]        ; [0x1e0c4:4]=0x368da4 "/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1768"
+|      |    0x0001decc      7b44           add r3, pc
+|      |    0x0001dece      1a68           ldr r2, [r3]
+|      |    0x0001ded0      07f11003       add.w r3, r7, 0x10
+|      |    0x0001ded4      02f1ff32       add.w r2, r2, -1
+|      |    0x0001ded8      1a60           str r2, [r3]
+|      |,=< 0x0001deda      57e0           b 0x1df8c
+|      ||   0x0001dedc      7a4b           ldr r3, [0x0001e0c8]        ; [0x1e0c8:4]=0x368d8e "_wkssvc.c:1766"
+|      ||   0x0001dede      7b44           add r3, pc
+|      ||   0x0001dee0      1b68           ldr r3, [r3]
+|      ||   0x0001dee2      002b           cmp r3, 0
+|     ,===< 0x0001dee4      4ad0           beq 0x1df7c
+|     |||   0x0001dee6      794b           ldr r3, [0x0001e0cc]        ; [0x1e0cc:4]=0x368d84 "en_ndr/ndr_wkssvc.c:1766"
+|     |||   0x0001dee8      7b44           add r3, pc
+|     |||   0x0001deea      1a68           ldr r2, [r3]
+|     |||   0x0001deec      07f11003       add.w r3, r7, 0x10
+|     |||   0x0001def0      1b68           ldr r3, [r3]
+|     |||   0x0001def2      4fea8303       lsl.w r3, r3, 2
+|     |||   0x0001def6      d318           adds r3, r2, r3
+|     |||   0x0001def8      1b68           ldr r3, [r3]
+|     |||   0x0001defa      1b68           ldr r3, [r3]
+|     |||   0x0001defc      002b           cmp r3, 0
+|    ,====< 0x0001defe      3dd0           beq 0x1df7c
+|    ||||   0x0001df00      734b           ldr r3, [0x0001e0d0]        ; [0x1e0d0:4]=0x368d6a "mba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1766"
+|    ||||   0x0001df02      7b44           add r3, pc
+|    ||||   0x0001df04      1a68           ldr r2, [r3]
+|    ||||   0x0001df06      07f11003       add.w r3, r7, 0x10
+|    ||||   0x0001df0a      1b68           ldr r3, [r3]
+|    ||||   0x0001df0c      4fea8303       lsl.w r3, r3, 2
+|    ||||   0x0001df10      d318           adds r3, r2, r3
+|    ||||   0x0001df12      1b68           ldr r3, [r3]
+|    ||||   0x0001df14      1b69           ldr r3, [r3, 0x10]
+|    ||||   0x0001df16      002b           cmp r3, 0
+|   ,=====< 0x0001df18      30d0           beq 0x1df7c
+|   |||||   0x0001df1a      6e4b           ldr r3, [0x0001e0d4]        ; [0x1e0d4:4]=0x368d50 "vices/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1766"
+|   |||||   0x0001df1c      7b44           add r3, pc
+|   |||||   0x0001df1e      1a68           ldr r2, [r3]
+|   |||||   0x0001df20      07f11003       add.w r3, r7, 0x10
+|   |||||   0x0001df24      1b68           ldr r3, [r3]
+|   |||||   0x0001df26      4fea8303       lsl.w r3, r3, 2
+|   |||||   0x0001df2a      d318           adds r3, r2, r3
+|   |||||   0x0001df2c      1b68           ldr r3, [r3]
+|   |||||   0x0001df2e      1b69           ldr r3, [r3, 0x10]
