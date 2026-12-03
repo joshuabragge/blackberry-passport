@@ -1,0 +1,107 @@
+
+vuln_fn.o:	file format elf32-littlearm
+
+Disassembly of section .text:
+
+00000000 <ndr_pull_USER_INFO_1_CONTAINER>:
+       0: e92d 43f0    	push.w	{r4, r5, r6, r7, r8, r9, lr}
+       4: b081         	sub	sp, #0x4
+       6: 4604         	mov	r4, r0
+       8: 4615         	mov	r5, r2
+       a: 07c8         	lsls	r0, r1, #0x1f
+       c: d13e         	bne	0x8c <ndr_pull_USER_INFO_1_CONTAINER+0x8c> @ imm = #0x7c
+       e: 0788         	lsls	r0, r1, #0x1e
+      10: d56a         	bpl	0xe8 <ndr_pull_USER_INFO_1_CONTAINER+0xe8> @ imm = #0xd4
+      12: 46a9         	mov	r9, r5
+      14: f859 0f04    	ldr	r0, [r9, #4]!
+      18: 2800         	cmp	r0, #0x0
+      1a: d065         	beq	0xe8 <ndr_pull_USER_INFO_1_CONTAINER+0xe8> @ imm = #0xca
+      1c: f8d4 8000    	ldr.w	r8, [r4]
+      20: 4649         	mov	r1, r9
+      22: 6020         	str	r0, [r4]
+      24: 4620         	mov	r0, r4
+      26: f7ff fffe    	bl	0x26 <ndr_pull_USER_INFO_1_CONTAINER+0x26> @ imm = #-0x4
+      2a: 2800         	cmp	r0, #0x0
+      2c: d159         	bne	0xe2 <ndr_pull_USER_INFO_1_CONTAINER+0xe2> @ imm = #0xb2
+      2e: 4620         	mov	r0, r4
+      30: 4649         	mov	r1, r9
+      32: 6827         	ldr	r7, [r4]
+      34: f7ff fffe    	bl	0x34 <ndr_pull_USER_INFO_1_CONTAINER+0x34> @ imm = #-0x4
+      38: 4602         	mov	r2, r0
+      3a: 4638         	mov	r0, r7
+      3c: 2102         	movs	r1, #0x2
+      3e: f7ff fffe    	bl	0x3e <ndr_pull_USER_INFO_1_CONTAINER+0x3e> @ imm = #-0x4
+      42: 6829         	ldr	r1, [r5]
+      44: 6068         	str	r0, [r5, #0x4]
+      46: 6020         	str	r0, [r4]
+      48: b3c1         	cbz	r1, 0xbc <ndr_pull_USER_INFO_1_CONTAINER+0xbc> @ imm = #0x70
+      4a: 2700         	movs	r7, #0x0
+      4c: 2600         	movs	r6, #0x0
+      4e: f8d9 0000    	ldr.w	r0, [r9]
+      52: 2101         	movs	r1, #0x1
+      54: 19c2         	adds	r2, r0, r7
+      56: 4620         	mov	r0, r4
+      58: f7ff fffe    	bl	0x58 <ndr_pull_USER_INFO_1_CONTAINER+0x58> @ imm = #-0x4
+      5c: 2800         	cmp	r0, #0x0
+      5e: d140         	bne	0xe2 <ndr_pull_USER_INFO_1_CONTAINER+0xe2> @ imm = #0x80
+      60: 6828         	ldr	r0, [r5]
+      62: 3601         	adds	r6, #0x1
+      64: 3702         	adds	r7, #0x2
+      66: 4286         	cmp	r6, r0
+      68: d3f1         	blo	0x4e <ndr_pull_USER_INFO_1_CONTAINER+0x4e> @ imm = #-0x1e
+      6a: b378         	cbz	r0, 0xcc <ndr_pull_USER_INFO_1_CONTAINER+0xcc> @ imm = #0x5e
+      6c: 2700         	movs	r7, #0x0
+      6e: 2600         	movs	r6, #0x0
+      70: f8d9 0000    	ldr.w	r0, [r9]
+      74: 2102         	movs	r1, #0x2
+      76: 19c2         	adds	r2, r0, r7
+      78: 4620         	mov	r0, r4
+      7a: f7ff fffe    	bl	0x7a <ndr_pull_USER_INFO_1_CONTAINER+0x7a> @ imm = #-0x4
+      7e: bb80         	cbnz	r0, 0xe2 <ndr_pull_USER_INFO_1_CONTAINER+0xe2> @ imm = #0x60
+      80: 682a         	ldr	r2, [r5]
+      82: 3601         	adds	r6, #0x1
+      84: 3702         	adds	r7, #0x2
+      86: 4296         	cmp	r6, r2
+      88: d3f2         	blo	0x70 <ndr_pull_USER_INFO_1_CONTAINER+0x70> @ imm = #-0x1c
+      8a: e020         	b	0xce <ndr_pull_USER_INFO_1_CONTAINER+0xce> @ imm = #0x40
+      8c: 460e         	mov	r6, r1
+      8e: 4620         	mov	r0, r4
+      90: 2104         	movs	r1, #0x4
+      92: f7ff fffe    	bl	0x92 <ndr_pull_USER_INFO_1_CONTAINER+0x92> @ imm = #-0x4
+      96: bb20         	cbnz	r0, 0xe2 <ndr_pull_USER_INFO_1_CONTAINER+0xe2> @ imm = #0x48
+      98: 4620         	mov	r0, r4
+      9a: 2101         	movs	r1, #0x1
+      9c: 462a         	mov	r2, r5
+      9e: f7ff fffe    	bl	0x9e <ndr_pull_USER_INFO_1_CONTAINER+0x9e> @ imm = #-0x4
+      a2: b9f0         	cbnz	r0, 0xe2 <ndr_pull_USER_INFO_1_CONTAINER+0xe2> @ imm = #0x3c
+      a4: 4669         	mov	r1, sp
+      a6: 4620         	mov	r0, r4
+      a8: f7ff fffe    	bl	0xa8 <ndr_pull_USER_INFO_1_CONTAINER+0xa8> @ imm = #-0x4
+      ac: b9c8         	cbnz	r0, 0xe2 <ndr_pull_USER_INFO_1_CONTAINER+0xe2> @ imm = #0x32
+      ae: 9800         	ldr	r0, [sp]
+      b0: b130         	cbz	r0, 0xc0 <ndr_pull_USER_INFO_1_CONTAINER+0xc0> @ imm = #0xc
+      b2: 6820         	ldr	r0, [r4]
+      b4: 2102         	movs	r1, #0x2
+      b6: f7ff fffe    	bl	0xb6 <ndr_pull_USER_INFO_1_CONTAINER+0xb6> @ imm = #-0x4
+      ba: e002         	b	0xc2 <ndr_pull_USER_INFO_1_CONTAINER+0xc2> @ imm = #0x4
+      bc: 2200         	movs	r2, #0x0
+      be: e008         	b	0xd2 <ndr_pull_USER_INFO_1_CONTAINER+0xd2> @ imm = #0x10
+      c0: 2000         	movs	r0, #0x0
+      c2: 4631         	mov	r1, r6
+      c4: 6068         	str	r0, [r5, #0x4]
+      c6: 0788         	lsls	r0, r1, #0x1e
+      c8: d4a3         	bmi	0x12 <ndr_pull_USER_INFO_1_CONTAINER+0x12> @ imm = #-0xba
+      ca: e00d         	b	0xe8 <ndr_pull_USER_INFO_1_CONTAINER+0xe8> @ imm = #0x1a
+      cc: 2200         	movs	r2, #0x0
+      ce: f8d9 0000    	ldr.w	r0, [r9]
+      d2: f8c4 8000    	str.w	r8, [r4]
+      d6: b138         	cbz	r0, 0xe8 <ndr_pull_USER_INFO_1_CONTAINER+0xe8> @ imm = #0xe
+      d8: 4620         	mov	r0, r4
+      da: 4649         	mov	r1, r9
+      dc: f7ff fffe    	bl	0xdc <ndr_pull_USER_INFO_1_CONTAINER+0xdc> @ imm = #-0x4
+      e0: b110         	cbz	r0, 0xe8 <ndr_pull_USER_INFO_1_CONTAINER+0xe8> @ imm = #0x4
+      e2: b001         	add	sp, #0x4
+      e4: e8bd 83f0    	pop.w	{r4, r5, r6, r7, r8, r9, pc}
+      e8: 2000         	movs	r0, #0x0
+      ea: b001         	add	sp, #0x4
+      ec: e8bd 83f0    	pop.w	{r4, r5, r6, r7, r8, r9, pc}
