@@ -1,0 +1,301 @@
+            0x0001dd00      f0f7b8e9       blx sym.imp.__stack_chk_fail
+            0x0001dd04      07f12807       add.w r7, r7, 0x28
+            0x0001dd08      07f58067       add.w r7, r7, 0x400
+            0x0001dd0c      bd46           mov sp, r7
+            0x0001dd0e      b0bd           pop {r4, r5, r7, pc}
+            0x0001dd10      2cf63500       invalid
+            0x0001dd14      4005           lsls r0, r0, 0x15
+            0x0001dd16      0000           movs r0, r0
+            0x0001dd18      748c           ldrh r4, [r6, 0x22]
+            0x0001dd1a      2c00           movs r4, r5
+            0x0001dd1c      bc05           lsls r4, r7, 0x16
+            0x0001dd1e      0000           movs r0, r0
+            0x0001dd20      7c04           lsls r4, r7, 0x11
+            0x0001dd22      0000           movs r0, r0
+            0x0001dd24      e403           lsls r4, r4, 0xf
+            0x0001dd26      0000           movs r0, r0
+            0x0001dd28      088c           ldrh r0, [r1, 0x20]
+            0x0001dd2a      2c00           movs r4, r5
+            0x0001dd2c      26a4           adr r4, 0x98                ; 0x1ddc8
+            0x0001dd2e      2c00           movs r4, r5
+            0x0001dd30      c6a2           adr r2, 0x318               ; 0x1e04c
+            0x0001dd32      2c00           movs r4, r5
+            0x0001dd34      1220           movs r0, 0x12
+            0x0001dd36      3600           movs r6, r6
+            0x0001dd38      e091           str r1, [sp, 0x380]
+            0x0001dd3a      3600           movs r6, r6
+            0x0001dd3c      228e           ldrh r2, [r4, 0x30]
+            0x0001dd3e      3600           movs r6, r6
+            0x0001dd40      0e8e           ldrh r6, [r1, 0x30]
+            0x0001dd42      3600           movs r6, r6
+            0x0001dd44      6c8d           ldrh r4, [r5, 0x2a]
+            0x0001dd46      3600           movs r6, r6
+            0x0001dd48      d090           str r0, [sp, 0x340]
+            0x0001dd4a      3600           movs r6, r6
+            0x0001dd4c      65c5           stm r5!, {r0, r2, r5, r6}
+            0x0001dd4e      ffff53c1       invalid
+            0x0001dd52      ffff808a       vtbl.8 d24, {d31, fpinst2, mvfr0}, d0
+            0x0001dd56      2c00           movs r4, r5
+            0x0001dd58      9ea2           adr r2, 0x278               ; 0x1dfd4
+            0x0001dd5a      2c00           movs r4, r5
+            0x0001dd5c      a86d           ldr r0, [r5, 0x58]
+            0x0001dd5e      2c00           movs r4, r5
+            0x0001dd60      7e6d           ldr r6, [r7, 0x54]
+            0x0001dd62      2c00           movs r4, r5
+            0x0001dd64      4aa1           adr r1, 0x128               ; 0x1de90
+            0x0001dd66      2c00           movs r4, r5
+            0x0001dd68      3290           str r0, [sp, 0xc8]
+            0x0001dd6a      3600           movs r6, r6
+            0x0001dd6c      2890           str r0, [sp, 0xa0]
+            0x0001dd6e      3600           movs r6, r6
+            0x0001dd70      08a1           adr r1, 0x20                ; 0x1dd94
+            0x0001dd72      2c00           movs r4, r5
+            0x0001dd74      faa0           adr r0, 0x3e8               ; ";i"
+                                                                       ; 0x1e160
+            0x0001dd76      2c00           movs r4, r5
+            0x0001dd78      488c           ldrh r0, [r1, 0x22]
+            0x0001dd7a      3600           movs r6, r6
+            0x0001dd7c      3a8c           ldrh r2, [r7, 0x20]
+            0x0001dd7e      3600           movs r6, r6
+            0x0001dd80      3c8c           ldrh r4, [r7, 0x20]
+            0x0001dd82      3600           movs r6, r6
+            0x0001dd84      987f           ldrb r0, [r3, 0x1e]
+            0x0001dd86      2c00           movs r4, r5
+            0x0001dd88      bea0           adr r0, 0x2f8               ; 0x1e084
+            0x0001dd8a      2c00           movs r4, r5
+            0x0001dd8c      80b4           push {r7}
+            0x0001dd8e      00af           add r7, sp, 0
+            0x0001dd90      034b           ldr r3, [0x0001dda0]        ; [0x1dda0:4]=0x368ede "e/librpc/gen_ndr/ndr_wkssvc.c:1847"
+            0x0001dd92      7b44           add r3, pc
+            0x0001dd94      4ff00002       mov.w r2, 0
+            0x0001dd98      1a60           str r2, [r3]
+            0x0001dd9a      bd46           mov sp, r7
+            0x0001dd9c      80bc           pop {r7}
+            0x0001dd9e      7047           bx lr
+            0x0001dda0      de8e           ldrh r6, [r3, 0x36]
+            0x0001dda2      3600           movs r6, r6
+            0x0001dda4      80b4           push {r7}
+            0x0001dda6      00af           add r7, sp, 0
+            0x0001dda8      034b           ldr r3, [0x0001ddb8]        ; [0x1ddb8:4]=0x368ec6 "/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1847"
+            0x0001ddaa      7b44           add r3, pc
+            0x0001ddac      1b68           ldr r3, [r3]
+            0x0001ddae      1846           mov r0, r3
+            0x0001ddb0      bd46           mov sp, r7
+            0x0001ddb2      80bc           pop {r7}
+            0x0001ddb4      7047           bx lr
+            0x0001ddb6      00bf           nop
+            0x0001ddb8      c68e           ldrh r6, [r0, 0x36]
+            0x0001ddba      3600           movs r6, r6
+            0x0001ddbc      80b5           push {r7, lr}
+            0x0001ddbe      86b0           sub sp, 0x18
+            0x0001ddc0      00af           add r7, sp, 0
+            0x0001ddc2      f860           str r0, [r7, 0xc]
+            0x0001ddc4      b960           str r1, [r7, 8]
+            0x0001ddc6      7a60           str r2, [r7, 4]
+            0x0001ddc8      bb68           ldr r3, [r7, 8]
+            0x0001ddca      002b           cmp r3, 0
+        ,=< 0x0001ddcc      04d0           beq 0x1ddd8
+        |   0x0001ddce      144b           ldr r3, [0x0001de20]        ; [0x1de20:4]=0x368b30 "mba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1732"
+        |   0x0001ddd0      7b44           add r3, pc
+        |   0x0001ddd2      4ff00002       mov.w r2, 0
+        |   0x0001ddd6      1a60           str r2, [r3]
+        `-> 0x0001ddd8      f868           ldr r0, [r7, 0xc]
+            0x0001ddda      fcf7b9fb       bl 0x1a550
+            0x0001ddde      114b           ldr r3, [0x0001de24]        ; [0x1de24:4]=0x361aa4 "le_close"
+            0x0001dde0      7b44           add r3, pc
+            0x0001dde2      1846           mov r0, r3
+            0x0001dde4      f968           ldr r1, [r7, 0xc]
+            0x0001dde6      fcf7a5fc       bl 0x1a734
+            0x0001ddea      4ff00003       mov.w r3, 0
+            0x0001ddee      7b61           str r3, [r7, 0x14]
+        ,=< 0x0001ddf0      0de0           b 0x1de0e
+        |   0x0001ddf2      4ff00a00       mov.w r0, 0xa
+        |   0x0001ddf6      f968           ldr r1, [r7, 0xc]
+        |   0x0001ddf8      f0f764e8       blx sym.imp.fputc
+        |   0x0001ddfc      f868           ldr r0, [r7, 0xc]
+        |   0x0001ddfe      b968           ldr r1, [r7, 8]
+        |   0x0001de00      7a69           ldr r2, [r7, 0x14]
+        |   0x0001de02      00f011f8       bl 0x1de28
+        |   0x0001de06      7b69           ldr r3, [r7, 0x14]
+        |   0x0001de08      03f10103       add.w r3, r3, 1
+        |   0x0001de0c      7b61           str r3, [r7, 0x14]
+        `-> 0x0001de0e      7a69           ldr r2, [r7, 0x14]
+            0x0001de10      7b68           ldr r3, [r7, 4]
+            0x0001de12      9a42           cmp r2, r3
+            0x0001de14      eddb           blt 0x1ddf2
+            0x0001de16      07f11807       add.w r7, r7, 0x18
+            0x0001de1a      bd46           mov sp, r7
+            0x0001de1c      80bd           pop {r7, pc}
+            0x0001de1e      00bf           nop
+            0x0001de20      308b           ldrh r0, [r6, 0x18]
+            0x0001de22      3600           movs r6, r6
+            0x0001de24      a41a           subs r4, r4, r2
+            0x0001de26      3600           movs r6, r6
+            0x0001de28      80b5           push {r7, lr}
+            0x0001de2a      84b0           sub sp, 0x10
+            0x0001de2c      00af           add r7, sp, 0
+            0x0001de2e      f860           str r0, [r7, 0xc]
+            0x0001de30      b960           str r1, [r7, 8]
+            0x0001de32      7a60           str r2, [r7, 4]
+            0x0001de34      164b           ldr r3, [0x0001de90]        ; [0x1de90:4]=0x368e36 "/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1847"
+            0x0001de36      7b44           add r3, pc
+            0x0001de38      1b68           ldr r3, [r3]
+            0x0001de3a      002b           cmp r3, 0
+            0x0001de3c      24d0           beq 0x1de88
+            0x0001de3e      154b           ldr r3, [0x0001de94]        ; [0x1de94:4]=0x368e2c "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1847"
+            0x0001de40      7b44           add r3, pc
+            0x0001de42      1a68           ldr r2, [r3]
+            0x0001de44      7b68           ldr r3, [r7, 4]
+            0x0001de46      4fea8303       lsl.w r3, r3, 2
+            0x0001de4a      d318           adds r3, r2, r3
+            0x0001de4c      1b68           ldr r3, [r3]
+            0x0001de4e      1b68           ldr r3, [r3]
+            0x0001de50      002b           cmp r3, 0
+            0x0001de52      19d0           beq 0x1de88
+            0x0001de54      104b           ldr r3, [0x0001de98]        ; [0x1de98:4]=0x368e16 "NUM_UNION"
+            0x0001de56      7b44           add r3, pc
+            0x0001de58      1a68           ldr r2, [r3]
+            0x0001de5a      7b68           ldr r3, [r7, 4]
+            0x0001de5c      4fea8303       lsl.w r3, r3, 2
+            0x0001de60      d318           adds r3, r2, r3
+            0x0001de62      1b68           ldr r3, [r3]
+            0x0001de64      1b69           ldr r3, [r3, 0x10]
+            0x0001de66      1b78           ldrb r3, [r3]
+            0x0001de68      002b           cmp r3, 0
+            0x0001de6a      0cd0           beq 0x1de86
+            0x0001de6c      0b4b           ldr r3, [0x0001de9c]        ; [0x1de9c:4]=0x368dfe "svc.c:1768"
+            0x0001de6e      7b44           add r3, pc
+            0x0001de70      1a68           ldr r2, [r3]
+            0x0001de72      7b68           ldr r3, [r7, 4]
+            0x0001de74      4fea8303       lsl.w r3, r3, 2
+            0x0001de78      d318           adds r3, r2, r3
+            0x0001de7a      1b68           ldr r3, [r3]
+            0x0001de7c      1846           mov r0, r3
+            0x0001de7e      f968           ldr r1, [r7, 0xc]
+            0x0001de80      fcf758fc       bl 0x1a734
+            0x0001de84      00e0           b 0x1de88
+            0x0001de86      00bf           nop
+            0x0001de88      07f11007       add.w r7, r7, 0x10
+            0x0001de8c      bd46           mov sp, r7
+            0x0001de8e      80bd           pop {r7, pc}
+            0x0001de90      368e           ldrh r6, [r6, 0x30]
+            0x0001de92      3600           movs r6, r6
+            0x0001de94      2c8e           ldrh r4, [r5, 0x30]
+            0x0001de96      3600           movs r6, r6
+            0x0001de98      168e           ldrh r6, [r2, 0x30]
+            0x0001de9a      3600           movs r6, r6
+            0x0001de9c      fe8d           ldrh r6, [r7, 0x2e]
+            0x0001de9e      3600           movs r6, r6
+            0x0001dea0      b0b5           push {r4, r5, r7, lr}
+            0x0001dea2      c8b0           sub sp, 0x120
+            0x0001dea4      02af           add r7, sp, 8
+            0x0001dea6      07f10403       add.w r3, r7, 4
+            0x0001deaa      1860           str r0, [r3]
+            0x0001deac      834c           ldr r4, [0x0001e0bc]        ; [0x1e0bc:4]=0x35f14e "mba-3.0.37/source/auth/auth_util.c:1587"
+            0x0001deae      7c44           add r4, pc
+            0x0001deb0      834b           ldr r3, [0x0001e0c0]        ; [0x1e0c0:4]=0x540
+            0x0001deb2      e358           ldr r3, [r4, r3]
+            0x0001deb4      1b68           ldr r3, [r3]
+            0x0001deb6      c7f81431       str.w r3, [r7, 0x114]
+            0x0001deba      07f10403       add.w r3, r7, 4
+            0x0001debe      1b68           ldr r3, [r3]
+            0x0001dec0      002b           cmp r3, 0
+            0x0001dec2      02d1           bne 0x1deca
+            0x0001dec4      4ff0ff33       mov.w r3, -1
+            0x0001dec8      eae0           b 0x1e0a0
+            0x0001deca      7e4b           ldr r3, [0x0001e0c4]        ; [0x1e0c4:4]=0x368da4 "/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1768"
+            0x0001decc      7b44           add r3, pc
+            0x0001dece      1a68           ldr r2, [r3]
+            0x0001ded0      07f11003       add.w r3, r7, 0x10
+            0x0001ded4      02f1ff32       add.w r2, r2, -1
+            0x0001ded8      1a60           str r2, [r3]
+            0x0001deda      57e0           b 0x1df8c
+            0x0001dedc      7a4b           ldr r3, [0x0001e0c8]        ; [0x1e0c8:4]=0x368d8e "_wkssvc.c:1766"
+            0x0001dede      7b44           add r3, pc
+            0x0001dee0      1b68           ldr r3, [r3]
+            0x0001dee2      002b           cmp r3, 0
+            0x0001dee4      4ad0           beq 0x1df7c
+            0x0001dee6      794b           ldr r3, [0x0001e0cc]        ; [0x1e0cc:4]=0x368d84 "en_ndr/ndr_wkssvc.c:1766"
+            0x0001dee8      7b44           add r3, pc
+            0x0001deea      1a68           ldr r2, [r3]
+            0x0001deec      07f11003       add.w r3, r7, 0x10
+            0x0001def0      1b68           ldr r3, [r3]
+            0x0001def2      4fea8303       lsl.w r3, r3, 2
+            0x0001def6      d318           adds r3, r2, r3
+            0x0001def8      1b68           ldr r3, [r3]
+            0x0001defa      1b68           ldr r3, [r3]
+            0x0001defc      002b           cmp r3, 0
+            0x0001defe      3dd0           beq 0x1df7c
+            0x0001df00      734b           ldr r3, [0x0001e0d0]        ; [0x1e0d0:4]=0x368d6a "mba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1766"
+            0x0001df02      7b44           add r3, pc
+            0x0001df04      1a68           ldr r2, [r3]
+            0x0001df06      07f11003       add.w r3, r7, 0x10
+            0x0001df0a      1b68           ldr r3, [r3]
+            0x0001df0c      4fea8303       lsl.w r3, r3, 2
+            0x0001df10      d318           adds r3, r2, r3
+            0x0001df12      1b68           ldr r3, [r3]
+            0x0001df14      1b69           ldr r3, [r3, 0x10]
+            0x0001df16      002b           cmp r3, 0
+            0x0001df18      30d0           beq 0x1df7c
+            0x0001df1a      6e4b           ldr r3, [0x0001e0d4]        ; [0x1e0d4:4]=0x368d50 "vices/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1766"
+            0x0001df1c      7b44           add r3, pc
+            0x0001df1e      1a68           ldr r2, [r3]
+            0x0001df20      07f11003       add.w r3, r7, 0x10
+            0x0001df24      1b68           ldr r3, [r3]
+            0x0001df26      4fea8303       lsl.w r3, r3, 2
+            0x0001df2a      d318           adds r3, r2, r3
+            0x0001df2c      1b68           ldr r3, [r3]
+            0x0001df2e      1b69           ldr r3, [r3, 0x10]
+            0x0001df30      07f11402       add.w r2, r7, 0x14
+            0x0001df34      4ff0ff01       mov.w r1, 0xff
+            0x0001df38      0091           str r1, [sp]
+            0x0001df3a      6749           ldr r1, [0x0001e0d8]        ; [0x1e0d8:4]=0x2c872c
+            0x0001df3c      7944           add r1, pc
+            0x0001df3e      0846           mov r0, r1
+            0x0001df40      4ff00001       mov.w r1, 0
+            0x0001df44      fff1b4fa       bl 0x21d4b0
+            0x0001df48      12f26cfd       bl 0x230a24
+            0x0001df4c      0246           mov r2, r0
+            0x0001df4e      07f11403       add.w r3, r7, 0x14
+            0x0001df52      1046           mov r0, r2
+            0x0001df54      614a           ldr r2, [0x0001e0dc]        ; [0x1e0dc:4]=0x5bc
+            0x0001df56      a258           ldr r2, [r4, r2]
+            0x0001df58      02f54071       add.w r1, r2, 0x300
+            0x0001df5c      1a46           mov r2, r3
+            0x0001df5e      4ff48073       mov.w r3, 0x100
+            0x0001df62      13f245f9       bl 0x2311f0
+            0x0001df66      07f11402       add.w r2, r7, 0x14
+            0x0001df6a      07f10403       add.w r3, r7, 4
+            0x0001df6e      1046           mov r0, r2
+            0x0001df70      1968           ldr r1, [r3]
+            0x0001df72      fef14bfe       bl 0x21cc0c
+            0x0001df76      0346           mov r3, r0
+            0x0001df78      002b           cmp r3, 0
+            0x0001df7a      0dd1           bne 0x1df98
+            0x0001df7c      07f11003       add.w r3, r7, 0x10
+            0x0001df80      07f11002       add.w r2, r7, 0x10
+            0x0001df84      1268           ldr r2, [r2]
+            0x0001df86      02f1ff32       add.w r2, r2, -1
+            0x0001df8a      1a60           str r2, [r3]
+            0x0001df8c      07f11003       add.w r3, r7, 0x10
+            0x0001df90      1b68           ldr r3, [r3]
+            0x0001df92      002b           cmp r3, 0
+            0x0001df94      a2da           bge 0x1dedc
+            0x0001df96      00e0           b 0x1df9a
+            0x0001df98      00bf           nop
+            0x0001df9a      07f11003       add.w r3, r7, 0x10
+            0x0001df9e      1b68           ldr r3, [r3]
+            0x0001dfa0      002b           cmp r3, 0
+            0x0001dfa2      46db           blt 0x1e032
+            0x0001dfa4      4e4b           ldr r3, [0x0001e0e0]        ; [0x1e0e0:4]=0x368cc6
+            0x0001dfa6      7b44           add r3, pc
+            0x0001dfa8      1a68           ldr r2, [r3]
+            0x0001dfaa      07f11003       add.w r3, r7, 0x10
+            0x0001dfae      1b68           ldr r3, [r3]
+            0x0001dfb0      4fea8303       lsl.w r3, r3, 2
+            0x0001dfb4      d318           adds r3, r2, r3
+            0x0001dfb6      1b68           ldr r3, [r3]
+            0x0001dfb8      9b68           ldr r3, [r3, 8]
+            0x0001dfba      012b           cmp r3, 1
+            0x0001dfbc      39d1           bne 0x1e032
+            0x0001dfbe      07f11002       add.w r2, r7, 0x10
