@@ -1,0 +1,6 @@
+# Third-party source-artifact manifest (ADR-0008)
+# Format: <sha256>  <local-gitignored-path>  <retrieval-url>  # retrieval date, purpose
+# Artifacts live outside the repo (backups/artifacts-outside-repo rule);
+# CI validates manifest structure; `scripts/verify_source.py` verifies local hashes.
+
+bb67c0e13d4ccbd84b9200c8739393fdd9b3145b5aad216934dc670f0fcea266  downloads/samba-3.0.37-research/samba-3.0.37.tar.gz  https://download.samba.org/pub/samba/stable/samba-3.0.37.tar.gz  # 2026-12-02, pristine vulnerable reference source (note 13)
