@@ -570,6 +570,17 @@ visibility-envelope evidence lean against smbd-as-root; payoff-relevant
 question shifted to "what does the smbd worker context have that devuser
 does not?").
 
+UPDATE (2026-12-03, note 15 verdict commit): CVE-2012-1182 is PATCHED on
+this smbd (both wkssvc container pulls machine-verified; see note 15
+§E-G). The RPC-overflow branch of this question is CLOSED at zero device
+risk — the empirical uid read is now priced ONLY against the remaining
+3.0.37 surface (CVE-2012-0870 process.c heap overflow; note-08 ~18-CVE
+harvest). Realistic outcome either way, stated up front per owner
+directive: smbd is probably not root, so the best case is a
+~devuser-tier foothold valued by the capability delta; the target
+definition for any successor payload ADR is "enumerate the capability
+delta between the smbd context and devuser", not "get code exec".
+
 ## Q34a (child of Q34, opened session 14): is \wkssvc bindable on the device?
 
 Opened: 2026-12-02 (research note 13 §C). Research note 13 established that
@@ -593,3 +604,8 @@ session-12 baseline. CVE-2012-1182 surface REACHABLE pending patch-state
 verdict (note 15) and smbd-uid pricing (Q33 narrowed same window).
 Raw: q34a-wkssvc-bind-raw-2026-12-02-session14.txt.
 Status: ANSWERED (positive).
+
+POST-VERDICT NOTE (2026-12-03): the reachable surface is functionally
+PATCHED — note 15 pinned both wkssvc container pulls carrying the 2012
+ndr_get_array_size fix. Reachable-but-hardened; the positive bind fed
+note 15's evidence chain and is retained as reachability ground truth.

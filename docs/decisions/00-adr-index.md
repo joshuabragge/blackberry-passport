@@ -13,6 +13,7 @@ updated in place.
 | 0004 | Endgame composites | Superseded in part by ADR-0005 (track order, L2 dependency) |
 | 0005 | L2 critical path first; L3 probes deferred | Accepted |
 | 0006 | A1 mechanism left open; native display server for L2 | Accepted |
+| 0007 | Payload-stage work against the device Samba service | Declined (2026-12-03, Amendment 1 — premise eliminated by note-15 patched verdict) |
 
 ## ADR-0001: Software-only constraint
 
@@ -159,13 +160,15 @@ ports such as BerryMuch). Every mechanism needs the same graphics component.
 The display server is useful regardless of which userland mechanism wins,
 so Phase 1 work is not wasted by a later mechanism change.
 
-## ADR-0007: Payload-stage work against the device Samba service (PROPOSED)
+## ADR-0007: Payload-stage work against the device Samba service (DECLINED)
 
-Date: 2026-12-01. Status: PROPOSED, owner approval required before any
-payload rung. File: `adr-0007-payload-stage-samba.md`. Staged ladder
-(rung 0 recon already clean); CVE-2015-0240 ruled out (3.5.0+ only);
-CVE-2012-1182 presence on fork unproven (Q34 corpus carve gates rung 3);
-respawn probe required before rung 3. A numbering note: a stray
+Date: 2026-12-01. Status: DECLINED 2026-12-03 (Amendment 1). File:
+`adr-0007-payload-stage-samba.md`. The staged ladder never ran a payload
+rung: the QCFM carve (its own condition 6) proved the device's smbd
+carries the 2012 fix for CVE-2012-1182 (note 15 verdict, both wkssvc
+container pulls machine-verified patched), eliminating the premise.
+Closure at zero device risk; Q33 repriced to the smbd-vs-devuser
+capability-delta question for the remaining 3.0.37 surface. A numbering note: a stray
 `adr-0006-payload-stage.md` file (uncommitted) was superseded by this
 ADR-0007 to avoid clashing with the existing accepted ADR-0006
 (display server / A1 mechanism).
