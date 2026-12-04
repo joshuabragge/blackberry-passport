@@ -67,6 +67,23 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-04 (governance, post session-14 review): playbook v2
+  termination rules + ADR-0008 proposed (doc-lint CI, committed-tooling
+  mandate, source manifest).** Root-caused the note-15 five-pass stall
+  (PR #19 review): verdict deferred while one instruction-dump away;
+  decisive observation declared mid-analysis; ad-hoc tooling traps;
+  honor-system conventions. Response codified: termination rules T1-T4
+  (inherited-next-command contract, mandatory decisive-observation note
+  header, three-pass budget with forced ESCALATE-or-PARK, review-time
+  closure contract), traps 7-10 banked, `scripts/lint_docs.py` CI
+  enforcement, `scripts/disasm/` tooling mandate, `docs/sources/
+  manifest.txt` integrity manifest. Forward-only application with
+  amnesty for pre-2026-12-04 artifacts. Lands on top of the note-15
+  PATCHED verdict (PR #19): CVE-2012-1182 patched on device smbd,
+  ADR-0007 declined per its own veto design — the stall these controls
+  prevent ended in a clean zero-device-risk closure. Analysis:
+  ADR-0008; playbook v2.
+
 - **2026-12-02 (session 14, device window): \wkssvc CONFIRMED REACHABLE
   (Q34a ANSWERED POSITIVE); Q33 narrowed — smbd invisible to devuser,
   uid read owed; agent-context channel-revive fix landed in runbook.**

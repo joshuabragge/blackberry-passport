@@ -1,0 +1,27 @@
+name: doc-lint
+
+# CI enforcement of ADR-0008 documentation conventions.
+# Fast, dependency-free, offline: pure stdlib Python on stock runners.
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'README.md'
+      - 'scripts/**'
+      - '.github/**'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch base branch
+        run: git fetch origin "${{ github.base_ref }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run doc-lint
+        run: python scripts/lint_docs.py "origin/${{ github.base_ref }}"

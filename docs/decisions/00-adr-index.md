@@ -14,6 +14,7 @@ updated in place.
 | 0005 | L2 critical path first; L3 probes deferred | Accepted |
 | 0006 | A1 mechanism left open; native display server for L2 | Accepted |
 | 0007 | Payload-stage work against the device Samba service | Declined (2026-12-03, Amendment 1 — premise eliminated by note-15 patched verdict) |
+| 0008 | Governance controls: termination rules, CI doc-lint, tooling mandate | Proposed |
 
 ## ADR-0001: Software-only constraint
 
