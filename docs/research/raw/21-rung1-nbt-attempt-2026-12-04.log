@@ -1,0 +1,6 @@
+NBT session req: TIMEOUT
+Traceback (most recent call last):
+  File "/dev/stdin", line 38, in <module>
+    if r1 and r1[0] in (0x82,):
+       ^^
+NameError: name 'r1' is not defined

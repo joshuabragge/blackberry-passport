@@ -45,6 +45,17 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-04 (session 18): rung 1 blocked — Samba stack wedged on the live
+  device (smbd+nmbd not servicing any connection; pre-existing, not caused by
+  our probes); Q38 opened.** All client probes (445/139/link-local NEGOTIATE,
+  NetBIOS session request, UDP 137 NBSTAT) get TCP/UDP acceptance but zero
+  application reply; toggle confirmed ON by owner; SSH healthy. Byte-level
+  live-binary hash confirmation also blocked (root-only readable at devuser
+  visibility). Two honest negatives recorded: the rung-2 respawn
+  precondition now has a live counter-example (the restart supervisor has
+  not revived the wedged daemons). Recovery ladder: toggle off/on → reboot
+  → read-only launch-state diagnosis. Analysis: note 21; Q38.
+
 - **2026-12-04 (session 17, Q37 verdict): LIVE 10.3.3.3216 smbd = VULNERABLE
   (Q37 ANSWERED POSITIVE); rung-2 gate re-presented with live-build
   evidence.** Obtained the live-train retail autoloader (community mirror;
