@@ -51,6 +51,7 @@ Progress levels:
 
 ## Milestones
 
+<<<<<<< HEAD
 - **2026-12-04 (strategy session 19, ADR-0010): endgame pivoted to Nura —
   provisioned root, then community-port bring-up; Q38/Q39/Q40 opened;
   ADR-0009 rung 2 parked as owner-gated insurance.** The prior-art sweep
@@ -63,6 +64,19 @@ Progress levels:
   flash approved conditional on the R0-R4 ladder (backup mandatory).
   Roadmap rewritten to P1/P2/P3 gates; M11 recorded (community-solved
   blindspot); L2 graft retained as fallback, dormant.
+=======
+- **2026-12-04 (session 20, WI0/Q39 first sweep): wolverine dossier
+  opened — ADVERSE evidence for a software-only boot path (documented
+  alt-OS route is eMMC replacement per Wikipedia/pmOS-wiki citation);
+  contributor identified (BotchedRPR = Igor, KEY2 kibo author — live
+  outreach target); P1 provisioning stack hardware-corroborated
+  (IkerXD1437 v2.0.0: retail-3216 + SetupBypass + AutoRoot v4 +
+  OpenSSH).** Q38's burden of proof now sits on the Q13 raw-eMMC-write
+  lane (post-P1). Zinwa P26 confirmed as full-mainboard-swap Android
+  (ADR-0001-excluded). A first draft of note 22 citing unretrieved
+  sources was caught and withdrawn pre-commit — logged in note 22.
+  Analysis: note 22; notepad: wi0-wolverine-dossier.
+>>>>>>> a38d09e (session 20 WI0: wolverine state-of-the-port dossier, first sweep (Q39 progress, Q38 adverse evidence))
 
 - **2026-12-04 (session 18): rung 1 blocked — Samba stack wedged on the live
   device (smbd+nmbd not servicing any connection; pre-existing, not caused by

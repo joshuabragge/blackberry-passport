@@ -785,3 +785,13 @@ Cheapest test: host-side inventory of obtainable 3216 flavours + decision
 against the channel matrix (research/connection-channel-matrix.md). No
 device interaction.
 Status: OPEN (P1 R0, first action of the provisioning track).
+two unexplored lanes:
+(a) provisioned root + raw eMMC/boot-partition write from the running
+QNX host (Q13 — never documented as tried; the community soldered
+instead, which is Q5(b)'s framing verbatim), and (b) EDL/firehose
+acceptance (Q2/Q3). Cheapest next discriminator: outreach (Igor /
+balika011) asking whether lane (a) was ever attempted and why the
+conversion chose chip-off. balika011's guide is also now the primary
+source for the boot0/boot1 partition layout any raw-write experiment
+would need. Q39 remains OPEN only for contributor status/contact;
+its wiki-evidence half is ANSWERED.
