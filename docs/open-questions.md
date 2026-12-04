@@ -609,3 +609,22 @@ POST-VERDICT NOTE (2026-12-03): the reachable surface is functionally
 PATCHED — note 15 pinned both wkssvc container pulls carrying the 2012
 ndr_get_array_size fix. Reachable-but-hardened; the positive bind fed
 note 15's evidence chain and is retained as reachability ground truth.
+
+## Q35 (opened 2026-12-04, phase A): is the device smbd's chain_reply vulnerable to CVE-2012-0870?
+
+Opened: 2026-12-04 (research note 16, phase A). Successor pricing target per
+ADR-0007 amendment 1 / Q33 repricing: the remaining Samba 3.0.37 surface,
+CVE-2012-0870 first. Note 16 corrected the repo-wide mechanism description
+(this is an AndX chain-recursion overflow via non-monotonic offsets in
+chain_reply, per upstream fix 3311842 — NOT an oversized-packet-length read)
+and staged the carved device binary (downloads/smbd, sha256
+56269d8e…ac497e, manifest-recorded). Decidable fully OFFLINE from the staged
+binary: anchor chain_reply via its unique DEBUG(0) string "chain packet size
+incorrect" (route B: construct-reply call-graph), then census the vwv1/AndX
+offset reads and any monotonicity guard. Pre-committed interpretation table
+lives in note 16 (vulnerable-form / patched-form / mixed / build-diverges
+cases with T3 escalation). Any payload-stage work remains gated: new
+successor ADR + owner go/no-go + fresh snapshot (ADR-0005 safeguards);
+verdict-first, zero device interaction. Next step: the single inherited
+next command in note 16 §Open items item 1.
+Status: OPEN.

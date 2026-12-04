@@ -45,6 +45,20 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-04 (phase A): CVE-2012-0870 candidate repriced and staged —
+  mechanism CORRECTED repo-wide (AndX chain-recursion overflow, not an
+  oversized-read); device smbd binary staged hash-verified; verdict path
+  pre-committed.** Web-grounded fix pinning (upstream patch 3311842,
+  "AndX offsets are increasing strictly monotonically") shows every prior
+  repo description had the wrong mechanism: the bug is infinite recursion
+  via non-monotonic AndX offsets in chain_reply, reachable
+  pre-authentication on SMB1. Pristine 3.0.37 confirmed vulnerable-form by
+  direct source read; device binary (sha256 56269d8e…ac497e) staged in
+  downloads/ with manifest entry; binary-phase measurement +
+  interpretation table + route B pre-committed in note 16 BEFORE any
+  disassembly (playbook v2 T2 applied to the note itself). Zero device
+  interaction. Analysis: note 16; branch research/cve-2012-0870-processc.
+
 - **2026-12-03 (session 14, verdict): CVE-2012-1182 = PATCHED on the
   device's smbd; ADR-0007 declined at zero device risk.** Six disassembly
   passes ended in a machine-verifiable verdict: both wkssvc container
