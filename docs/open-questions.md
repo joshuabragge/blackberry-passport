@@ -676,3 +676,21 @@ Successor questions (ranked, for owner): navigator/BPS registration
 probe; PPS navigator-object writability probe (one open() call);
 SCREEN_INPUT_PROVIDER_CONTEXT probe; else park display and continue
 headless Tier-B.
+
+## Q37 (opened 2026-12-04, session 16 / ADR-0009 rung 0): does the LIVE 10.3.3.2137 smbd carry the CVE-2012-0870 monotonicity fix?
+
+Opened: 2026-12-04 (note 19 F1). Rung-0 decisive fact: the live
+/usr/sbin/smbd (3,673,888 bytes, 2018-02-21) does NOT match the carved
+10.3.2.159 binary the note-18 VULNERABLE verdict was rendered against
+(3,694,368 bytes) — the verdict transfer is INVALIDATED as a premise for
+trigger work. BlackBerry rebuilt smbd in the newer train; the in-house
+bounds guards may have been strengthened or the upstream fix added.
+Decidable fully OFFLINE: obtain the 10.3.3.2137 autoloader (public SW
+release), carve per the note-14 q34 pipeline, hash-record in the manifest,
+re-run the note-16/18 verdict pipeline (anchor string → sole xref →
+census → guard decode). Outcome A: fix present → rung 2 permanently
+closed at zero device risk (note-15 pattern); Outcome B: fix absent →
+rung-2 gate re-presented to owner with live-build evidence. Sequenced
+BEFORE rung 1 (deferred, not cancelled) to avoid burning a device window
+on an undecided build.
+Status: OPEN. T1 next command: note 19 (final section).

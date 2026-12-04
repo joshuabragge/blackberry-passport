@@ -1,0 +1,39 @@
+Rung 0 (ADR-0009) read-only captures, session 16, 2026-12-04.
+Channel: durable devuser publickey SSH (tools/ssh_key_login.py, Q28 method).
+All commands read-only. Zero device risk.
+
+$ nc -z 192.168.1.195 22/445/139
+22 open; 445 open; 139 open.
+
+$ pidin | grep -ci smb            (over SSH, devuser)
+0
+=> smbd process invisible to devuser; consistent with session-14 Q33
+   visibility-envelope finding.
+
+$ netstat -n | grep 445
+tcp  0  13  192.168.1.195.4455  192.168.1.72.64955  ESTABLISHED
+tcp  0   0  169.254.0.1.445     *.*                  LISTEN
+tcp  0   0  127.0.0.1.445       *.*                  LISTEN
+tcp  0   0  192.168.1.195.445   *.*                  LISTEN
+tcp  0   0  *.4455               *.*                 LISTEN
+=> SMB serving on LAN confirmed (baseline holds); listener also on
+   dev-mode link-local and loopback.
+
+$ ls -la /usr/sbin/smbd
+-rwxr-x--- 1 root nto 3673888 Feb 21 2018 /usr/sbin/smbd
+=> DECISIVE: live binary = 3,673,888 bytes, dated 2018-02-21.
+   Carved note-16/18 binary (10.3.2.159 autoloader): 3,694,368 bytes.
+   SIZE MISMATCH: the audited binary is NOT the binary running on the
+   device. Live OS = 10.3.3.2137 (project ground truth); audited image
+   = 10.3.2.159. Verdict transfer INVALIDATED pending 10.3.3.2137 carve.
+
+$ ls /etc/samba/smb.conf /var/etc/smb.conf /etc/smb.conf /base/etc/smb.conf
+=> none readable/exists at devuser visibility (config snapshot failed).
+
+$ md5sum / cksum / sha1sum
+=> not present on device; on-device hashing impossible via devuser shell.
+
+Banner probes (from Mac):
+- TCP connect 445/139 succeeds; sends of malformed/empty NEGOTIATE got
+  NO reply within timeout (see 19-rung0-negotiate-probe capture).
+  No crash, no response; parked for later diagnosis (idle connections).
