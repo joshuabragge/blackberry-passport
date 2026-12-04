@@ -45,6 +45,22 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-03 (session 14, verdict): CVE-2012-1182 = PATCHED on the
+  device's smbd; ADR-0007 declined at zero device risk.** Six disassembly
+  passes ended in a machine-verifiable verdict: both wkssvc container
+  pulls (USER_INFO_0/1_CONTAINER) carry the 2012 per-iteration
+  ndr_get_array_size fix; the vulnerable flat-bound form survives only in
+  cite-silent ndr_print_* report code (never fixed in any build, not an
+  exploit path). Method highlights now standing assets: computed
+  debug-cite mapping (730 refs) over a stripped Thumb-2 binary, verified
+  hand-decoders (three encoder-mask bugs caught by known-good
+  regression), and the first device-binary audit to close a top-tier
+  unauthenticated-RCE candidate WITHOUT sending a single payload.
+  Q33 repriced: uid question now priced only against the remaining 3.0.37
+  surface (CVE-2012-0870 first); target definition for any successor
+  payload ADR is capability-delta enumeration. Analysis: note 15;
+  verdict commit b7e246d.
+
 Achievements to date, split into what is **new** (first done in this project)
 versus what is **established** (already done by others and used as ground truth).
 Keep the single most recent milestone in sync with `docs/journal/`.

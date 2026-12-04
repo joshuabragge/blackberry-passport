@@ -144,6 +144,27 @@ later. **Correction:** inventory the `removable_sdcard` share, list what is
 NOT covered in the runbook, and decide explicitly what is accepted as lost.
 **Status:** OPEN.
 
+### M10. CVE-2012-1182 closed PATCHED — redirect to the next-highest avenue (2026-12-03)
+Session 14's gated line resolved exactly as its ADR designed: the off-device
+carve (ADR-0007 condition 6) vetoed the payload ladder by proving the
+device's smbd carries the 2012 fix (note 15: both wkssvc container pulls
+machine-verified; the vulnerable form survives only in cite-silent
+ndr_print_* report code, unexploitable and unfixable-by-design). **This
+is a CLEAN closure: zero device risk was spent, and the veto path was
+built into the ADR before any payload authorization existed.** Cost
+assessment: NOT a miss — the effort priced the avenue cheaply and closed
+it with certainty; the project's own stop-loss rules (§4.5) worked. What
+redirects now, in priority order: (1) the Q33-successor smbd-vs-devuser
+CAPABILITY-DELTA enumeration (read-only device window, ~10 min) — now the
+pricing gate for the ENTIRE remaining Samba 3.0.37 surface, since smbd
+is probably not root and any successor payload ADR's target definition is
+"enumerate the capability delta", not "get code exec"; (2) the note-08
+~18-CVE 3.0.37 harvest triage against the now-proven toolkit (fresh
+extraction, computed debug-cite maps, verified decoders, cite-bracketed
+loop analysis) — beginning with CVE-2012-0870 (smbd process.c heap
+overflow, 3.0-native), the highest-priority unvetted candidate.
+**Status:** CLOSED (avenue resolved; redirect recorded).
+
 ---
 
 ## 3. Low-value path watchlist
