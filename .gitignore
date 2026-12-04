@@ -27,3 +27,4 @@ downloads/bb-transfer/
 downloads/*.exe
 downloads/*.zip
 tools/vendor/berrycore/
+__pycache__/
