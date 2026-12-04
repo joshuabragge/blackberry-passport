@@ -631,7 +631,7 @@ Status: OPEN.
 
 ## Q35 RESOLUTION (2026-12-04, phase B / session 15): CVE-2012-0870 surface on device smbd
 
-ANSWERED POSITIVE (note 17). chain_reply located in the carved binary
+ANSWERED POSITIVE (note 18). chain_reply located in the carved binary
 (fcn.000a68d4) via the pre-committed anchor path (anchor string 0x2f9dd4,
 sole xref). Census: exactly three statics (orig_inbuf/orig_outbuf/orig_size),
 NO prev-offset monotonicity shadow; two custom in-house bounds guards

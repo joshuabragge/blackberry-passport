@@ -58,7 +58,7 @@ Progress levels:
   pre-auth crash/corruption primitive — first confirmed victim-daemon
   atom on the device. All raw captures committed; ADR-0009 drafted per
   the ADR-0007 mirror design with owner go/no-go before any rung 2.
-  Analysis: note 17; verdict in open-questions Q35 resolution.
+  Analysis: note 18; verdict in open-questions Q35 resolution.
 
 - **2026-12-04 (phase A): CVE-2012-0870 candidate repriced and staged —
   mechanism CORRECTED repo-wide (AndX chain-recursion overflow, not an
