@@ -694,3 +694,23 @@ rung-2 gate re-presented to owner with live-build evidence. Sequenced
 BEFORE rung 1 (deferred, not cancelled) to avoid burning a device window
 on an undecided build.
 Status: OPEN. T1 next command: note 19 (final section).
+
+## Q37 RESOLUTION (2026-12-04, session 17 / note 20): LIVE 10.3.3.3216 smbd verdict
+
+ANSWERED POSITIVE (note 20). Live-train smbd obtained from the 10.3.3.3216
+retail autoloader (IkerXD1437 mirror; zip + exe hashes verified against the
+publisher's stated values), root FS extracted via the bb10mt rcfs pipeline,
+and the note-16/18 verdict pipeline re-run unchanged. Result: extracted
+smbd = 3,673,888 bytes — EXACT MATCH with the live device's /usr/sbin/smbd
+(rung-0 fact). chain_reply anchored (fcn.000a6904, anchor string 0x2f9b44);
+full census found the SAME three statics, the SAME two in-house bounds
+guards (smb_off2 > 0x1f; orig_size >= smb_off2 − 0x20), and STILL no
+upstream 3311842 monotonicity shadow. The live build's chain_reply is
+byte-shape-identical to the 10.3.2.159 carve (same process.c line cite,
+same guard shapes, addresses shifted by section layout only). Verdict:
+VULNERABLE — the CVE-2012-0870 trigger survives on the binary actually
+running on the device. ADR-0009 rung 2 re-presented to the owner (gate
+unchanged: owner go/no-go + fresh snapshot + respawn plan first). Caveat
+recorded: size match is strong but not a byte-level hash match; the
+carrier/developer-variation check (copy live smbd out over SSH, compare
+sha256) remains a cheap pre-rung-2 confirmation.

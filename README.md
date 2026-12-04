@@ -45,6 +45,17 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-04 (session 17, Q37 verdict): LIVE 10.3.3.3216 smbd = VULNERABLE
+  (Q37 ANSWERED POSITIVE); rung-2 gate re-presented with live-build
+  evidence.** Obtained the live-train retail autoloader (community mirror;
+  publisher hashes verified at zip and exe level), carved the fs-os
+  partition, extracted the root FS with the bb10mt pipeline, and re-ran the
+  verdict pipeline on the extracted smbd — whose size EXACTLY matches the
+  live device's binary (3,673,888). Same three statics, same two in-house
+  bounds guards, still no upstream monotonicity fix: the note-18 VULNERABLE
+  verdict now holds for the binary actually running on the device. All
+  offline, zero device interaction. Analysis: note 20.
+
 - **2026-12-04 (session 16, rung 0): ADR-0009 ACCEPTED and executed to its
   first gate — live-binary MISMATCH found; verdict transfer invalidated;
   rung 2 self-vetoed pending the 10.3.3.2137 re-carve (Q37).** Read-only

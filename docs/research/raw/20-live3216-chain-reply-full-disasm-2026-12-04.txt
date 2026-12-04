@@ -1,0 +1,463 @@
+            ; XREFS: CALL 0x000466f4  CALL 0x00046880  CALL 0x00048672  
+            ; XREFS: CALL 0x000501e2  CALL 0x000506d0  CALL 0x0005091c  
+            ; XREFS: CALL 0x00052bb2  CALL 0x00056fd0  CALL 0x00057152  
+            ; XREFS: CALL 0x0005a642  CALL 0x0005beac  CALL 0x0006526c  
+            ; XREFS: CALL 0x0006a4ec  CALL 0x00093154  
+/ 908: fcn.000a6904 (void *arg1, int32_t arg2, int32_t arg3, int32_t arg4);
+| `- args(r0, r1, r2, r3) vars(18:sp[0xc..0x98])
+|           0x000a6904      90b5           push {r4, r7, lr}
+|           0x000a6906      a3b0           sub sp, 0x8c
+|           0x000a6908      02af           add r7, sp, 8
+|           0x000a690a      f860           str r0, [var_ch]            ; arg1
+|           0x000a690c      b960           str r1, [var_8h_2]          ; arg2
+|           0x000a690e      7a60           str r2, [var_4h]            ; arg3
+|           0x000a6910      3b60           str r3, [r7]                ; arg4
+|           0x000a6912      df4c           ldr r4, [0x000a6c90]        ; [0xa6c90:4]=0x2d16e8
+|           0x000a6914      7c44           add r4, pc                  ; 0x378000
+|                                                                      ; global.0x378000
+|                                                                      [22] -rw- section size 1904 named .got
+|           0x000a6916      df4b           ldr r3, [0x000a6c94]        ; [0xa6c94:4]=0x540
+|           0x000a6918      e358           ldr r3, [r4, r3]            ; 0x378540
+|                                                                      ; reloc.__stack_chk_guard
+|           0x000a691a      1b68           ldr r3, [r3]
+|           0x000a691c      fb67           str r3, [var_7ch]
+|           0x000a691e      fb68           ldr r3, [var_ch]
+|           0x000a6920      03f12503       add.w r3, r3, 0x25
+|           0x000a6924      1b78           ldrb r3, [r3]
+|           0x000a6926      7b61           str r3, [var_14h]
+|           0x000a6928      fb68           ldr r3, [var_ch]
+|           0x000a692a      03f12703       add.w r3, r3, 0x27
+|           0x000a692e      1b78           ldrb r3, [r3]
+|           0x000a6930      1a46           mov r2, r3
+|           0x000a6932      fb68           ldr r3, [var_ch]
+|           0x000a6934      03f12803       add.w r3, r3, 0x28
+|           0x000a6938      1b78           ldrb r3, [r3]
+|           0x000a693a      4fea0323       lsl.w r3, r3, 8
+|           0x000a693e      1343           orrs r3, r2
+|           0x000a6940      bb61           str r3, [var_18h]
+|           0x000a6942      bb68           ldr r3, [var_8h_2]
+|           0x000a6944      03f10303       add.w r3, r3, 3
+|           0x000a6948      1b78           ldrb r3, [r3]
+|           0x000a694a      1a46           mov r2, r3
+|           0x000a694c      bb68           ldr r3, [var_8h_2]
+|           0x000a694e      03f10203       add.w r3, r3, 2
+|           0x000a6952      1b78           ldrb r3, [r3]
+|           0x000a6954      4fea0323       lsl.w r3, r3, 8
+|           0x000a6958      1a43           orrs r2, r3
+|           0x000a695a      bb68           ldr r3, [var_8h_2]
+|           0x000a695c      03f10103       add.w r3, r3, 1
+|           0x000a6960      1b78           ldrb r3, [r3]
+|           0x000a6962      03f00103       and r3, r3, 1
+|           0x000a6966      4fea0343       lsl.w r3, r3, 0x10
+|           0x000a696a      1343           orrs r3, r2
+|           0x000a696c      03f10403       add.w r3, r3, 4
+|           0x000a6970      fb61           str r3, [var_1ch]
+|           0x000a6972      7b69           ldr r3, [var_14h]
+|           0x000a6974      ff2b           cmp r3, 0xff
+|       ,=< 0x000a6976      0dd0           beq 0xa6994
+|       |   0x000a6978      bb68           ldr r3, [var_8h_2]
+|       |   0x000a697a      03f10903       add.w r3, r3, 9
+|       |   0x000a697e      1b78           ldrb r3, [r3]
+|       |   0x000a6980      1a46           mov r2, r3
+|       |   0x000a6982      bb68           ldr r3, [var_8h_2]
+|       |   0x000a6984      03f10a03       add.w r3, r3, 0xa
+|       |   0x000a6988      1b78           ldrb r3, [r3]
+|       |   0x000a698a      4fea0323       lsl.w r3, r3, 8
+|       |   0x000a698e      1343           orrs r3, r2
+|       |   0x000a6990      002b           cmp r3, 0
+|      ,==< 0x000a6992      07d0           beq 0xa69a4
+|      ||   ; CODE XREF from fcn.000a6904 @ 0xa6976(x)
+|      |`-> 0x000a6994      bb68           ldr r3, [var_8h_2]
+|      |    0x000a6996      03f12503       add.w r3, r3, 0x25
+|      |    0x000a699a      4ff0ff02       mov.w r2, 0xff
+|      |    0x000a699e      1a70           strb r2, [r3]
+|      |    0x000a69a0      fb69           ldr r3, [var_1ch]
+|      |,=< 0x000a69a2      68e1           b 0xa6c76
+|      ||   ; CODE XREF from fcn.000a6904 @ 0xa6992(x)
+|      `--> 0x000a69a4      bc4b           ldr r3, [0x000a6c98]        ; [0xa6c98:4]=0x66c
+|       |   0x000a69a6      e358           ldr r3, [r4, r3]            ; 0x37866c
+|       |                                                              ; global.0x37866c
+|       |   0x000a69a8      1b68           ldr r3, [r3]                ; 0x38dd80
+|       |                                                              ; global.chain_size
+|       |   0x000a69aa      002b           cmp r3, 0
+|      ,==< 0x000a69ac      0bd1           bne 0xa69c6
+|      ||   0x000a69ae      bb4b           ldr r3, [0x000a6c9c]        ; [0xa6c9c:4]=0x2dcf58
+|      ||   0x000a69b0      7b44           add r3, pc                  ; 0x38390c
+|      ||                                                              ; global.0x38390c
+|      ||   0x000a69b2      fa68           ldr r2, [var_ch]
+|      ||   0x000a69b4      1a60           str r2, [r3]                ; 0x38390c
+|      ||                                                              ; global.0x38390c
+|      ||   0x000a69b6      ba4b           ldr r3, [0x000a6ca0]        ; [0xa6ca0:4]=0x2dcf54
+|      ||   0x000a69b8      7b44           add r3, pc                  ; 0x383910
+|      ||                                                              ; global.0x383910
+|      ||   0x000a69ba      ba68           ldr r2, [var_8h_2]
+|      ||   0x000a69bc      1a60           str r2, [r3]                ; 0x383910
+|      ||                                                              ; global.0x383910
+|      ||   0x000a69be      b94b           ldr r3, [0x000a6ca4]        ; [0xa6ca4:4]=0x2dcf50
+|      ||   0x000a69c0      7b44           add r3, pc                  ; 0x383914
+|      ||                                                              ; global.0x383914
+|      ||   0x000a69c2      7a68           ldr r2, [var_4h]
+|      ||   0x000a69c4      1a60           str r2, [r3]                ; 0x383914
+|      ||                                                              ; global.0x383914
+|      ||   ; CODE XREF from fcn.000a6904 @ 0xa69ac(x)
+|      `--> 0x000a69c6      bb69           ldr r3, [var_18h]
+|       |   0x000a69c8      1f2b           cmp r3, 0x1f
+|      ,==< 0x000a69ca      08d9           bls 0xa69de
+|      ||   0x000a69cc      b64b           ldr r3, [0x000a6ca8]        ; [0xa6ca8:4]=0x2dcf42
+|      ||   0x000a69ce      7b44           add r3, pc                  ; 0x383914
+|      ||                                                              ; global.0x383914
+|      ||   0x000a69d0      1b68           ldr r3, [r3]                ; 0x383914
+|      ||                                                              ; global.0x383914
+|      ||   0x000a69d2      1a46           mov r2, r3
+|      ||   0x000a69d4      bb69           ldr r3, [var_18h]
+|      ||   0x000a69d6      a3f12003       sub.w r3, r3, 0x20
+|      ||   0x000a69da      9a42           cmp r2, r3
+|     ,===< 0x000a69dc      04d2           bhs 0xa69e8
+|     |||   ; CODE XREF from fcn.000a6904 @ 0xa69ca(x)
+|     |`--> 0x000a69de      b34b           ldr r3, [0x000a6cac]        ; [0xa6cac:4]=0x25314c
+|     | |   0x000a69e0      7b44           add r3, pc                  ; 0x2f9b30 ; "Bad chained packet"
+|     | |   0x000a69e2      1846           mov r0, r3
+|     | |   0x000a69e4      38f21efd       bl fcn.002df424
+|     | |   ; CODE XREF from fcn.000a6904 @ 0xa69dc(x)
+|     `---> 0x000a69e8      fb69           ldr r3, [var_1ch]
+|       |   0x000a69ea      03f10303       add.w r3, r3, 3
+|       |   0x000a69ee      23f00303       bic r3, r3, 3
+|       |   0x000a69f2      fb61           str r3, [var_1ch]
+|       |   0x000a69f4      bb68           ldr r3, [var_8h_2]
+|       |   0x000a69f6      03f12703       add.w r3, r3, 0x27
+|       |   0x000a69fa      fa69           ldr r2, [var_1ch]
+|       |   0x000a69fc      a2f10402       sub.w r2, r2, 4
+|       |   0x000a6a00      d1b2           uxtb r1, r2
+|       |   0x000a6a02      a54a           ldr r2, [0x000a6c98]        ; [0xa6c98:4]=0x66c
+|       |   0x000a6a04      a258           ldr r2, [r4, r2]            ; 0x37866c
+|       |                                                              ; global.0x37866c
+|       |   0x000a6a06      1268           ldr r2, [r2]                ; 0x38dd80
+|       |                                                              ; global.chain_size
+|       |   0x000a6a08      d2b2           uxtb r2, r2
+|       |   0x000a6a0a      8a18           adds r2, r1, r2
+|       |   0x000a6a0c      d2b2           uxtb r2, r2
+|       |   0x000a6a0e      1a70           strb r2, [r3]
+|       |   0x000a6a10      bb68           ldr r3, [var_8h_2]
+|       |   0x000a6a12      03f12803       add.w r3, r3, 0x28
+|       |   0x000a6a16      fa69           ldr r2, [var_1ch]
+|       |   0x000a6a18      a2f10402       sub.w r2, r2, 4
+|       |   0x000a6a1c      91b2           uxth r1, r2
+|       |   0x000a6a1e      9e4a           ldr r2, [0x000a6c98]        ; [0xa6c98:4]=0x66c
+|       |   0x000a6a20      a258           ldr r2, [r4, r2]            ; 0x37866c
+|       |                                                              ; global.0x37866c
+|       |   0x000a6a22      1268           ldr r2, [r2]                ; 0x38dd80
+|       |                                                              ; global.chain_size
+|       |   0x000a6a24      92b2           uxth r2, r2
+|       |   0x000a6a26      8a18           adds r2, r1, r2
+|       |   0x000a6a28      92b2           uxth r2, r2
+|       |   0x000a6a2a      4fea1222       lsr.w r2, r2, 8
+|       |   0x000a6a2e      92b2           uxth r2, r2
+|       |   0x000a6a30      d2b2           uxtb r2, r2
+|       |   0x000a6a32      1a70           strb r2, [r3]
+|       |   0x000a6a34      bb68           ldr r3, [var_8h_2]
+|       |   0x000a6a36      03f12503       add.w r3, r3, 0x25
+|       |   0x000a6a3a      7a69           ldr r2, [var_14h]
+|       |   0x000a6a3c      d2b2           uxtb r2, r2
+|       |   0x000a6a3e      1a70           strb r2, [r3]
+|       |   0x000a6a40      fb69           ldr r3, [var_1ch]
+|       |   0x000a6a42      242b           cmp r3, 0x24                ; '$'
+|      ,==< 0x000a6a44      04dc           bgt 0xa6a50
+|      ||   0x000a6a46      9a4b           ldr r3, [0x000a6cb0]        ; [0xa6cb0:4]=0x2530e4
+|      ||   0x000a6a48      7b44           add r3, pc                  ; 0x2f9b30 ; "Bad chained packet"
+|      ||   0x000a6a4a      1846           mov r0, r3
+|      ||   0x000a6a4c      38f2eafc       bl fcn.002df424
+|      ||   ; CODE XREF from fcn.000a6904 @ 0xa6a44(x)
+|      `--> 0x000a6a50      fb69           ldr r3, [var_1ch]
+|       |   0x000a6a52      a3f12402       sub.w r2, r3, 0x24
+|       |   0x000a6a56      904b           ldr r3, [0x000a6c98]        ; [0xa6c98:4]=0x66c
+|       |   0x000a6a58      e358           ldr r3, [r4, r3]            ; 0x37866c
+|       |                                                              ; global.0x37866c
+|       |   0x000a6a5a      1b68           ldr r3, [r3]                ; 0x38dd80
+|       |                                                              ; global.chain_size
+|       |   0x000a6a5c      d218           adds r2, r2, r3
+|       |   0x000a6a5e      8e4b           ldr r3, [0x000a6c98]        ; [0xa6c98:4]=0x66c
+|       |   0x000a6a60      e358           ldr r3, [r4, r3]            ; 0x37866c
+|       |                                                              ; global.0x37866c
+|       |   0x000a6a62      1a60           str r2, [r3]                ; 0x38dd80
+|       |                                                              ; global.chain_size
+|       |   0x000a6a64      934b           ldr r3, [0x000a6cb4]        ; [0xa6cb4:4]=0x2dcea2
+|       |   0x000a6a66      7b44           add r3, pc                  ; 0x38390c
+|       |                                                              ; global.0x38390c
+|       |   0x000a6a68      1a68           ldr r2, [r3]                ; 0x38390c
+|       |                                                              ; global.0x38390c
+|       |   0x000a6a6a      bb69           ldr r3, [var_18h]
+|       |   0x000a6a6c      a3f12003       sub.w r3, r3, 0x20
+|       |   0x000a6a70      d318           adds r3, r2, r3
+|       |   0x000a6a72      3b62           str r3, [var_20h]
+|       |   0x000a6a74      904b           ldr r3, [0x000a6cb8]        ; [0xa6cb8:4]=0x2dce96
+|       |   0x000a6a76      7b44           add r3, pc                  ; 0x383910
+|       |                                                              ; global.0x383910
+|       |   0x000a6a78      1a68           ldr r2, [r3]                ; 0x383910
+|       |                                                              ; global.0x383910
+|       |   0x000a6a7a      bb68           ldr r3, [var_8h_2]
+|       |   0x000a6a7c      03f12703       add.w r3, r3, 0x27
+|       |   0x000a6a80      1b78           ldrb r3, [r3]
+|       |   0x000a6a82      1946           mov r1, r3
+|       |   0x000a6a84      bb68           ldr r3, [var_8h_2]
+|       |   0x000a6a86      03f12803       add.w r3, r3, 0x28
+|       |   0x000a6a8a      1b78           ldrb r3, [r3]
+|       |   0x000a6a8c      4fea0323       lsl.w r3, r3, 8
+|       |   0x000a6a90      0b43           orrs r3, r1
+|       |   ; DATA XREF from fcn.002c3aac @ 0x2c3b2c(r)
+|       |   0x000a6a92      a3f12003       sub.w r3, r3, 0x20
+|       |   0x000a6a96      d318           adds r3, r2, r3
+|       |   0x000a6a98      7b62           str r3, [var_24h]
+|       |   0x000a6a9a      884b           ldr r3, [0x000a6cbc]        ; [0xa6cbc:4]=0x2dce6c
+|       |   0x000a6a9c      7b44           add r3, pc                  ; 0x38390c
+|       |                                                              ; global.0x38390c
+|       |   0x000a6a9e      1b68           ldr r3, [r3]                ; 0x38390c
+|       |                                                              ; global.0x38390c
+|       |   0x000a6aa0      03f10803       add.w r3, r3, 8
+|       |   0x000a6aa4      1b78           ldrb r3, [r3]
+|       |   0x000a6aa6      bb62           str r3, [var_0h]
+|       |   0x000a6aa8      3b6a           ldr r3, [var_20h]
+|       |   0x000a6aaa      07f13401       add.w r1, r7, 0x34
+|       |   0x000a6aae      1a46           mov r2, r3
+|       |   0x000a6ab0      4ff02403       mov.w r3, 0x24              ; '$'
+|       |   0x000a6ab4      0846           mov r0, r1                  ; void *s1
+|       |   0x000a6ab6      1146           mov r1, r2                  ; const void *s2
+|       |   0x000a6ab8      1a46           mov r2, r3                  ; size_t n
+|       |   0x000a6aba      67f7acea       blx sym.imp.memcpy          ; void *memcpy(void *s1, const void *s2, size_t n)
+|       |   0x000a6abe      7b6a           ldr r3, [var_24h]
+|       |   0x000a6ac0      07f15801       add.w r1, r7, 0x58
+|       |   0x000a6ac4      1a46           mov r2, r3
+|       |   0x000a6ac6      4ff02403       mov.w r3, 0x24              ; '$'
+|       |   0x000a6aca      0846           mov r0, r1                  ; void *s1
+|       |   0x000a6acc      1146           mov r1, r2                  ; const void *s2
+|       |   0x000a6ace      1a46           mov r2, r3                  ; size_t n
+|       |   0x000a6ad0      67f7a0ea       blx sym.imp.memcpy          ; void *memcpy(void *s1, const void *s2, size_t n)
+|       |   0x000a6ad4      386a           ldr r0, [var_20h]           ; void *s1
+|       |   0x000a6ad6      f968           ldr r1, [var_ch]            ; const void *s2
+|       |   ; DATA XREF from fcn.002d1510 @ 0x2d1522(r)
+|       |   0x000a6ad8      4ff02402       mov.w r2, 0x24              ; '$' ; size_t n
+|       |   0x000a6adc      67f75ce9       blx sym.imp.memmove         ; void *memmove(void *s1, const void *s2, size_t n)
+|       |   0x000a6ae0      3b6a           ldr r3, [var_20h]
+|       |   0x000a6ae2      03f10803       add.w r3, r3, 8
+|       |   0x000a6ae6      7a69           ldr r2, [var_14h]
+|       |   0x000a6ae8      d2b2           uxtb r2, r2
+|       |   0x000a6aea      1a70           strb r2, [r3]
+|       |   0x000a6aec      fa68           ldr r2, [var_ch]
+|       |   0x000a6aee      3b6a           ldr r3, [var_20h]
+|       |   0x000a6af0      d21a           subs r2, r2, r3
+|       |   0x000a6af2      7b68           ldr r3, [var_4h]
+|       |   0x000a6af4      d318           adds r3, r2, r3
+|       |   0x000a6af6      fb62           str r3, [var_2ch]
+|       |   0x000a6af8      fb6a           ldr r3, [var_2ch]
+|       |   0x000a6afa      002b           cmp r3, 0
+|      ,==< 0x000a6afc      32da           bge 0xa6b64
+|      ||   0x000a6afe      704b           ldr r3, [0x000a6cc0]        ; [0xa6cc0:4]=0x47c
+|      ||   0x000a6b00      e358           ldr r3, [r4, r3]            ; 0x37847c
+|      ||                                                              ; global.0x37847c
+|      ||   0x000a6b02      1b68           ldr r3, [r3]                ; 0x3807ec
+|      ||                                                              ; global.0x3807ec
+|      ||   0x000a6b04      1b68           ldr r3, [r3]                ; 0x3807ec
+|      ||                                                              ; global.0x3807ec
+|      ||   0x000a6b06      002b           cmp r3, 0
+|     ,===< 0x000a6b08      0bda           bge 0xa6b22
+|     |||   0x000a6b0a      6e4b           ldr r3, [0x000a6cc4]        ; [0xa6cc4:4]=0x3e4
+|     |||   0x000a6b0c      e358           ldr r3, [r4, r3]            ; 0x3783e4
+|     |||                                                              ; global.0x3783e4
+|     |||   0x000a6b0e      1b68           ldr r3, [r3]                ; 0x3807f0
+|     |||                                                              ; global.0x3807f0
+|     |||   0x000a6b10      1b68           ldr r3, [r3]                ; 0x3807f0
+|     |||                                                              ; global.0x3807f0
+|     |||   0x000a6b12      002b           cmp r3, 0
+|    ,====< 0x000a6b14      21d1           bne 0xa6b5a
+|    ||||   0x000a6b16      6a4b           ldr r3, [0x000a6cc0]        ; [0xa6cc0:4]=0x47c
+|    ||||   0x000a6b18      e358           ldr r3, [r4, r3]            ; 0x37847c
+|    ||||                                                              ; global.0x37847c
+|    ||||   0x000a6b1a      1b68           ldr r3, [r3]                ; 0x3807ec
+|    ||||                                                              ; global.0x3807ec
+|    ||||   0x000a6b1c      1b68           ldr r3, [r3]                ; 0x3807ec
+|    ||||                                                              ; global.0x3807ec
+|    ||||   0x000a6b1e      002b           cmp r3, 0
+|   ,=====< 0x000a6b20      1bdb           blt 0xa6b5a
+|   |||||   ; CODE XREF from fcn.000a6904 @ 0xa6b08(x)
+|   ||`---> 0x000a6b22      4ff00000       mov.w r0, 0
+|   || ||   0x000a6b26      684b           ldr r3, [0x000a6cc8]        ; [0xa6cc8:4]=0x2526a0
+|   || ||   0x000a6b28      7b44           add r3, pc                  ; 0x2f91cc ; "../../../../../dist/samba-3.0.37/source/smbd/process.c"
+|   || ||   0x000a6b2a      1946           mov r1, r3
+|   || ||   0x000a6b2c      674b           ldr r3, [0x000a6ccc]        ; [0xa6ccc:4]=0x25328a
+|   || ||   0x000a6b2e      7b44           add r3, pc                  ; 0x2f9dbc ; "chain_reply"
+|   || ||   0x000a6b30      1a46           mov r2, r3
+|   || ||   0x000a6b32      4ff49b63       mov.w r3, 0x4d8
+|   || ||   0x000a6b36      69f159fc       bl fcn.002103ec
+|   || ||   0x000a6b3a      0346           mov r3, r0
+|   || ||   0x000a6b3c      002b           cmp r3, 0
+|   ||,===< 0x000a6b3e      0cd0           beq 0xa6b5a
+|   |||||   0x000a6b40      3a6a           ldr r2, [var_20h]
+|   |||||   0x000a6b42      fb68           ldr r3, [var_ch]
+|   |||||   0x000a6b44      d31a           subs r3, r2, r3
+|   |||||   0x000a6b46      624a           ldr r2, [0x000a6cd0]        ; [0xa6cd0:4]=0x252ff8
+|   |||||   0x000a6b48      7a44           add r2, pc                  ; 0x2f9b44 ; "chain_reply: chain packet size incorrect (orig size = %d, offset = %d)\n"
+|   |||||   0x000a6b4a      1046           mov r0, r2
+|   |||||   0x000a6b4c      7968           ldr r1, [var_4h]
+|   |||||   0x000a6b4e      1a46           mov r2, r3
+|   |||||   0x000a6b50      69f116fd       bl fcn.00210580
+|   |||||   0x000a6b54      0346           mov r3, r0
+|   |||||   0x000a6b56      002b           cmp r3, 0
+|   |||||   0x000a6b58      00bf           nop
+|   |||||   ; CODE XREFS from fcn.000a6904 @ 0xa6b14(x), 0xa6b20(x), 0xa6b3e(x)
+|   ```---> 0x000a6b5a      5e4b           ldr r3, [0x000a6cd4]        ; [0xa6cd4:4]=0x252fd0
+|      ||   0x000a6b5c      7b44           add r3, pc                  ; 0x2f9b30 ; "Bad chained packet"
+|      ||   0x000a6b5e      1846           mov r0, r3
+|      ||   0x000a6b60      38f260fc       bl fcn.002df424
+|      ||   ; CODE XREF from fcn.000a6904 @ 0xa6afc(x)
+|      `--> 0x000a6b64      386a           ldr r0, [var_20h]
+|       |   0x000a6b66      f96a           ldr r1, [var_2ch]
+|       |   0x000a6b68      80f1c2f9       bl fcn.00226ef0
+|       |   0x000a6b6c      386a           ldr r0, [var_20h]           ; int32_t arg1
+|       |   0x000a6b6e      796a           ldr r1, [var_24h]           ; void *arg2
+|       |   0x000a6b70      fff7a4fd       bl fcn.000a66bc
+|       |   0x000a6b74      524b           ldr r3, [0x000a6cc0]        ; [0xa6cc0:4]=0x47c
+|       |   0x000a6b76      e358           ldr r3, [r4, r3]            ; 0x37847c
+|       |                                                              ; global.0x37847c
+|       |   0x000a6b78      1b68           ldr r3, [r3]                ; 0x3807ec
+|       |                                                              ; global.0x3807ec
+|       |   0x000a6b7a      1b68           ldr r3, [r3]                ; 0x3807ec
+|       |                                                              ; global.0x3807ec
+|       |   0x000a6b7c      022b           cmp r3, 2
+|      ,==< 0x000a6b7e      0bdc           bgt 0xa6b98
+|      ||   0x000a6b80      504b           ldr r3, [0x000a6cc4]        ; [0xa6cc4:4]=0x3e4
+|      ||   0x000a6b82      e358           ldr r3, [r4, r3]            ; 0x3783e4
+|      ||                                                              ; global.0x3783e4
+|      ||   0x000a6b84      1b68           ldr r3, [r3]                ; 0x3807f0
+|      ||                                                              ; global.0x3807f0
+|      ||   0x000a6b86      1b68           ldr r3, [r3]                ; 0x3807f0
+|      ||                                                              ; global.0x3807f0
+|      ||   0x000a6b88      002b           cmp r3, 0
+|     ,===< 0x000a6b8a      1cd1           bne 0xa6bc6
+|     |||   0x000a6b8c      4c4b           ldr r3, [0x000a6cc0]        ; [0xa6cc0:4]=0x47c
+|     |||   0x000a6b8e      e358           ldr r3, [r4, r3]            ; 0x37847c
+|     |||                                                              ; global.0x37847c
+|     |||   0x000a6b90      1b68           ldr r3, [r3]                ; 0x3807ec
+|     |||                                                              ; global.0x3807ec
+|     |||   0x000a6b92      1b68           ldr r3, [r3]                ; 0x3807ec
+|     |||                                                              ; global.0x3807ec
+|     |||   0x000a6b94      022b           cmp r3, 2
+|    ,====< 0x000a6b96      16dd           ble 0xa6bc6
+|    ||||   ; CODE XREF from fcn.000a6904 @ 0xa6b7e(x)
+|    ||`--> 0x000a6b98      4ff00300       mov.w r0, 3
+|    || |   0x000a6b9c      4e4b           ldr r3, [0x000a6cd8]        ; [0xa6cd8:4]=0x25262a
+|    || |   0x000a6b9e      7b44           add r3, pc                  ; 0x2f91cc ; "../../../../../dist/samba-3.0.37/source/smbd/process.c"
+|    || |   0x000a6ba0      1946           mov r1, r3
+|    || |   0x000a6ba2      4e4b           ldr r3, [0x000a6cdc]        ; [0xa6cdc:4]=0x253214
+|    || |   0x000a6ba4      7b44           add r3, pc                  ; 0x2f9dbc ; "chain_reply"
+|    || |   0x000a6ba6      1a46           mov r2, r3
+|    || |   0x000a6ba8      40f2e343       movw r3, 0x4e3
+|    || |   0x000a6bac      69f11efc       bl fcn.002103ec
+|    || |   0x000a6bb0      0346           mov r3, r0
+|    || |   0x000a6bb2      002b           cmp r3, 0
+|    ||,==< 0x000a6bb4      07d0           beq 0xa6bc6
+|    ||||   0x000a6bb6      4a4b           ldr r3, [0x000a6ce0]        ; [0xa6ce0:4]=0x252fd0
+|    ||||   0x000a6bb8      7b44           add r3, pc                  ; 0x2f9b8c ; "Chained message\n"
+|    ||||   0x000a6bba      1846           mov r0, r3
+|    ||||   0x000a6bbc      69f1e0fc       bl fcn.00210580
+|    ||||   0x000a6bc0      0346           mov r3, r0
+|    ||||   0x000a6bc2      002b           cmp r3, 0
+|    ||||   0x000a6bc4      00bf           nop
+|    ||||   ; CODE XREFS from fcn.000a6904 @ 0xa6b8a(x), 0xa6b96(x), 0xa6bb4(x)
+|    ```--> 0x000a6bc6      386a           ldr r0, [var_20h]
+|       |   0x000a6bc8      7ff1bcff       bl fcn.00226b44
+|       |   0x000a6bcc      324b           ldr r3, [0x000a6c98]        ; [0xa6c98:4]=0x66c
+|       |   0x000a6bce      e358           ldr r3, [r4, r3]            ; 0x37866c
+|       |                                                              ; global.0x37866c
+|       |   0x000a6bd0      1b68           ldr r3, [r3]                ; 0x38dd80
+|       |                                                              ; global.chain_size
+|       |   0x000a6bd2      3a68           ldr r2, [r7]
+|       |   0x000a6bd4      9a42           cmp r2, r3
+|      ,==< 0x000a6bd6      04da           bge 0xa6be2
+|      ||   0x000a6bd8      424b           ldr r3, [0x000a6ce4]        ; [0xa6ce4:4]=0x252fc2
+|      ||   0x000a6bda      7b44           add r3, pc                  ; 0x2f9ba0 ; "negative size"
+|      ||   0x000a6bdc      1846           mov r0, r3
+|      ||   0x000a6bde      38f221fc       bl fcn.002df424
+|      ||   ; CODE XREF from fcn.000a6904 @ 0xa6bd6(x)
+|      `--> 0x000a6be2      2d4b           ldr r3, [0x000a6c98]        ; [0xa6c98:4]=0x66c
+|       |   0x000a6be4      e358           ldr r3, [r4, r3]            ; 0x37866c
+|       |                                                              ; global.0x37866c
+|       |   0x000a6be6      1b68           ldr r3, [r3]                ; 0x38dd80
+|       |                                                              ; global.chain_size
+|       |   0x000a6be8      3a68           ldr r2, [r7]
+|       |   0x000a6bea      d31a           subs r3, r2, r3
+|       |   0x000a6bec      0093           str r3, [sp]
+|       |   0x000a6bee      7869           ldr r0, [var_14h]           ; int32_t arg1
+|       |   0x000a6bf0      396a           ldr r1, [var_20h]           ; char *arg2
+|       |   0x000a6bf2      7a6a           ldr r2, [var_24h]           ; int32_t arg3
+|       |   0x000a6bf4      fb6a           ldr r3, [var_2ch]           ; int32_t arg4
+|       |   0x000a6bf6      fff705f8       bl fcn.000a5c04
+|       |   0x000a6bfa      0346           mov r3, r0
+|       |   0x000a6bfc      3b63           str r3, [var_clob_30h]
+|       |   0x000a6bfe      3a4b           ldr r3, [0x000a6ce8]        ; [0xa6ce8:4]=0x2dcd0c
+|       |   0x000a6c00      7b44           add r3, pc                  ; 0x383910
+|       |                                                              ; global.0x383910
+|       |   0x000a6c02      1b68           ldr r3, [r3]                ; 0x383910
+|       |                                                              ; global.0x383910
+|       |   0x000a6c04      1846           mov r0, r3                  ; void *s1
+|       |   0x000a6c06      796a           ldr r1, [var_24h]           ; const void *s2
+|       |   0x000a6c08      4ff02402       mov.w r2, 0x24              ; '$' ; size_t n
+|       |   0x000a6c0c      67f7c4e8       blx sym.imp.memmove         ; void *memmove(void *s1, const void *s2, size_t n)
+|       |   0x000a6c10      364b           ldr r3, [0x000a6cec]        ; [0xa6cec:4]=0x2dccfa
+|       |   0x000a6c12      7b44           add r3, pc                  ; 0x383910
+|       |                                                              ; global.0x383910
+|       |   0x000a6c14      1b68           ldr r3, [r3]                ; 0x383910
+|       |                                                              ; global.0x383910
+|       |   0x000a6c16      03f10803       add.w r3, r3, 8
+|       |   0x000a6c1a      ba6a           ldr r2, [var_0h]
+|       |   0x000a6c1c      d2b2           uxtb r2, r2
+|       |   0x000a6c1e      1a70           strb r2, [r3]
+|       |   0x000a6c20      3a6a           ldr r2, [var_20h]
+|       |   0x000a6c22      07f13403       add.w r3, r7, 0x34
+|       |   0x000a6c26      1146           mov r1, r2
+|       |   0x000a6c28      1a46           mov r2, r3
+|       |   0x000a6c2a      4ff02403       mov.w r3, 0x24              ; '$'
+|       |   0x000a6c2e      0846           mov r0, r1                  ; void *s1
+|       |   0x000a6c30      1146           mov r1, r2                  ; const void *s2
+|       |   0x000a6c32      1a46           mov r2, r3                  ; size_t n
+|       |   0x000a6c34      67f7eee9       blx sym.imp.memcpy          ; void *memcpy(void *s1, const void *s2, size_t n)
+|       |   0x000a6c38      2d4b           ldr r3, [0x000a6cf0]        ; [0xa6cf0:4]=0x2dccd2
+|       |   0x000a6c3a      7b44           add r3, pc                  ; 0x383910
+|       |                                                              ; global.0x383910
+|       |   0x000a6c3c      1b68           ldr r3, [r3]                ; 0x383910
+|       |                                                              ; global.0x383910
+|       |   0x000a6c3e      1a46           mov r2, r3
+|       |   0x000a6c40      7b6a           ldr r3, [var_24h]
+|       |   0x000a6c42      d31a           subs r3, r2, r3
+|       |   0x000a6c44      03f12403       add.w r3, r3, 0x24
+|       |   0x000a6c48      3b61           str r3, [n]
+|       |   0x000a6c4a      3b69           ldr r3, [n]
+|       |   0x000a6c4c      002b           cmp r3, 0
+|      ,==< 0x000a6c4e      02da           bge 0xa6c56
+|      ||   0x000a6c50      4ff00003       mov.w r3, 0
+|      ||   0x000a6c54      3b61           str r3, [n]
+|      ||   ; CODE XREF from fcn.000a6904 @ 0xa6c4e(x)
+|      `--> 0x000a6c56      3b69           ldr r3, [n]
+|       |   0x000a6c58      7a6a           ldr r2, [var_24h]
+|       |   0x000a6c5a      d118           adds r1, r2, r3
+|       |   0x000a6c5c      3b69           ldr r3, [n]
+|       |   0x000a6c5e      07f15802       add.w r2, r7, 0x58
+|       |   0x000a6c62      d218           adds r2, r2, r3
+|       |   0x000a6c64      3b69           ldr r3, [n]
+|       |   0x000a6c66      c3f12403       rsb.w r3, r3, 0x24
+|       |   0x000a6c6a      0846           mov r0, r1                  ; void *s1
+|       |   0x000a6c6c      1146           mov r1, r2                  ; const void *s2
+|       |   0x000a6c6e      1a46           mov r2, r3                  ; size_t n
+|       |   0x000a6c70      67f792e8       blx sym.imp.memmove         ; void *memmove(void *s1, const void *s2, size_t n)
+|       |   0x000a6c74      3b6b           ldr r3, [var_clob_30h]
+|       |   ; CODE XREF from fcn.000a6904 @ 0xa69a2(x)
+|       `-> 0x000a6c76      1846           mov r0, r3
+|           0x000a6c78      064b           ldr r3, [0x000a6c94]        ; [0xa6c94:4]=0x540
+|           0x000a6c7a      e358           ldr r3, [r4, r3]
+|           0x000a6c7c      fa6f           ldr r2, [var_7ch]
+|           0x000a6c7e      1b68           ldr r3, [r3]
+|           0x000a6c80      9a42           cmp r2, r3
+|       ,=< 0x000a6c82      01d0           beq 0xa6c88
+|       |   0x000a6c84      67f7f6e9       blx sym.imp.__stack_chk_fail ; void __stack_chk_fail(void)
+|       |   ; CODE XREF from fcn.000a6904 @ 0xa6c82(x)
+|       `-> 0x000a6c88      07f18407       add.w r7, r7, 0x84
+|           0x000a6c8c      bd46           mov sp, r7
+\           0x000a6c8e      90bd           pop {r4, r7, pc}

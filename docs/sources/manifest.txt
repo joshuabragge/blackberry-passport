@@ -8,3 +8,9 @@ bb67c0e13d4ccbd84b9200c8739393fdd9b3145b5aad216934dc670f0fcea266  downloads/samb
 #   10.3.2.159 autoloader corpus (q34-unpack/rcfs-out/usr/sbin/smbd, sessions
 #   13-14); sha256 spot-verify: shasum -a 256 downloads/smbd
 # 56269d8e5bec4df4da252d8c7dfdc1af5e7617ddbb92ce04086c7a8ad8ac497e  downloads/smbd  local-only://carved-device-binary  # 2026-12-04, device smbd for CVE-2012-0870 chain_reply verdict (note 16)
+# 2026-12-04 (note 20): live-train 10.3.3.3216 artifacts (q37 session)
+#   zip:    7a14ee78f55c8529c0899910786b0f148e05b7fd767b5a30dcade98abbffd139  downloads/Passport_10.3.3.3216_Retail_SetupBypass_by_IkerXD1437.zip
+#           https://github.com/IkerXD1437/BlackBerry-Passport-10.3.3.3216-Retail-SetupBypass/releases/download/v1.0.0/BB_Passport_10.3.3.3216_Retail_SetupBypass_by_IkerXD1437.zip
+#   inner exe (matches publisher-published sha256): 944c04fe7f3112081be368d0a3c523170a3621b1f6d784eda9f6502a760221db
+#   carved live-train smbd: 5f4ec65ac04198dbbd0427a959ab6f8363d8c29d88009246d36009f014a10e0e  downloads/smbd_3216
+#     (size 3,673,888 == live device /usr/sbin/smbd per rung-0 ls; local-only carve)
