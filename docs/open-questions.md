@@ -628,3 +628,22 @@ successor ADR + owner go/no-go + fresh snapshot (ADR-0005 safeguards);
 verdict-first, zero device interaction. Next step: the single inherited
 next command in note 16 §Open items item 1.
 Status: OPEN.
+
+## Q35 RESOLUTION (2026-12-04, phase B / session 15): CVE-2012-0870 surface on device smbd
+
+ANSWERED POSITIVE (note 17). chain_reply located in the carved binary
+(fcn.000a68d4) via the pre-committed anchor path (anchor string 0x2f9dd4,
+sole xref). Census: exactly three statics (orig_inbuf/orig_outbuf/orig_size),
+NO prev-offset monotonicity shadow; two custom in-house bounds guards
+(smb_off2 > 0x1f required; orig_size >= smb_off2 − 0x20 required) reject
+out-of-packet re-entry but permit constant/oscillating offsets — the
+CVE-2012-0870 recursion trigger is NOT blocked. Device smbd = stock 3.0.37
+core with in-house hardening around (but not fixing) the AndX chain
+recursion. Verdict: VULNERABLE, unauthenticated pre-auth trigger present;
+exploit surface narrowed to within-original-packet offsets (1-packet
+gadget). Successor gates: ADR-0009 (drafted, PROPOSED) rung ladder, owner
+go/no-go required for any rung-2 probe; raw captures note-17 set under
+docs/research/raw/16-*. Q33 repricing consequence: the smbd worker context
+now has a confirmed crash-atom/corruption primitive — capability-delta
+enumeration against devuser rises in priority (see ADR-0007 amendment 1
+target definition, unchanged).

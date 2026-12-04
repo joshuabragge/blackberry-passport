@@ -173,3 +173,17 @@ capability-delta question for the remaining 3.0.37 surface. A numbering note: a 
 `adr-0006-payload-stage.md` file (uncommitted) was superseded by this
 ADR-0007 to avoid clashing with the existing accepted ADR-0006
 (display server / A1 mechanism).
+
+## ADR-0009: Payload-stage work against CVE-2012-0870 on the device smbd (PROPOSED)
+
+Date: 2026-12-04. Status: PROPOSED (owner go/no-go pending). File:
+`adr-0009-payload-stage-cve-2012-0870.md`. Successor to the declined
+ADR-0007's ladder design, re-targeted at the note-17 verdict: the device
+smbd's chain_reply retains the CVE-2012-0870 AndX chain-recursion surface
+(two in-house bounds guards present but no upstream monotonicity fix;
+constant/oscillating offsets pass). Four rungs: 0 respawn/config/snapshot
+pre-flight; 1 benign depth-1 chain (ordinary-traffic-equivalent); 2
+constant-offset recursion trigger (CRASH-ATOM boundary, owner go/no-go +
+fresh snapshot + respawn facts FIRST); 3 post-crash evaluation then PARK.
+No payload rung may run before the owner gate; Q35 closed positive
+feeding this proposal.
