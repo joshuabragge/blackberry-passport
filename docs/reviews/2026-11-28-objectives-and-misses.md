@@ -9,6 +9,10 @@ append miss entries; never delete (mark CLOSED instead).
 First review: 2026-11-28, after session 3, covering sessions 1-3.
 Basis: full read of `docs/` at commit `20eee8d`.
 
+(ADR-0010 pivot, 2026-12-04: the objective hierarchy below is superseded
+by the P1/P2/P3 gates in `docs/roadmap/plan.md`. Retained for the record;
+the miss ledger remains live.)
+
 ---
 
 ## 1. Objective hierarchy (what actually matters right now)
@@ -219,3 +223,23 @@ Adopted with this review:
 
 Actions 1-4 can run in a single session or in parallel; none requires a risky
 device interaction.
+
+
+### M11. Six sessions of CVE ground-truthing against a community-solved root problem (2026-12-04, ADR-0010)
+
+The 2026-12-04 prior-art sweep (note 21) found that true root on BB10
+was productized by the bb10-root.sx lineage (Autoroot v3/v4) well before
+our sessions 8-18: a patched-autoloader reflash, with the setup-wizard
+byte-patch our own note 08 had already rediscovered sitting unexamined
+in `tools/autoroot_v4/patch.txt`. Sessions 13-18 concentrated
+exploitation effort (CVE-2012-1182/0870 verdicts) on a G1b problem that
+had a provisioning answer. The rung-1 benign-chain work and the verdict
+methodology ARE standing assets, and ADR-0009 rung 2 remains valid
+insurance — but the main-road spend was misallocated.
+**Cost:** roughly four sessions of alternative-use opportunity cost
+against P1/P2 items (Q38/Q39 were equally checkable weeks earlier).
+**Correction:** ADR-0010's standing rule — every phase gate begins with
+a community-state check; the ADR-0009 runway is parked behind explicit
+reopen triggers rather than ambient priority.
+**Status:** OPEN (rule adopted; effectiveness to be reviewed at the
+first P-gate).

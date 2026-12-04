@@ -31,19 +31,38 @@ docs/
 
 ## Mission statement
 
-Victory condition (reframed, ADR-0002): **a usable FOSS Unix environment on the
-device, delivered by software alone**. Not "cold-boot a native kernel" — that is
-a stretch goal (Level 3), not the win condition.
+Victory condition (revised, ADR-0010, 2026-12-04): **Nura
+(postmarketOS-family Linux) booting on this Passport, software-only, and
+maintained long-term.** Reached via provisioned root (controlled flash
+ladder, ADR-0010) then community-port bring-up. The former win condition —
+L2, a graphical FOSS Unix environment atop QNX (ADR-0002) — is retained
+in full as the FALLBACK track (ADR-0006 mechanism work resumes there if
+the P2 gate turns negative).
 
 Progress levels:
 
-| Level | Definition | Status (2026-11) |
+| Level | Definition | Status (2026-12-04) |
 |-------|------------|------------------|
-| L1 | Linux shell/userland running on device | Done by community (May 2025) |
-| L2 | Graphical Linux environment, daily-drivable | Main objective |
-| L3 | Native Linux kernel, cold boot, full chain-of-trust victory | Stretch goal |
+| P1 | True root via provisioning (ADR-0010 ladder R0-R4) | ACTIVE — R0/R1 host-side work starts now |
+| P2 | Verified software-only boot path + wolverine port state (Q38/Q39) | OPEN (WI0 dossier first) |
+| P3 | Nura building/booting on this unit; long-term maintenance role | Not started (gated on P2) |
+| L2 | Graphical Linux atop QNX (former win) | FALLBACK track (dormant) |
+| L3 | Native kernel cold boot (former stretch) | Folded into the Nura endgame |
 
 ## Milestones
+
+- **2026-12-04 (strategy session 19, ADR-0010): endgame pivoted to Nura —
+  provisioned root, then community-port bring-up; Q38/Q39/Q40 opened;
+  ADR-0009 rung 2 parked as owner-gated insurance.** The prior-art sweep
+  (note 21) found true root community-productized (bb10-root.sx Autoroot
+  v3/v4 — the same bb10mt family in our own tools directory), the
+  setup-wizard bypass triple-corroborated, and a live Nura/pmOS
+  community for this exact hardware (wolverine), with the boot-status
+  evidence contradictory between wikis (Q39). Owner decisions recorded
+  in ADR-0010: Nura endgame; CVE runway held as insurance; Q5 separate;
+  flash approved conditional on the R0-R4 ladder (backup mandatory).
+  Roadmap rewritten to P1/P2/P3 gates; M11 recorded (community-solved
+  blindspot); L2 graft retained as fallback, dormant.
 
 - **2026-12-04 (session 18): rung 1 blocked — Samba stack wedged on the live
   device (smbd+nmbd not servicing any connection; pre-existing, not caused by

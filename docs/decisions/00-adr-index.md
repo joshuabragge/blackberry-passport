@@ -15,6 +15,8 @@ updated in place.
 | 0006 | A1 mechanism left open; native display server for L2 | Accepted |
 | 0007 | Payload-stage work against the device Samba service | Declined (2026-12-03, Amendment 1 — premise eliminated by note-15 patched verdict) |
 | 0008 | Governance controls: termination rules, CI doc-lint, tooling mandate | Proposed |
+| 0009 | Payload-stage work against CVE-2012-0870 on the device smbd | Accepted (2026-12-04); rungs 0-1 executed; rung 2 PARKED (2026-12-04, ADR-0010 insurance rule) |
+| 0010 | Nura endgame pivot: provisioned root, then community-port bring-up | Accepted (2026-12-04, owner approval) |
 
 ## ADR-0001: Software-only constraint
 
@@ -187,3 +189,18 @@ constant-offset recursion trigger (CRASH-ATOM boundary, owner go/no-go +
 fresh snapshot + respawn facts FIRST); 3 post-crash evaluation then PARK.
 No payload rung may run before the owner gate; Q35 closed positive
 feeding this proposal.
+
+
+## ADR-0010: Nura endgame pivot (ACCEPTED)
+
+Date: 2026-12-04. File: `adr-0010-nura-endgame.md`. Owner-approved via the
+2026-12-04 four-question decision session (Nura endgame; CVE runway held as
+insurance; Q5 separate; flash approved conditional on full backup).
+Supersedes ADR-0002's victory condition (L2 graft retained as the FALLBACK
+track); parks ADR-0009 rung 2 as owner-gated insurance; binds ADR-0001
+(software-only) and ADR-0005 (single-device rule) to every rung.
+Establishes the P1 provisioning ladder (R0 flavour/ground-truth -> R1
+backup -> R2 dry run -> R3 owner go/no-go -> R4 flash+verify), the P2
+read-only boot-surface recon phase (WI0/Q38/Q39/Q5/A16), and the P3 Nura
+bring-up + long-term-maintenance victory condition. New standing rule from
+miss M11: every phase gate begins with a community-state check.

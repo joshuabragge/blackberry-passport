@@ -1,13 +1,34 @@
 # Roadmap
 
-Sequencing per ADR-0005 (L2 critical path first, L3 probes deferred) and
-ADR-0006 (A1 mechanism chosen from data; native display server is the L2
-critical path). Avenue definitions: `docs/avenues/00-index.md`.
+REVISED 2026-12-04 (ADR-0010): the endgame is now **Nura
+(postmarketOS-family Linux) booting on this Passport, software-only, and
+maintained long-term**. The former main line (A1 graft toward L2,
+ADR-0006) becomes the FALLBACK track, intact but dormant. Sequencing per
+ADR-0010; single-device safeguards per ADR-0005 remain binding. Avenue
+definitions: `docs/avenues/00-index.md`.
 
-The earlier plan (Sprint 0 with EDL/downgrade/SD probes, Sprint 1 "first ten
-syscalls") is withdrawn; see the 2026-11-28 journal entry for the review.
+Superseded plan history: Sprint 0 with EDL/downgrade/SD probes (withdrawn
+2026-11-28, see journal); the A1/L2-first sequencing of ADR-0005
+(superseded in turn by ADR-0010's victory condition; the original text is
+preserved in the ADR bodies).
 
-## Gate G1: code execution on device (CURRENT BLOCKING GATE)
+## The three gates (ADR-0010)
+
+- **P1 gate (G1b via provisioning):** true root on the device, obtained by
+  the controlled flash ladder R0-R4. R0 (Q40 flavour decision) and R1
+  (backup) are host-side/read-only and start immediately.
+- **P2 gate (boot path):** a VERIFIED software-only path to write/boot a
+  Nura-family kernel on this unit (Q38), with the wolverine port's real
+  state known (Q39). Negative answer at this gate invokes the fallback
+  track; it does not sink the project.
+- **P3 gate (bring-up):** the wolverine port building and booting from
+  our own pmbootstrap tree, with the long-term maintenance role begun.
+
+The former G1a (devuser exec) remains MET and is the only sanctioned
+device channel until R4 completes. G1b via exploitation is PARKED
+(ADR-0009 insurance rule).
+
+## Legacy Gate G1 status (superseded by the P-gates, retained for record)
 
 REVISED (2026-11-29 session 6) into two criteria:
 
@@ -49,9 +70,73 @@ once L1 performance is measured:
 - [ ] One hour of light use costs no more battery than a comparable native
       BB10 app workload (measure the baseline first).
 
-## Phase 0: ground truth (about 2 weeks; read-only)
+## P1: provisioned root via controlled flash (ACTIVE — ADR-0010 ladder)
 
-Exit criterion: enough measured data to write the A1 mechanism ADR.
+Host-side and read-only until R3 inclusive. Artifacts (patches, built
+images, backups) stay OUT of the repo (`downloads/` convention).
+
+1. [ ] **R0 — flavour and ground truth (Q40):** inventory obtainable
+       10.3.3.3216 flavours (retail vs DEV-signed); decide against the
+       connection-channel matrix (research/connection-channel-matrix.md)
+       — provisioning is the replacement for the channels a retail flash
+       would destroy. Confirm current image state (Q24 evidence refresh).
+       Also: community-state check (ADR-0010 standing rule) — bb10.root.sx
+       Autoroot v4 `batch` mode, root_v3.sh on macOS.
+2. [ ] **R1 — backup (Q23 open part):** irreplaceable-data backup via a
+       read-only channel (mass-storage copy if the mount can be revived,
+       else root-SFTP after R4 at the cost of sequencing risk — note
+       the tension in the journal); re-verify the BootROM-rescue recovery
+       path end-to-end on the current state.
+3. [ ] **R2 — dry run:** unpack → patch → repack the chosen 3216 image
+       host-side, byte-offset verified (reuse the Q37/session-17 carve
+       pipeline; `autorun::1` → `autorun::0` plus the root/SSH patch set
+       per `tools/autoroot_v4/patch.txt`); record all diffs. Veto: any
+       hash divergence.
+4. [ ] **R3 — owner go/no-go:** not delegable. Presented with: chosen
+       flavour + rationale, backup attestation, dry-run diffs, recovery
+       plan, and what channels the flash is expected to destroy/keep.
+5. [ ] **R4 — flash + verify:** flash; verify true root (outside devworker
+       space), firstlaunch bypass, surviving channels; record a
+       pre/post channel matrix. Any anomaly → stop, journal, ADR before
+       continuing.
+
+## P2: boot-surface recon (read-only; runs in parallel with P1 host work)
+
+Exit criterion: the P2 gate decision (software-only Nura path exists?).
+
+1. [ ] **WI0 — wolverine state-of-the-port dossier (Q39):** wiki
+       histories (Nura "All devices" row vs pmOS page), pmaports/git
+       search for the wolverine device package, contributor status
+       (Wilcomder, BotchedRPR), Discord, kernel branch. Companion
+       running notepad per convention.
+2. [ ] **Q38 write-path determination:** from provisioned root (post-P1),
+       complete the Q13 raw-eMMC/boot-chain survey; determine whether
+       retail/wolverine hardware accepts a software-only boot-image
+       write, or whether "bootloader unlocked" presumes chip access.
+3. [ ] **Q5 (separate item, feeds P2):** record the Android-conversion
+       community's answers on signing roots and the eMMC-swap question
+       under Q5; A16 certificate comparison continues unchanged.
+4. [ ] P2 gate decision recorded in an ADR (even if negative — the
+       fallback-track invocation is a decision, not a drift).
+
+## P3: Nura bring-up and long-term maintenance (starts at the P2 gate)
+
+1. [ ] pmbootstrap environment on the Mac mini; build for
+       `blackberry-wolverine`; first boot with observable output
+       (serial/network path identified in P2).
+2. [ ] Feature matrix vs the Nura device columns (USB net, touch, screen,
+       wifi, XWayland); pick up unfinished items (Q30 keyboard RE).
+3. [ ] Contributor relationships and merge-back (our fixes upstream);
+       pursue Community-status promotion criteria.
+4. [ ] Long-term maintenance cadence: port builds against current
+       pmaports; Q12 toolchain (BB10 NDK / QNX SDP for rescue builds).
+
+## Legacy Phase 0 residue (still open, folded into P1/P2 where relevant)
+
+Exit criterion of the ORIGINAL Phase 0 (enough data for the A1 mechanism
+ADR) is superseded; its open steps remain valuable inside the new phases:
+Q12 toolchain hunt (P3 step 4), Q13 raw-eMMC survey (P2 step 2), Q16
+inventory confirmation (P1 R0), L1 mechanism (fallback track only).
 
 1. [ ] Device inventory (Q16): count, hardware variant (SQW100-1/-3/-4),
        firmware build, which unit is the sacrificial lab device.
