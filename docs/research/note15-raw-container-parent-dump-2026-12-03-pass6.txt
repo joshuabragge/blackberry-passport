@@ -1,15 +1,24 @@
-# Pass 6 raw capture: container-parent function region (inlined WKS_USER_ENUM_UNION)
-# Region 0x2b4d80-0x2b4eb2, disassembled via r2. Key facts:
-# - bl 0x2c7c70 (union dispatch trampoline 1) @ 0x2b4dec
-# - bl 0x2c7d54 (union dispatch trampoline 2) @ 0x2b4e04
-# - bl 0x2ccda4 (USER_INFO_0 element pull) @ 0x2b4e76
-# - bl 0x2cce94 (USER_INFO_1 element pull) @ 0x2b4eaa
-# - Site spacing ~0x34 bytes = source structure of ndr_pull_WKS_USER_ENUM_UNION
-#   (case 0: pull user0; case 1: pull user1) INLINED into unnamed parent fn
-# - Same pairing shape repeats at: 0x2b5eaa/0x2b5ee6, 0x2b6156/0x2b6192,
-#   0x2b750e/0x2b754a, 0x2b91e2/0x2b9216 (other inlined union parents)
-# - Function identified by SYMBOL ARITHMETIC: grouping element-pull callsites
-#   by enclosing dynsym function; unnamed static-cluster parent in gap
-#   0x26cdd5..0x2b8730.
-# REMAINING: loop-tail decode of the counted loops between element-pull calls
-# (span ~0x2b4eb2 onward) vs committed GT signatures = the VERDICT.
+# Pass 6 raw capture: container-parent region 0x2b4d80-0x2b4f38 DISASSEMBLED IN FULL
+#
+# STRUCTURAL VERDICT on this candidate (0x2b4d9a parent function):
+# This function is the WKS_USER_ENUM_UNION *switch-body* variant
+# (trampolines 0x2c7c70/0x2c7d54 = switch arms; 0x2ccda4/0x2cce94 =
+# case-0/case-1 element pulls; single call per case, no loop backedges
+# within this function - confirmed no backward branches in 0x2b4d80..0x2b4efc).
+#
+# CONSEQUENCE: the counted container loops (the CVE-2012-1182 vulnerable
+# loops) do NOT live in the 0x2b4d9a parent. The two element-pull callsites
+# here are ONE-SHOT (per-case), matching the union switch, NOT the two-pass
+# SCALARS/BUFFERS container loop structure (which would call the element
+# pull TWICE inside counted loops).
+#
+# REVISED LOCATION THEORY (pass 6 exit state): the container pulls must be
+# among the sibling unnamed functions in the static cluster 0x26cdd5..0x2b8730.
+# Primary candidate: the function containing the 0x2b91e2/0x2b9216 pair (same
+# shape, ~0x34 spacing) - its backedge structure has not been dumped yet.
+# Secondary: 0x2b6b74's un-named neighbors.
+#
+# METHOD THAT NAILED THE REGION: symbol-arithmetic grouping of element-pull
+# callsites (committed pass 6) remains valid; the final step is a raw branch
+# scan of each candidate function to find backward-branch loops before any
+# deeper reading.
