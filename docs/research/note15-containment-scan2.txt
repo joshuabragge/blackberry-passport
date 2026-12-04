@@ -1,0 +1,5 @@
+narrow backedges: 91144, wide backedges: 2955, total: 3871
+
+== element-pull callsites inside backward-branch loop spans ==
+
+callsites inside loops: 0 of 32

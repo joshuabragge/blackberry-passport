@@ -1,0 +1,18 @@
+# Pass 6 CP3: CONTAINER COUNTED LOOPS LOCATED (strongest candidate yet)
+
+Function 0x2b5964 (unnamed, static cluster; calls elem0-pull x3 + elem1-pull x3)
+contains FIVE backward branches — THREE structural groups:
+  - TWIN loops: 0x2b64f6->0x2b64c0 and 0x2b6536->0x2b6500 (span 54 each)
+  - TWIN loops: 0x2b67bc->0x2b677a and 0x2b6808->0x2b67c6 (span 66 each)
+  - Single: 0x2b69e0->0x2b6990 (span 80)
+All condition code 8 (HI, unsigned>) = counted-loop bound compares.
+
+TWIN + counted + multi-element-call parent = the SCALARS/BUFFERS two-pass
+container-pull structure. The ~54-byte spans match a tight element-loop body
+(load ptr; call element pull; check status; increment; compare; branch).
+
+VERDICT STEP (next command, single dump): loop TAIL at 0x2b64f6 and 0x2b6536
+and 0x2b67bc/0x2b6808 — read the bound operand:
+  - flat [container+off] field load then cmp+blo = VULNERABLE (entries_read)
+  - bl <ndr_get_array_size-chain> (call-heavy token walk) then cmp+blo = PATCHED
+Ground-truth tails committed (note15-gt-*-disasm files).

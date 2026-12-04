@@ -1,0 +1,1339 @@
+            ; CALL XREF from fcn.001268f0 @ +0x55e(x)
+/ 2776: sym.ndr_pull_wkssvc_NetWkstaEnumUsers (int32_t arg1, int32_t arg2, void *arg3);
+| `- args(r0, r1, r2) vars(16:sp[0x14..0x50])
+|           0x002b9c48      b0b5           push {r4, r5, r7, lr}
+|           0x002b9c4a      90b0           sub sp, 0x40
+|           0x002b9c4c      02af           add r7, sp, 8
+|           0x002b9c4e      f860           str r0, [var_ch]            ; arg1
+|           0x002b9c50      b960           str r1, [var_8h_2]          ; arg2
+|           0x002b9c52      7a60           str r2, [s]                 ; arg3
+|           0x002b9c54      dff8344a       ldr.w r4, [0x002ba68c]      ; [0x2ba68c:4]=0xc33a4
+|           0x002b9c58      7c44           add r4, pc                  ; 0x37d000
+|                                                                      ; global.0x37d000
+|                                                                      [22] -rw- section size 1904 named .got
+|           0x002b9c5a      dff8343a       ldr.w r3, [0x002ba690]      ; [0x2ba690:4]=0x540
+|           0x002b9c5e      e358           ldr r3, [r4, r3]            ; 0x37d540
+|                                                                      ; reloc.__stack_chk_guard
+|           0x002b9c60      1b68           ldr r3, [r3]
+|           0x002b9c62      7b63           str r3, [var_34h]
+|           0x002b9c64      bb68           ldr r3, [var_8h_2]
+|           0x002b9c66      03f00103       and r3, r3, 1
+|           0x002b9c6a      dbb2           uxtb r3, r3
+|           0x002b9c6c      002b           cmp r3, 0
+|       ,=< 0x002b9c6e      00f0f682       beq.w 0x2ba25e
+|       |   0x002b9c72      7b68           ldr r3, [s]
+|       |   0x002b9c74      03f11403       add.w r3, r3, 0x14
+|       |   0x002b9c78      1a46           mov r2, r3
+|       |   0x002b9c7a      4ff01403       mov.w r3, 0x14
+|       |   0x002b9c7e      1046           mov r0, r2                  ; void *s
+|       |   0x002b9c80      4ff00001       mov.w r1, 0                 ; int c
+|       |   0x002b9c84      1a46           mov r2, r3                  ; size_t n
+|       |   0x002b9c86      54f586ea       blx sym.imp.memset          ; void *memset(void *s, int c, size_t n)
+|       |   0x002b9c8a      07f11003       add.w r3, r7, 0x10
+|       |   0x002b9c8e      f868           ldr r0, [var_ch]            ; int32_t arg1
+|       |   0x002b9c90      1946           mov r1, r3                  ; int32_t arg2
+|       |   0x002b9c92      09f00fff       bl fcn.002c3ab4
+|       |   0x002b9c96      0346           mov r3, r0
+|       |   0x002b9c98      fb61           str r3, [var_clob_1ch]
+|       |   0x002b9c9a      fb69           ldr r3, [var_clob_1ch]
+|       |   0x002b9c9c      002b           cmp r3, 0
+|      ,==< 0x002b9c9e      02d0           beq 0x2b9ca6
+|      ||   0x002b9ca0      fb69           ldr r3, [var_clob_1ch]
+|     ,===< 0x002b9ca2      00f0e8bd       b.w 0x2ba876
+|     |||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9c9e(x)
+|     |`--> 0x002b9ca6      3b69           ldr r3, [var_10h]
+|     | |   0x002b9ca8      002b           cmp r3, 0
+|     |,==< 0x002b9caa      47d0           beq 0x2b9d3c
+|     |||   ; DATA XREF from fcn.000315b8 @ 0x316de(r)
+|     |||   0x002b9cac      fb68           ldr r3, [var_ch]
+|     |||   0x002b9cae      9b6a           ldr r3, [r3, 0x28]
+|     |||   0x002b9cb0      002b           cmp r3, 0
+|    ,====< 0x002b9cb2      1ed1           bne 0x2b9cf2
+|    ||||   0x002b9cb4      f868           ldr r0, [var_ch]            ; int32_t arg1
+|    ||||   0x002b9cb6      4ff00001       mov.w r1, 0                 ; int32_t arg2
+|    ||||   0x002b9cba      dff8d839       ldr.w r3, [0x002ba694]      ; [0x2ba694:4]=0xb0926
+|    ||||   0x002b9cbe      7b44           add r3, pc                  ; 0x36a5e8 ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2450"
+|    ||||   0x002b9cc0      1a46           mov r2, r3                  ; char *arg3
+|    ||||   0x002b9cc2      51f713fd       bl fcn.0020b6ec
+|    ||||   0x002b9cc6      0246           mov r2, r0
+|    ||||   0x002b9cc8      fb68           ldr r3, [var_ch]
+|    ||||   ; DATA XREF from fcn.00031b2c @ 0x31b94(r)
+|    ||||   0x002b9cca      9a62           str r2, [r3, 0x28]
+|    ||||   0x002b9ccc      fb68           ldr r3, [var_ch]
+|    ||||   0x002b9cce      9b6a           ldr r3, [r3, 0x28]
+|    ||||   0x002b9cd0      002b           cmp r3, 0
+|   ,=====< 0x002b9cd2      0ed1           bne 0x2b9cf2
+|   |||||   0x002b9cd4      f868           ldr r0, [var_ch]            ; int32_t arg1
+|   |||||   0x002b9cd6      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+|   |||||   0x002b9cda      dff8bc39       ldr.w r3, [0x002ba698]      ; [0x2ba698:4]=0xab4c6
+|   |||||   0x002b9cde      7b44           add r3, pc
+|   |||||   0x002b9ce0      1a46           mov r2, r3
+|   |||||   0x002b9ce2      dff8b839       ldr.w r3, [0x002ba69c]      ; [0x2ba69c:4]=0xb0976
+|   |||||   0x002b9ce6      7b44           add r3, pc                  ; 0x36a660 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2450"
+|   |||||   0x002b9ce8      0df040fc       bl fcn.002c756c
+|   |||||   0x002b9cec      0346           mov r3, r0
+|  ,======< 0x002b9cee      00f0c2bd       b.w 0x2ba876
+|  ||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9cb2(x), 0x2b9cd2(x)
+|  |``----> 0x002b9cf2      fb68           ldr r3, [var_ch]
+|  |  |||   0x002b9cf4      9b6a           ldr r3, [r3, 0x28]
+|  |  |||   ; DATA XREF from fcn.00031b2c @ 0x31bbc(r)
+|  |  |||   0x002b9cf6      1846           mov r0, r3                  ; int32_t arg1
+|  |  |||   0x002b9cf8      4ff00101       mov.w r1, 1                 ; int32_t arg2
+|  |  |||   0x002b9cfc      dff8a039       ldr.w r3, [0x002ba6a0]      ; [0x2ba6a0:4]=0xb095c
+|  |  |||   0x002b9d00      7b44           add r3, pc                  ; 0x36a660 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2450"
+|  |  |||   0x002b9d02      1a46           mov r2, r3                  ; char *arg3
+|  |  |||   0x002b9d04      51f7f2fc       bl fcn.0020b6ec
+|  |  |||   0x002b9d08      0246           mov r2, r0
+|  |  |||   0x002b9d0a      7b68           ldr r3, [s]
+|  |  |||   0x002b9d0c      1a60           str r2, [r3]
+|  |  |||   0x002b9d0e      7b68           ldr r3, [s]
+|  |  |||   0x002b9d10      1b68           ldr r3, [r3]
+|  |  |||   0x002b9d12      002b           cmp r3, 0
+|  | ,====< 0x002b9d14      16d1           bne 0x2b9d44
+|  | ||||   0x002b9d16      dff88c39       ldr.w r3, [0x002ba6a4]      ; [0x2ba6a4:4]=0xb0942
+|  | ||||   0x002b9d1a      7b44           add r3, pc                  ; 0x36a660 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2450"
+|  | ||||   0x002b9d1c      0093           str r3, [sp]
+|  | ||||   0x002b9d1e      f868           ldr r0, [var_ch]            ; int32_t arg1
+|  | ||||   0x002b9d20      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+|  | ||||   0x002b9d24      dff88039       ldr.w r3, [0x002ba6a8]      ; [0x2ba6a8:4]=0xab510
+|  | ||||   0x002b9d28      7b44           add r3, pc
+|  | ||||   0x002b9d2a      1a46           mov r2, r3
+|  | ||||   0x002b9d2c      dff87c39       ldr.w r3, [0x002ba6ac]      ; [0x2ba6ac:4]=0xafcb8
+|  | ||||   0x002b9d30      7b44           add r3, pc                  ; 0x3699ec ; "r->in.server_name"
+|  | ||||   0x002b9d32      0df01bfc       bl fcn.002c756c
+|  | ||||   0x002b9d36      0346           mov r3, r0
+|  |,=====< 0x002b9d38      00f09dbd       b.w 0x2ba876
+|  ||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9caa(x)
+|  ||||`--> 0x002b9d3c      7b68           ldr r3, [s]
+|  |||| |   0x002b9d3e      4ff00002       mov.w r2, 0
+|  |||| |   0x002b9d42      1a60           str r2, [r3]
+|  |||| |   ; DATA XREF from fcn.000315b8 @ 0x31646(r)
+|  |||| |   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d14(x)
+|  ||`----> 0x002b9d44      7b68           ldr r3, [s]
+|  || | |   0x002b9d46      1b68           ldr r3, [r3]
+|  || | |   0x002b9d48      002b           cmp r3, 0
+|  || |,==< 0x002b9d4a      00f0a080       beq.w 0x2b9e8e
+|  || |||   0x002b9d4e      fb68           ldr r3, [var_ch]
+|  || |||   0x002b9d50      9b6a           ldr r3, [r3, 0x28]
+|  || |||   0x002b9d52      3b62           str r3, [var_20h]
+|  || |||   0x002b9d54      7b68           ldr r3, [s]
+|  || |||   0x002b9d56      1b68           ldr r3, [r3]
+|  || |||   0x002b9d58      002b           cmp r3, 0
+|  ||,====< 0x002b9d5a      0ed1           bne 0x2b9d7a
+|  ||||||   0x002b9d5c      f868           ldr r0, [var_ch]            ; int32_t arg1
+|  ||||||   0x002b9d5e      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+|  ||||||   0x002b9d62      dff84c39       ldr.w r3, [0x002ba6b0]      ; [0x2ba6b0:4]=0xab5e6
+|  ||||||   0x002b9d66      7b44           add r3, pc
+|  ||||||   0x002b9d68      1a46           mov r2, r3
+|  ||||||   0x002b9d6a      dff84839       ldr.w r3, [0x002ba6b4]      ; [0x2ba6b4:4]=0xb095a
+|  ||||||   0x002b9d6e      7b44           add r3, pc                  ; 0x36a6cc ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2456"
+|  ||||||   0x002b9d70      0df0fcfb       bl fcn.002c756c
+|  ||||||   0x002b9d74      0346           mov r3, r0
+| ,=======< 0x002b9d76      00f07ebd       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d5a(x)
+| |||`----> 0x002b9d7a      7b68           ldr r3, [s]
+| ||| |||   0x002b9d7c      1a68           ldr r2, [r3]
+| ||| |||   0x002b9d7e      fb68           ldr r3, [var_ch]
+| ||| |||   0x002b9d80      9a62           str r2, [r3, 0x28]
+| ||| |||   0x002b9d82      7b68           ldr r3, [s]
+| ||| |||   0x002b9d84      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| |||   0x002b9d86      1946           mov r1, r3                  ; int32_t arg2
+| ||| |||   0x002b9d88      0df072ff       bl fcn.002c7c70
+| ||| |||   0x002b9d8c      0346           mov r3, r0
+| ||| |||   0x002b9d8e      fb61           str r3, [var_clob_1ch]
+| ||| |||   0x002b9d90      fb69           ldr r3, [var_clob_1ch]
+| ||| |||   0x002b9d92      002b           cmp r3, 0
+| |||,====< 0x002b9d94      02d0           beq 0x2b9d9c
+| |||||||   0x002b9d96      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002b9d98      00f06dbd       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d94(x)
+| |||`----> 0x002b9d9c      7b68           ldr r3, [s]
+| ||| |||   0x002b9d9e      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| |||   0x002b9da0      1946           mov r1, r3                  ; int32_t arg2
+| ||| |||   0x002b9da2      0df0d7ff       bl fcn.002c7d54
+| ||| |||   0x002b9da6      0346           mov r3, r0
+| ||| |||   0x002b9da8      fb61           str r3, [var_clob_1ch]
+| ||| |||   0x002b9daa      fb69           ldr r3, [var_clob_1ch]
+| ||| |||   0x002b9dac      002b           cmp r3, 0
+| |||,====< 0x002b9dae      02d0           beq 0x2b9db6
+| |||||||   0x002b9db0      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002b9db2      00f060bd       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9dae(x)
+| |||`----> 0x002b9db6      7b68           ldr r3, [s]
+| ||| |||   0x002b9db8      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| |||   0x002b9dba      1946           mov r1, r3                  ; int32_t arg2
+| ||| |||   0x002b9dbc      0ef01ef8       bl fcn.002c7dfc
+| ||| |||   0x002b9dc0      0546           mov r5, r0
+| ||| |||   0x002b9dc2      7b68           ldr r3, [s]
+| ||| |||   0x002b9dc4      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| |||   0x002b9dc6      1946           mov r1, r3                  ; int32_t arg2
+| ||| |||   0x002b9dc8      0df088ff       bl fcn.002c7cdc
+| ||| |||   0x002b9dcc      0346           mov r3, r0
+| ||| |||   0x002b9dce      9d42           cmp r5, r3
+| |||,====< 0x002b9dd0      19d9           bls 0x2b9e06
+| |||||||   0x002b9dd2      7b68           ldr r3, [s]
+| |||||||   0x002b9dd4      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9dd6      1946           mov r1, r3                  ; int32_t arg2
+| |||||||   0x002b9dd8      0df080ff       bl fcn.002c7cdc
+| |||||||   0x002b9ddc      0546           mov r5, r0
+| |||||||   0x002b9dde      7b68           ldr r3, [s]
+| |||||||   0x002b9de0      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9de2      1946           mov r1, r3                  ; int32_t arg2
+| |||||||   0x002b9de4      0ef00af8       bl fcn.002c7dfc
+| |||||||   0x002b9de8      0346           mov r3, r0
+| |||||||   0x002b9dea      0093           str r3, [sp]
+| |||||||   0x002b9dec      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9dee      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002b9df2      dff8c438       ldr.w r3, [0x002ba6b8]      ; [0x2ba6b8:4]=0xab5de
+| |||||||   0x002b9df6      7b44           add r3, pc                  ; 0x3653d8 ; "Bad array size %u should exceed array length %u"
+| |||||||   0x002b9df8      1a46           mov r2, r3
+| |||||||   0x002b9dfa      2b46           mov r3, r5
+| |||||||   0x002b9dfc      0df0b6fb       bl fcn.002c756c
+| |||||||   0x002b9e00      0346           mov r3, r0
+| ========< 0x002b9e02      00f038bd       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9dd0(x)
+| |||`----> 0x002b9e06      7b68           ldr r3, [s]
+| ||| |||   0x002b9e08      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| |||   0x002b9e0a      1946           mov r1, r3                  ; int32_t arg2
+| ||| |||   0x002b9e0c      0df0f6ff       bl fcn.002c7dfc
+| ||| |||   0x002b9e10      0346           mov r3, r0
+| ||| |||   0x002b9e12      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| |||   0x002b9e14      1946           mov r1, r3                  ; int32_t arg2
+| ||| |||   0x002b9e16      4ff00202       mov.w r2, 2                 ; int32_t arg3
+| ||| |||   0x002b9e1a      12f0c3ff       bl fcn.002ccda4
+| ||| |||   0x002b9e1e      0346           mov r3, r0
+| ||| |||   0x002b9e20      fb61           str r3, [var_clob_1ch]
+| ||| |||   0x002b9e22      fb69           ldr r3, [var_clob_1ch]
+| ||| |||   0x002b9e24      002b           cmp r3, 0
+| |||,====< 0x002b9e26      02d0           beq 0x2b9e2e
+| |||||||   0x002b9e28      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002b9e2a      00f024bd       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9e26(x)
+| |||`----> 0x002b9e2e      7d68           ldr r5, [s]
+| ||| |||   0x002b9e30      7b68           ldr r3, [s]
+| ||| |||   0x002b9e32      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| |||   0x002b9e34      1946           mov r1, r3                  ; int32_t arg2
+| ||| |||   0x002b9e36      0df0e1ff       bl fcn.002c7dfc
+| ||| |||   0x002b9e3a      0346           mov r3, r0                  ; int32_t arg4
+| ||| |||   0x002b9e3c      4ff00202       mov.w r2, 2
+| ||| |||   0x002b9e40      0092           str r2, [sp]
+| ||| |||   ; DATA XREF from fcn.00031458 @ 0x31548(r)
+| ||| |||   0x002b9e42      4ff00002       mov.w r2, 0
+| ||| |||   0x002b9e46      0192           str r2, [var_4h]
+| ||| |||   0x002b9e48      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| |||   0x002b9e4a      4ff00101       mov.w r1, 1                 ; int32_t arg2
+| ||| |||   ; DATA XREF from fcn.000318cc @ 0x31960(r)
+| ||| |||   0x002b9e4e      2a46           mov r2, r5                  ; int32_t arg3
+| ||| |||   0x002b9e50      13f020f8       bl fcn.002cce94
+| ||| |||   0x002b9e54      0346           mov r3, r0
+| ||| |||   0x002b9e56      fb61           str r3, [var_clob_1ch]
+| ||| |||   0x002b9e58      fb69           ldr r3, [var_clob_1ch]
+| ||| |||   0x002b9e5a      002b           cmp r3, 0
+| |||,====< 0x002b9e5c      02d0           beq 0x2b9e64
+| |||||||   0x002b9e5e      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002b9e60      00f009bd       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9e5c(x)
+| |||`----> 0x002b9e64      3b6a           ldr r3, [var_20h]
+| ||| |||   0x002b9e66      002b           cmp r3, 0
+| |||,====< 0x002b9e68      0ed1           bne 0x2b9e88
+| |||||||   0x002b9e6a      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9e6c      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002b9e70      dff84838       ldr.w r3, [0x002ba6bc]      ; [0x2ba6bc:4]=0xab4d8
+| |||||||   0x002b9e74      7b44           add r3, pc
+| |||||||   0x002b9e76      1a46           mov r2, r3
+| |||||||   0x002b9e78      dff84438       ldr.w r3, [0x002ba6c0]      ; [0x2ba6c0:4]=0xb08b8
+| |||||||   0x002b9e7c      7b44           add r3, pc                  ; 0x36a738 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2464"
+| |||||||   0x002b9e7e      0df075fb       bl fcn.002c756c
+| |||||||   0x002b9e82      0346           mov r3, r0
+| ========< 0x002b9e84      00f0f7bc       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9e68(x)
+| |||`----> 0x002b9e88      fb68           ldr r3, [var_ch]
+| ||| |||   0x002b9e8a      3a6a           ldr r2, [var_20h]
+| ||| |||   0x002b9e8c      9a62           str r2, [r3, 0x28]
+| ||| |||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d4a(x)
+| ||| |`--> 0x002b9e8e      7b68           ldr r3, [s]
+| ||| | |   0x002b9e90      03f10403       add.w r3, r3, 4
+| ||| | |   0x002b9e94      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||| | |   0x002b9e96      4ff00101       mov.w r1, 1                 ; int32_t arg2
+| ||| | |   0x002b9e9a      1a46           mov r2, r3                  ; int32_t arg3
+| ||| | |   0x002b9e9c      09f0befc       bl fcn.002c381c
+| ||| | |   0x002b9ea0      0346           mov r3, r0
+| ||| | |   0x002b9ea2      fb61           str r3, [var_clob_1ch]
+| ||| | |   0x002b9ea4      fb69           ldr r3, [var_clob_1ch]
+| ||| | |   0x002b9ea6      002b           cmp r3, 0
+| ||| |,==< 0x002b9ea8      02d0           beq 0x2b9eb0
+| ||| |||   0x002b9eaa      fb69           ldr r3, [var_clob_1ch]
+| |||,====< 0x002b9eac      00f0e3bc       b.w 0x2ba876
+| |||||||   ; DATA XREF from fcn.00031458 @ 0x314da(r)
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9ea8(x)
+| |||||`--> 0x002b9eb0      fb68           ldr r3, [var_ch]
+| ||||| |   ; DATA XREF from fcn.000318cc @ 0x31930(r)
+| ||||| |   0x002b9eb2      1b68           ldr r3, [r3]
+| ||||| |   0x002b9eb4      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002b9eb8      002b           cmp r3, 0
+| |||||,==< 0x002b9eba      47d0           beq 0x2b9f4c
+| |||||||   0x002b9ebc      fb68           ldr r3, [var_ch]
+| |||||||   0x002b9ebe      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002b9ec0      002b           cmp r3, 0
+| ========< 0x002b9ec2      1ed1           bne 0x2b9f02
+| |||||||   0x002b9ec4      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9ec6      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002b9eca      dff8f837       ldr.w r3, [0x002ba6c4]      ; [0x2ba6c4:4]=0xb08d2
+| |||||||   0x002b9ece      7b44           add r3, pc                  ; 0x36a7a4 ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2468"
+| |||||||   ; DATA XREF from fcn.00031458 @ 0x314ba(r)
+| |||||||   0x002b9ed0      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002b9ed2      51f70bfc       bl fcn.0020b6ec
+| |||||||   0x002b9ed6      0246           mov r2, r0
+| |||||||   0x002b9ed8      fb68           ldr r3, [var_ch]
+| |||||||   0x002b9eda      9a62           str r2, [r3, 0x28]
+| |||||||   0x002b9edc      fb68           ldr r3, [var_ch]
+| |||||||   0x002b9ede      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002b9ee0      002b           cmp r3, 0
+| ========< 0x002b9ee2      0ed1           bne 0x2b9f02
+| |||||||   0x002b9ee4      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9ee6      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002b9eea      dff8dc37       ldr.w r3, [0x002ba6c8]      ; [0x2ba6c8:4]=0xab2b6
+| |||||||   0x002b9eee      7b44           add r3, pc
+| |||||||   0x002b9ef0      1a46           mov r2, r3
+| |||||||   0x002b9ef2      dff8d837       ldr.w r3, [0x002ba6cc]      ; [0x2ba6cc:4]=0xb0922
+| |||||||   0x002b9ef6      7b44           add r3, pc                  ; 0x36a81c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2468"
+| |||||||   0x002b9ef8      0df038fb       bl fcn.002c756c
+| |||||||   0x002b9efc      0346           mov r3, r0
+| ========< 0x002b9efe      00f0babc       b.w 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9ec2(x), 0x2b9ee2(x)
+| --------> 0x002b9f02      fb68           ldr r3, [var_ch]
+| |||||||   0x002b9f04      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002b9f06      1846           mov r0, r3                  ; int32_t arg1
+| |||||||   0x002b9f08      4ff00401       mov.w r1, 4                 ; int32_t arg2
+| |||||||   0x002b9f0c      dff8c037       ldr.w r3, [0x002ba6d0]      ; [0x2ba6d0:4]=0xb0908
+| |||||||   0x002b9f10      7b44           add r3, pc                  ; 0x36a81c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2468"
+| |||||||   0x002b9f12      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002b9f14      51f7eafb       bl fcn.0020b6ec
+| |||||||   0x002b9f18      0246           mov r2, r0
+| |||||||   0x002b9f1a      7b68           ldr r3, [s]
+| |||||||   0x002b9f1c      9a60           str r2, [r3, 8]
+| |||||||   0x002b9f1e      7b68           ldr r3, [s]
+| |||||||   0x002b9f20      9b68           ldr r3, [r3, 8]
+| |||||||   0x002b9f22      002b           cmp r3, 0
+| ========< 0x002b9f24      12d1           bne 0x2b9f4c
+| |||||||   0x002b9f26      dff8ac37       ldr.w r3, [0x002ba6d4]      ; [0x2ba6d4:4]=0xb08ee
+| |||||||   0x002b9f2a      7b44           add r3, pc                  ; 0x36a81c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2468"
+| |||||||   0x002b9f2c      0093           str r3, [sp]
+| |||||||   0x002b9f2e      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9f30      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002b9f34      dff8a037       ldr.w r3, [0x002ba6d8]      ; [0x2ba6d8:4]=0xab300
+| |||||||   0x002b9f38      7b44           add r3, pc
+| |||||||   0x002b9f3a      1a46           mov r2, r3
+| |||||||   0x002b9f3c      dff89c37       ldr.w r3, [0x002ba6dc]      ; [0x2ba6dc:4]=0xb0944
+| |||||||   0x002b9f40      7b44           add r3, pc                  ; 0x36a888 ; "r->in.users"
+| |||||||   0x002b9f42      0df013fb       bl fcn.002c756c
+| |||||||   0x002b9f46      0346           mov r3, r0
+| ========< 0x002b9f48      00f095bc       b.w 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9eba(x), 0x2b9f24(x)
+| -----`--> 0x002b9f4c      fb68           ldr r3, [var_ch]
+| ||||| |   0x002b9f4e      9b6a           ldr r3, [r3, 0x28]
+| ||||| |   0x002b9f50      7b62           str r3, [var_24h]
+| ||||| |   0x002b9f52      fb68           ldr r3, [var_ch]
+| ||||| |   0x002b9f54      1b68           ldr r3, [r3]
+| ||||| |   0x002b9f56      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002b9f5a      002b           cmp r3, 0
+| |||||,==< 0x002b9f5c      16d0           beq 0x2b9f8c
+| |||||||   0x002b9f5e      7b68           ldr r3, [s]
+| |||||||   0x002b9f60      9b68           ldr r3, [r3, 8]
+| |||||||   0x002b9f62      002b           cmp r3, 0
+| ========< 0x002b9f64      0ed1           bne 0x2b9f84
+| |||||||   0x002b9f66      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9f68      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002b9f6c      dff87037       ldr.w r3, [0x002ba6e0]      ; [0x2ba6e0:4]=0xab3dc
+| |||||||   0x002b9f70      7b44           add r3, pc
+| |||||||   0x002b9f72      1a46           mov r2, r3
+| |||||||   0x002b9f74      dff86c37       ldr.w r3, [0x002ba6e4]      ; [0x2ba6e4:4]=0xb0918
+| |||||||   0x002b9f78      7b44           add r3, pc                  ; 0x36a894 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2471"
+| |||||||   0x002b9f7a      0df0f7fa       bl fcn.002c756c
+| |||||||   0x002b9f7e      0346           mov r3, r0
+| ========< 0x002b9f80      00f079bc       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9f64(x)
+| --------> 0x002b9f84      7b68           ldr r3, [s]
+| |||||||   ; DATA XREF from fcn.000315b8 @ 0x3179c(r)
+| |||||||   0x002b9f86      9a68           ldr r2, [r3, 8]
+| |||||||   0x002b9f88      fb68           ldr r3, [var_ch]
+| |||||||   0x002b9f8a      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9f5c(x)
+| |||||`--> 0x002b9f8c      7b68           ldr r3, [s]
+| ||||| |   0x002b9f8e      9b68           ldr r3, [r3, 8]
+| ||||| |   0x002b9f90      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||||| |   0x002b9f92      4ff00301       mov.w r1, 3                 ; int32_t arg2
+| ||||| |   0x002b9f96      1a46           mov r2, r3                  ; int32_t arg3
+| ||||| |   0x002b9f98      fcf7ecfd       bl fcn.002b6b74
+| ||||| |   0x002b9f9c      0346           mov r3, r0
+| ||||| |   0x002b9f9e      fb61           str r3, [var_clob_1ch]
+| ||||| |   0x002b9fa0      fb69           ldr r3, [var_clob_1ch]
+| ||||| |   0x002b9fa2      002b           cmp r3, 0
+| |||||,==< 0x002b9fa4      02d0           beq 0x2b9fac
+| |||||||   0x002b9fa6      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002b9fa8      00f065bc       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9fa4(x)
+| |||||`--> 0x002b9fac      fb68           ldr r3, [var_ch]
+| ||||| |   0x002b9fae      1b68           ldr r3, [r3]
+| ||||| |   0x002b9fb0      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002b9fb4      002b           cmp r3, 0
+| |||||,==< 0x002b9fb6      14d0           beq 0x2b9fe2
+| |||||||   0x002b9fb8      7b6a           ldr r3, [var_24h]
+| |||||||   0x002b9fba      002b           cmp r3, 0
+| ========< 0x002b9fbc      0ed1           bne 0x2b9fdc
+| |||||||   0x002b9fbe      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002b9fc0      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002b9fc4      dff82037       ldr.w r3, [0x002ba6e8]      ; [0x2ba6e8:4]=0xab384
+| |||||||   0x002b9fc8      7b44           add r3, pc
+| |||||||   0x002b9fca      1a46           mov r2, r3
+| |||||||   0x002b9fcc      dff81c37       ldr.w r3, [0x002ba6ec]      ; [0x2ba6ec:4]=0xb092c
+| |||||||   0x002b9fd0      7b44           add r3, pc                  ; 0x36a900 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2473"
+| |||||||   0x002b9fd2      0df0cbfa       bl fcn.002c756c
+| |||||||   0x002b9fd6      0346           mov r3, r0
+| ========< 0x002b9fd8      00f04dbc       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9fbc(x)
+| --------> 0x002b9fdc      fb68           ldr r3, [var_ch]
+| |||||||   0x002b9fde      7a6a           ldr r2, [var_24h]
+| |||||||   0x002b9fe0      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9fb6(x)
+| |||||`--> 0x002b9fe2      7b68           ldr r3, [s]
+| ||||| |   0x002b9fe4      03f10c03       add.w r3, r3, 0xc
+| ||||| |   0x002b9fe8      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||||| |   0x002b9fea      4ff00101       mov.w r1, 1                 ; int32_t arg2
+| ||||| |   0x002b9fee      1a46           mov r2, r3                  ; int32_t arg3
+| ||||| |   0x002b9ff0      09f014fc       bl fcn.002c381c
+| ||||| |   0x002b9ff4      0346           mov r3, r0
+| ||||| |   0x002b9ff6      fb61           str r3, [var_clob_1ch]
+| ||||| |   0x002b9ff8      fb69           ldr r3, [var_clob_1ch]
+| ||||| |   0x002b9ffa      002b           cmp r3, 0
+| |||||,==< 0x002b9ffc      02d0           beq 0x2ba004
+| |||||||   0x002b9ffe      fb69           ldr r3, [var_clob_1ch]
+| |||||||   ; DATA XREF from fcn.000302c0 @ 0x3138a(r)
+| ========< 0x002ba000      00f039bc       b.w 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9ffc(x)
+| |||||`--> 0x002ba004      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba006      1b68           ldr r3, [r3]
+| ||||| |   0x002ba008      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002ba00c      002b           cmp r3, 0
+| |||||,==< 0x002ba00e      46d0           beq 0x2ba09e
+| |||||||   0x002ba010      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba012      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba014      002b           cmp r3, 0
+| ========< 0x002ba016      1ed1           bne 0x2ba056
+| |||||||   0x002ba018      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba01a      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002ba01e      dff8d036       ldr.w r3, [0x002ba6f0]      ; [0x2ba6f0:4]=0xb0946
+| |||||||   0x002ba022      7b44           add r3, pc                  ; 0x36a96c ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2476"
+| |||||||   0x002ba024      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba026      51f761fb       bl fcn.0020b6ec
+| |||||||   0x002ba02a      0246           mov r2, r0
+| |||||||   0x002ba02c      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba02e      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba030      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba032      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba034      002b           cmp r3, 0
+| ========< 0x002ba036      0ed1           bne 0x2ba056
+| |||||||   0x002ba038      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba03a      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba03e      dff8b436       ldr.w r3, [0x002ba6f4]      ; [0x2ba6f4:4]=0xab162
+| |||||||   0x002ba042      7b44           add r3, pc
+| |||||||   0x002ba044      1a46           mov r2, r3
+| |||||||   0x002ba046      dff8b036       ldr.w r3, [0x002ba6f8]      ; [0x2ba6f8:4]=0xb0996
+| |||||||   0x002ba04a      7b44           add r3, pc                  ; 0x36a9e4 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2476"
+| |||||||   0x002ba04c      0df08efa       bl fcn.002c756c
+| |||||||   0x002ba050      0346           mov r3, r0
+| ========< 0x002ba052      00f010bc       b.w 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba016(x), 0x2ba036(x)
+| --------> 0x002ba056      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba058      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba05a      1846           mov r0, r3                  ; int32_t arg1
+| |||||||   0x002ba05c      4ff00401       mov.w r1, 4                 ; int32_t arg2
+| |||||||   0x002ba060      dff89836       ldr.w r3, [0x002ba6fc]      ; [0x2ba6fc:4]=0xb097c
+| |||||||   0x002ba064      7b44           add r3, pc                  ; 0x36a9e4 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2476"
+| |||||||   0x002ba066      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba068      51f740fb       bl fcn.0020b6ec
+| |||||||   0x002ba06c      0246           mov r2, r0
+| |||||||   0x002ba06e      7b68           ldr r3, [s]
+| |||||||   0x002ba070      1a61           str r2, [r3, 0x10]
+| |||||||   0x002ba072      7b68           ldr r3, [s]
+| |||||||   0x002ba074      1b69           ldr r3, [r3, 0x10]
+| |||||||   0x002ba076      002b           cmp r3, 0
+| |||||||   ; DATA XREF from fcn.000315b8 @ 0x3177e(r)
+| ========< 0x002ba078      11d1           bne 0x2ba09e
+| |||||||   0x002ba07a      dff88436       ldr.w r3, [0x002ba700]      ; [0x2ba700:4]=0xb0962
+| |||||||   0x002ba07e      7b44           add r3, pc                  ; 0x36a9e4 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2476"
+| |||||||   0x002ba080      0093           str r3, [sp]
+| |||||||   0x002ba082      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba084      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba088      dff87836       ldr.w r3, [0x002ba704]      ; [0x2ba704:4]=0xab1ac
+| |||||||   0x002ba08c      7b44           add r3, pc
+| |||||||   0x002ba08e      1a46           mov r2, r3
+| |||||||   0x002ba090      dff87436       ldr.w r3, [0x002ba708]      ; [0x2ba708:4]=0xb09b8
+| |||||||   0x002ba094      7b44           add r3, pc                  ; 0x36aa50 ; "r->in.resumehandle"
+| |||||||   0x002ba096      0df069fa       bl fcn.002c756c
+| |||||||   0x002ba09a      0346           mov r3, r0
+| ========< 0x002ba09c      ebe3           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba00e(x), 0x2ba078(x)
+| -----`--> 0x002ba09e      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba0a0      9b6a           ldr r3, [r3, 0x28]
+| ||||| |   0x002ba0a2      bb62           str r3, [var_28h]
+| ||||| |   0x002ba0a4      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba0a6      1b68           ldr r3, [r3]
+| ||||| |   0x002ba0a8      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002ba0ac      002b           cmp r3, 0
+| |||||,==< 0x002ba0ae      15d0           beq 0x2ba0dc
+| |||||||   0x002ba0b0      7b68           ldr r3, [s]
+| |||||||   0x002ba0b2      1b69           ldr r3, [r3, 0x10]
+| |||||||   0x002ba0b4      002b           cmp r3, 0
+| ========< 0x002ba0b6      0dd1           bne 0x2ba0d4
+| |||||||   0x002ba0b8      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba0ba      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba0be      dff84c36       ldr.w r3, [0x002ba70c]      ; [0x2ba70c:4]=0xab28a
+| |||||||   0x002ba0c2      7b44           add r3, pc
+| |||||||   0x002ba0c4      1a46           mov r2, r3
+| |||||||   0x002ba0c6      dff84836       ldr.w r3, [0x002ba710]      ; [0x2ba710:4]=0xb0996
+| |||||||   0x002ba0ca      7b44           add r3, pc                  ; 0x36aa64 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2479"
+| |||||||   0x002ba0cc      0df04efa       bl fcn.002c756c
+| |||||||   0x002ba0d0      0346           mov r3, r0
+| ========< 0x002ba0d2      d0e3           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba0b6(x)
+| --------> 0x002ba0d4      7b68           ldr r3, [s]
+| |||||||   0x002ba0d6      1a69           ldr r2, [r3, 0x10]
+| |||||||   0x002ba0d8      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba0da      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba0ae(x)
+| |||||`--> 0x002ba0dc      7b68           ldr r3, [s]
+| ||||| |   0x002ba0de      1b69           ldr r3, [r3, 0x10]
+| ||||| |   0x002ba0e0      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||||| |   0x002ba0e2      4ff00101       mov.w r1, 1                 ; int32_t arg2
+| ||||| |   0x002ba0e6      1a46           mov r2, r3                  ; int32_t arg3
+| ||||| |   0x002ba0e8      09f098fb       bl fcn.002c381c
+| ||||| |   ; DATA XREF from fcn.00031c34 @ 0x31cb0(r)
+| ||||| |   0x002ba0ec      0346           mov r3, r0
+| ||||| |   0x002ba0ee      fb61           str r3, [var_clob_1ch]
+| ||||| |   0x002ba0f0      fb69           ldr r3, [var_clob_1ch]
+| ||||| |   0x002ba0f2      002b           cmp r3, 0
+| |||||,==< 0x002ba0f4      01d0           beq 0x2ba0fa
+| |||||||   0x002ba0f6      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002ba0f8      bde3           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba0f4(x)
+| |||||`--> 0x002ba0fa      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba0fc      1b68           ldr r3, [r3]
+| ||||| |   0x002ba0fe      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002ba102      002b           cmp r3, 0
+| |||||,==< 0x002ba104      13d0           beq 0x2ba12e
+| |||||||   0x002ba106      bb6a           ldr r3, [var_28h]
+| |||||||   0x002ba108      002b           cmp r3, 0
+| ========< 0x002ba10a      0dd1           bne 0x2ba128
+| |||||||   0x002ba10c      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba10e      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   ; DATA XREF from fcn.000315b8 @ 0x316e4(r)
+| |||||||   0x002ba112      dff80036       ldr.w r3, [0x002ba714]      ; [0x2ba714:4]=0xab236
+| |||||||   0x002ba116      7b44           add r3, pc
+| |||||||   0x002ba118      1a46           mov r2, r3
+| |||||||   0x002ba11a      dff8fc35       ldr.w r3, [0x002ba718]      ; [0x2ba718:4]=0xb09ae
+| |||||||   0x002ba11e      7b44           add r3, pc                  ; 0x36aad0 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2481"
+| |||||||   0x002ba120      0df024fa       bl fcn.002c756c
+| |||||||   0x002ba124      0346           mov r3, r0
+| ========< 0x002ba126      a6e3           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba10a(x)
+| --------> 0x002ba128      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba12a      ba6a           ldr r2, [var_28h]
+| |||||||   0x002ba12c      9a62           str r2, [r3, 0x28]
+| |||||||   ; DATA XREF from fcn.00031458 @ 0x31568(r)
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba104(x)
+| |||||`--> 0x002ba12e      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba130      9b6a           ldr r3, [r3, 0x28]
+| ||||| |   0x002ba132      002b           cmp r3, 0
+| |||||,==< 0x002ba134      1dd1           bne 0x2ba172
+| |||||||   0x002ba136      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba138      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002ba13c      dff8dc35       ldr.w r3, [0x002ba71c]      ; [0x2ba71c:4]=0xb09f8
+| |||||||   0x002ba140      7b44           add r3, pc                  ; 0x36ab3c ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2482"
+| |||||||   0x002ba142      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba144      51f7d2fa       bl fcn.0020b6ec
+| |||||||   0x002ba148      0246           mov r2, r0
+| |||||||   0x002ba14a      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba14c      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba14e      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba150      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba152      002b           cmp r3, 0
+| ========< 0x002ba154      0dd1           bne 0x2ba172
+| |||||||   0x002ba156      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba158      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba15c      dff8c035       ldr.w r3, [0x002ba720]      ; [0x2ba720:4]=0xab044
+| |||||||   0x002ba160      7b44           add r3, pc
+| |||||||   0x002ba162      1a46           mov r2, r3
+| |||||||   0x002ba164      dff8bc35       ldr.w r3, [0x002ba724]      ; [0x2ba724:4]=0xb0a48
+| |||||||   0x002ba168      7b44           add r3, pc                  ; 0x36abb4 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2482"
+| |||||||   0x002ba16a      0df0fff9       bl fcn.002c756c
+| |||||||   0x002ba16e      0346           mov r3, r0
+| ========< 0x002ba170      81e3           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba134(x), 0x2ba154(x)
+| -----`--> 0x002ba172      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba174      9b6a           ldr r3, [r3, 0x28]
+| ||||| |   0x002ba176      1846           mov r0, r3                  ; int32_t arg1
+| ||||| |   0x002ba178      4ff00401       mov.w r1, 4                 ; int32_t arg2
+| ||||| |   0x002ba17c      dff8a835       ldr.w r3, [0x002ba728]      ; [0x2ba728:4]=0xb0a30
+| ||||| |   0x002ba180      7b44           add r3, pc                  ; 0x36abb4 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2482"
+| ||||| |   0x002ba182      1a46           mov r2, r3                  ; char *arg3
+| ||||| |   0x002ba184      51f7b2fa       bl fcn.0020b6ec
+| ||||| |   0x002ba188      0246           mov r2, r0
+| ||||| |   0x002ba18a      7b68           ldr r3, [s]
+| ||||| |   0x002ba18c      5a61           str r2, [r3, 0x14]
+| ||||| |   0x002ba18e      7b68           ldr r3, [s]
+| ||||| |   0x002ba190      5b69           ldr r3, [r3, 0x14]
+| ||||| |   0x002ba192      002b           cmp r3, 0
+| |||||,==< 0x002ba194      11d1           bne 0x2ba1ba
+| |||||||   0x002ba196      dff89435       ldr.w r3, [0x002ba72c]      ; [0x2ba72c:4]=0xb0a16
+| |||||||   0x002ba19a      7b44           add r3, pc                  ; 0x36abb4 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2482"
+| |||||||   0x002ba19c      0093           str r3, [sp]
+| |||||||   0x002ba19e      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba1a0      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba1a4      dff88835       ldr.w r3, [0x002ba730]      ; [0x2ba730:4]=0xab090
+| |||||||   0x002ba1a8      7b44           add r3, pc
+| |||||||   ; DATA XREF from fcn.000315b8 @ 0x3164c(r)
+| |||||||   0x002ba1aa      1a46           mov r2, r3
+| |||||||   0x002ba1ac      dff88435       ldr.w r3, [0x002ba734]      ; [0x2ba734:4]=0xb0a6c
+| |||||||   0x002ba1b0      7b44           add r3, pc                  ; 0x36ac20 ; "r->out.users"
+| |||||||   0x002ba1b2      0df0dbf9       bl fcn.002c756c
+| |||||||   0x002ba1b6      0346           mov r3, r0
+| ========< 0x002ba1b8      5de3           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba194(x)
+| |||||`--> 0x002ba1ba      7b68           ldr r3, [s]
+| ||||| |   0x002ba1bc      5b69           ldr r3, [r3, 0x14]
+| ||||| |   0x002ba1be      7a68           ldr r2, [s]
+| ||||| |   0x002ba1c0      9268           ldr r2, [r2, 8]
+| ||||| |   0x002ba1c2      1268           ldr r2, [r2]
+| ||||| |   0x002ba1c4      1a60           str r2, [r3]
+| ||||| |   0x002ba1c6      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba1c8      9b6a           ldr r3, [r3, 0x28]
+| ||||| |   0x002ba1ca      002b           cmp r3, 0
+| |||||,==< 0x002ba1cc      1dd1           bne 0x2ba20a
+| |||||||   0x002ba1ce      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba1d0      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002ba1d4      dff86035       ldr.w r3, [0x002ba738]      ; [0x2ba738:4]=0xb0a54
+| |||||||   0x002ba1d8      7b44           add r3, pc                  ; 0x36ac30 ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2484"
+| |||||||   0x002ba1da      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba1dc      51f786fa       bl fcn.0020b6ec
+| |||||||   0x002ba1e0      0246           mov r2, r0
+| |||||||   0x002ba1e2      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba1e4      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba1e6      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba1e8      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba1ea      002b           cmp r3, 0
+| ========< 0x002ba1ec      0dd1           bne 0x2ba20a
+| |||||||   0x002ba1ee      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba1f0      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba1f4      dff84435       ldr.w r3, [0x002ba73c]      ; [0x2ba73c:4]=0xaafac
+| |||||||   0x002ba1f8      7b44           add r3, pc
+| |||||||   0x002ba1fa      1a46           mov r2, r3
+| |||||||   0x002ba1fc      dff84035       ldr.w r3, [0x002ba740]      ; [0x2ba740:4]=0xb0aa4
+| |||||||   0x002ba200      7b44           add r3, pc                  ; 0x36aca8 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2484"
+| |||||||   0x002ba202      0df0b3f9       bl fcn.002c756c
+| |||||||   0x002ba206      0346           mov r3, r0
+| ========< 0x002ba208      35e3           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba1cc(x), 0x2ba1ec(x)
+| -----`--> 0x002ba20a      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba20c      9b6a           ldr r3, [r3, 0x28]
+| ||||| |   0x002ba20e      1846           mov r0, r3                  ; int32_t arg1
+| ||||| |   0x002ba210      4ff00401       mov.w r1, 4                 ; int32_t arg2
+| ||||| |   0x002ba214      dff82c35       ldr.w r3, [0x002ba744]      ; [0x2ba744:4]=0xb0a8c
+| ||||| |   ; DATA XREF from fcn.00031b2c @ 0x31b9a(r)
+| ||||| |   0x002ba218      7b44           add r3, pc                  ; 0x36aca8 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2484"
+| ||||| |   0x002ba21a      1a46           mov r2, r3                  ; char *arg3
+| ||||| |   0x002ba21c      51f766fa       bl fcn.0020b6ec
+| ||||| |   0x002ba220      0246           mov r2, r0
+| ||||| |   0x002ba222      7b68           ldr r3, [s]
+| ||||| |   0x002ba224      1a62           str r2, [r3, 0x20]
+| ||||| |   0x002ba226      7b68           ldr r3, [s]
+| ||||| |   0x002ba228      1b6a           ldr r3, [r3, 0x20]
+| ||||| |   ; DATA XREF from fcn.000302c0 @ 0x31160(r)
+| ||||| |   0x002ba22a      002b           cmp r3, 0
+| |||||,==< 0x002ba22c      11d1           bne 0x2ba252
+| |||||||   0x002ba22e      dff81835       ldr.w r3, [0x002ba748]      ; [0x2ba748:4]=0xb0a72
+| |||||||   0x002ba232      7b44           add r3, pc                  ; 0x36aca8 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2484"
+| |||||||   0x002ba234      0093           str r3, [sp]
+| |||||||   0x002ba236      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba238      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba23c      dff80c35       ldr.w r3, [0x002ba74c]      ; [0x2ba74c:4]=0xaaff8
+| |||||||   0x002ba240      7b44           add r3, pc
+| |||||||   0x002ba242      1a46           mov r2, r3
+| |||||||   0x002ba244      dff80835       ldr.w r3, [0x002ba750]      ; [0x2ba750:4]=0xb0ac8
+| |||||||   0x002ba248      7b44           add r3, pc                  ; 0x36ad14 ; "r->out.resumehandle"
+| |||||||   0x002ba24a      0df08ff9       bl fcn.002c756c
+| |||||||   0x002ba24e      0346           mov r3, r0
+| ========< 0x002ba250      11e3           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba22c(x)
+| |||||`--> 0x002ba252      7b68           ldr r3, [s]
+| ||||| |   0x002ba254      1b6a           ldr r3, [r3, 0x20]
+| ||||| |   0x002ba256      7a68           ldr r2, [s]
+| ||||| |   0x002ba258      1269           ldr r2, [r2, 0x10]
+| ||||| |   0x002ba25a      1268           ldr r2, [r2]
+| ||||| |   0x002ba25c      1a60           str r2, [r3]                ; 0x385a98
+| ||||| |                                                              ; elf_shdr
+| ||||| |   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9c6e(x)
+| ||||| `-> 0x002ba25e      bb68           ldr r3, [var_8h_2]
+| |||||     0x002ba260      03f00203       and r3, r3, 2
+| |||||     0x002ba264      002b           cmp r3, 0
+| ||||| ,=< 0x002ba266      00f00483       beq.w 0x2ba872
+| ||||| |   0x002ba26a      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba26c      1b68           ldr r3, [r3]
+| ||||| |   0x002ba26e      03f48013       and r3, r3, 0x100000
+| ||||| |   ; DATA XREF from fcn.000302c0 @ 0x313cc(r)
+| ||||| |   0x002ba272      002b           cmp r3, 0
+| |||||,==< 0x002ba274      45d0           beq 0x2ba302
+| |||||||   0x002ba276      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba278      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba27a      002b           cmp r3, 0
+| ========< 0x002ba27c      1dd1           bne 0x2ba2ba
+| |||||||   0x002ba27e      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba280      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002ba284      dff8cc34       ldr.w r3, [0x002ba754]      ; [0x2ba754:4]=0xb0a9c
+| |||||||   0x002ba288      7b44           add r3, pc                  ; 0x36ad28 ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2489"
+| |||||||   0x002ba28a      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba28c      51f72efa       bl fcn.0020b6ec
+| |||||||   0x002ba290      0246           mov r2, r0
+| |||||||   0x002ba292      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba294      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba296      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba298      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba29a      002b           cmp r3, 0
+| ========< 0x002ba29c      0dd1           bne 0x2ba2ba
+| |||||||   0x002ba29e      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba2a0      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba2a4      dff8b034       ldr.w r3, [0x002ba758]      ; [0x2ba758:4]=0xaaefc
+| |||||||   0x002ba2a8      7b44           add r3, pc
+| |||||||   0x002ba2aa      1a46           mov r2, r3
+| |||||||   0x002ba2ac      dff8ac34       ldr.w r3, [0x002ba75c]      ; [0x2ba75c:4]=0xb0aec
+| |||||||   0x002ba2b0      7b44           add r3, pc                  ; 0x36ada0 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2489"
+| |||||||   0x002ba2b2      0df05bf9       bl fcn.002c756c
+| |||||||   0x002ba2b6      0346           mov r3, r0
+| ========< 0x002ba2b8      dde2           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba27c(x), 0x2ba29c(x)
+| --------> 0x002ba2ba      fb68           ldr r3, [var_ch]
+| |||||||   ; DATA XREF from fcn.00031458 @ 0x3154e(r)
+| |||||||   0x002ba2bc      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba2be      1846           mov r0, r3                  ; int32_t arg1
+| |||||||   0x002ba2c0      4ff00401       mov.w r1, 4                 ; int32_t arg2
+| |||||||   0x002ba2c4      dff89834       ldr.w r3, [0x002ba760]      ; [0x2ba760:4]=0xb0ad4
+| |||||||   0x002ba2c8      7b44           add r3, pc                  ; 0x36ada0 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2489"
+| |||||||   0x002ba2ca      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba2cc      51f70efa       bl fcn.0020b6ec
+| |||||||   0x002ba2d0      0246           mov r2, r0
+| |||||||   0x002ba2d2      7b68           ldr r3, [s]
+| |||||||   0x002ba2d4      5a61           str r2, [r3, 0x14]
+| |||||||   0x002ba2d6      7b68           ldr r3, [s]
+| |||||||   0x002ba2d8      5b69           ldr r3, [r3, 0x14]
+| |||||||   0x002ba2da      002b           cmp r3, 0
+| ========< 0x002ba2dc      11d1           bne 0x2ba302
+| |||||||   0x002ba2de      dff88434       ldr.w r3, [0x002ba764]      ; [0x2ba764:4]=0xb0aba
+| |||||||   0x002ba2e2      7b44           add r3, pc                  ; 0x36ada0 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2489"
+| |||||||   0x002ba2e4      0093           str r3, [sp]
+| |||||||   0x002ba2e6      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba2e8      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba2ec      dff87834       ldr.w r3, [0x002ba768]      ; [0x2ba768:4]=0xaaf48
+| |||||||   0x002ba2f0      7b44           add r3, pc
+| |||||||   0x002ba2f2      1a46           mov r2, r3
+| |||||||   0x002ba2f4      dff87434       ldr.w r3, [0x002ba76c]      ; [0x2ba76c:4]=0xb0924
+| |||||||   0x002ba2f8      7b44           add r3, pc                  ; 0x36ac20 ; "r->out.users"
+| |||||||   0x002ba2fa      0df037f9       bl fcn.002c756c
+| |||||||   0x002ba2fe      0346           mov r3, r0
+| ========< 0x002ba300      b9e2           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba274(x), 0x2ba2dc(x)
+| -----`--> 0x002ba302      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba304      9b6a           ldr r3, [r3, 0x28]
+| ||||| |   0x002ba306      7b62           str r3, [var_24h]
+| ||||| |   0x002ba308      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba30a      1b68           ldr r3, [r3]
+| ||||| |   0x002ba30c      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002ba310      002b           cmp r3, 0
+| |||||,==< 0x002ba312      15d0           beq 0x2ba340
+| |||||||   0x002ba314      7b68           ldr r3, [s]
+| |||||||   0x002ba316      5b69           ldr r3, [r3, 0x14]
+| |||||||   0x002ba318      002b           cmp r3, 0
+| ========< 0x002ba31a      0dd1           bne 0x2ba338
+| |||||||   0x002ba31c      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba31e      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba322      dff84c34       ldr.w r3, [0x002ba770]      ; [0x2ba770:4]=0xab026
+| |||||||   0x002ba326      7b44           add r3, pc
+| |||||||   0x002ba328      1a46           mov r2, r3
+| |||||||   ; DATA XREF from fcn.000302c0 @ 0x31060(r)
+| |||||||   0x002ba32a      dff84834       ldr.w r3, [0x002ba774]      ; [0x2ba774:4]=0xb0ada
+| |||||||   0x002ba32e      7b44           add r3, pc                  ; 0x36ae0c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2492"
+| |||||||   0x002ba330      0df01cf9       bl fcn.002c756c
+| |||||||   0x002ba334      0346           mov r3, r0
+| ========< 0x002ba336      9ee2           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba31a(x)
+| --------> 0x002ba338      7b68           ldr r3, [s]
+| |||||||   0x002ba33a      5a69           ldr r2, [r3, 0x14]
+| |||||||   0x002ba33c      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba33e      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba312(x)
+| |||||`--> 0x002ba340      7b68           ldr r3, [s]
+| ||||| |   0x002ba342      5b69           ldr r3, [r3, 0x14]
+| ||||| |   0x002ba344      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||||| |   0x002ba346      4ff00301       mov.w r1, 3                 ; int32_t arg2
+| ||||| |   ; DATA XREF from fcn.00031458 @ 0x314c0(r)
+| ||||| |   0x002ba34a      1a46           mov r2, r3                  ; int32_t arg3
+| ||||| |   0x002ba34c      fcf712fc       bl fcn.002b6b74
+| ||||| |   0x002ba350      0346           mov r3, r0
+| ||||| |   0x002ba352      fb61           str r3, [var_clob_1ch]
+| ||||| |   0x002ba354      fb69           ldr r3, [var_clob_1ch]
+| ||||| |   0x002ba356      002b           cmp r3, 0
+| |||||,==< 0x002ba358      01d0           beq 0x2ba35e
+| |||||||   0x002ba35a      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002ba35c      8be2           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba358(x)
+| |||||`--> 0x002ba35e      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba360      1b68           ldr r3, [r3]
+| ||||| |   0x002ba362      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002ba366      002b           cmp r3, 0
+| |||||,==< 0x002ba368      12d0           beq 0x2ba390
+| |||||||   0x002ba36a      7b6a           ldr r3, [var_24h]
+| |||||||   0x002ba36c      002b           cmp r3, 0
+| ========< 0x002ba36e      0cd1           bne 0x2ba38a
+| |||||||   0x002ba370      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba372      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba376      dff80034       ldr.w r3, [0x002ba778]      ; [0x2ba778:4]=0xaafd2
+| |||||||   0x002ba37a      7b44           add r3, pc
+| |||||||   0x002ba37c      1a46           mov r2, r3
+| |||||||   0x002ba37e      ff4b           ldr r3, [0x002ba77c]        ; [0x2ba77c:4]=0xb0af4
+| |||||||   0x002ba380      7b44           add r3, pc                  ; 0x36ae78 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2494"
+| |||||||   0x002ba382      0df0f3f8       bl fcn.002c756c
+| |||||||   0x002ba386      0346           mov r3, r0
+| ========< 0x002ba388      75e2           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba36e(x)
+| --------> 0x002ba38a      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba38c      7a6a           ldr r2, [var_24h]
+| |||||||   0x002ba38e      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba368(x)
+| |||||`--> 0x002ba390      07f11403       add.w r3, r7, 0x14
+| ||||| |   0x002ba394      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||||| |   0x002ba396      1946           mov r1, r3                  ; int32_t arg2
+| ||||| |   0x002ba398      09f08cfb       bl fcn.002c3ab4
+| ||||| |   0x002ba39c      0346           mov r3, r0
+| ||||| |   0x002ba39e      fb61           str r3, [var_clob_1ch]
+| ||||| |   0x002ba3a0      fb69           ldr r3, [var_clob_1ch]
+| ||||| |   0x002ba3a2      002b           cmp r3, 0
+| |||||,==< 0x002ba3a4      01d0           beq 0x2ba3aa
+| |||||||   0x002ba3a6      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002ba3a8      65e2           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba3a4(x)
+| |||||`--> 0x002ba3aa      7b69           ldr r3, [var_14h]
+| ||||| |   0x002ba3ac      002b           cmp r3, 0
+| |||||,==< 0x002ba3ae      3ed0           beq 0x2ba42e
+| |||||||   0x002ba3b0      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba3b2      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba3b4      002b           cmp r3, 0
+| ========< 0x002ba3b6      1ad1           bne 0x2ba3ee
+| |||||||   0x002ba3b8      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba3ba      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002ba3be      f04b           ldr r3, [0x002ba780]        ; [0x2ba780:4]=0xb0b20
+| |||||||   0x002ba3c0      7b44           add r3, pc                  ; 0x36aee4 ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2497"
+| |||||||   0x002ba3c2      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba3c4      51f792f9       bl fcn.0020b6ec
+| |||||||   0x002ba3c8      0246           mov r2, r0
+| |||||||   0x002ba3ca      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba3cc      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba3ce      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba3d0      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba3d2      002b           cmp r3, 0
+| ========< 0x002ba3d4      0bd1           bne 0x2ba3ee
+| |||||||   0x002ba3d6      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba3d8      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba3dc      e94b           ldr r3, [0x002ba784]        ; [0x2ba784:4]=0xaadc6
+| |||||||   0x002ba3de      7b44           add r3, pc
+| |||||||   ; DATA XREF from fcn.000302c0 @ 0x311e2(r)
+| |||||||   0x002ba3e0      1a46           mov r2, r3
+| |||||||   0x002ba3e2      e94b           ldr r3, [0x002ba788]        ; [0x2ba788:4]=0xb0b74
+| |||||||   0x002ba3e4      7b44           add r3, pc                  ; 0x36af5c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2497"
+| |||||||   0x002ba3e6      0df0c1f8       bl fcn.002c756c
+| |||||||   0x002ba3ea      0346           mov r3, r0
+| ========< 0x002ba3ec      43e2           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba3b6(x), 0x2ba3d4(x)
+| --------> 0x002ba3ee      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba3f0      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba3f2      1846           mov r0, r3                  ; int32_t arg1
+| |||||||   0x002ba3f4      4ff00401       mov.w r1, 4                 ; int32_t arg2
+| |||||||   0x002ba3f8      e44b           ldr r3, [0x002ba78c]        ; [0x2ba78c:4]=0xb0b5e
+| |||||||   0x002ba3fa      7b44           add r3, pc                  ; 0x36af5c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2497"
+| |||||||   0x002ba3fc      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba3fe      51f775f9       bl fcn.0020b6ec
+| |||||||   0x002ba402      0246           mov r2, r0
+| |||||||   0x002ba404      7b68           ldr r3, [s]
+| |||||||   0x002ba406      9a61           str r2, [r3, 0x18]
+| |||||||   0x002ba408      7b68           ldr r3, [s]
+| |||||||   0x002ba40a      9b69           ldr r3, [r3, 0x18]
+| |||||||   0x002ba40c      002b           cmp r3, 0
+| ========< 0x002ba40e      12d1           bne 0x2ba436
+| |||||||   0x002ba410      df4b           ldr r3, [0x002ba790]        ; [0x2ba790:4]=0xb0b46
+| |||||||   0x002ba412      7b44           add r3, pc                  ; 0x36af5c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2497"
+| |||||||   0x002ba414      0093           str r3, [sp]
+| |||||||   0x002ba416      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba418      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba41c      dd4b           ldr r3, [0x002ba794]        ; [0x2ba794:4]=0xaae1a
+| |||||||   0x002ba41e      7b44           add r3, pc
+| |||||||   0x002ba420      1a46           mov r2, r3
+| |||||||   0x002ba422      dd4b           ldr r3, [0x002ba798]        ; [0x2ba798:4]=0xb0ba0
+| |||||||   0x002ba424      7b44           add r3, pc                  ; 0x36afc8 ; "r->out.entriesread"
+| |||||||   0x002ba426      0df0a1f8       bl fcn.002c756c
+| |||||||   0x002ba42a      0346           mov r3, r0
+| ========< 0x002ba42c      23e2           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba3ae(x)
+| |||||`--> 0x002ba42e      7b68           ldr r3, [s]
+| ||||| |   0x002ba430      4ff00002       mov.w r2, 0
+| ||||| |   0x002ba434      9a61           str r2, [r3, 0x18]
+| ||||| |   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba40e(x)
+| --------> 0x002ba436      7b68           ldr r3, [s]
+| ||||| |   0x002ba438      9b69           ldr r3, [r3, 0x18]
+| ||||| |   0x002ba43a      002b           cmp r3, 0
+| |||||,==< 0x002ba43c      37d0           beq 0x2ba4ae
+| |||||||   0x002ba43e      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba440      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba442      fb62           str r3, [var_2ch]
+| |||||||   0x002ba444      7b68           ldr r3, [s]
+| |||||||   0x002ba446      9b69           ldr r3, [r3, 0x18]
+| |||||||   0x002ba448      002b           cmp r3, 0
+| ========< 0x002ba44a      0bd1           bne 0x2ba464
+| |||||||   0x002ba44c      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba44e      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba452      d24b           ldr r3, [0x002ba79c]        ; [0x2ba79c:4]=0xaaef8
+| |||||||   0x002ba454      7b44           add r3, pc
+| |||||||   0x002ba456      1a46           mov r2, r3
+| |||||||   0x002ba458      d14b           ldr r3, [0x002ba7a0]        ; [0x2ba7a0:4]=0xb0b7e
+| |||||||   0x002ba45a      7b44           add r3, pc                  ; 0x36afdc ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2503"
+| |||||||   0x002ba45c      0df086f8       bl fcn.002c756c
+| |||||||   0x002ba460      0346           mov r3, r0
+| ========< 0x002ba462      08e2           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba44a(x)
+| --------> 0x002ba464      7b68           ldr r3, [s]
+| |||||||   0x002ba466      9a69           ldr r2, [r3, 0x18]
+| |||||||   0x002ba468      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba46a      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba46c      7b68           ldr r3, [s]
+| |||||||   0x002ba46e      9b69           ldr r3, [r3, 0x18]
+| |||||||   0x002ba470      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba472      4ff00101       mov.w r1, 1                 ; int32_t arg2
+| |||||||   0x002ba476      1a46           mov r2, r3                  ; int32_t arg3
+| |||||||   0x002ba478      09f0d0f9       bl fcn.002c381c
+| |||||||   0x002ba47c      0346           mov r3, r0
+| |||||||   0x002ba47e      fb61           str r3, [var_clob_1ch]
+| |||||||   0x002ba480      fb69           ldr r3, [var_clob_1ch]
+| |||||||   0x002ba482      002b           cmp r3, 0
+| ========< 0x002ba484      01d0           beq 0x2ba48a
+| |||||||   0x002ba486      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002ba488      f5e1           b 0x2ba876
+| |||||||   ; DATA XREF from fcn.000302c0 @ 0x30efe(r)
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba484(x)
+| --------> 0x002ba48a      fb6a           ldr r3, [var_2ch]
+| |||||||   0x002ba48c      002b           cmp r3, 0
+| |||||||   ; DATA XREF from fcn.000302c0 @ 0x31390(r)
+| ========< 0x002ba48e      0bd1           bne 0x2ba4a8
+| |||||||   0x002ba490      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba492      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba496      c34b           ldr r3, [0x002ba7a4]        ; [0x2ba7a4:4]=0xaaeb4
+| |||||||   0x002ba498      7b44           add r3, pc
+| |||||||   0x002ba49a      1a46           mov r2, r3
+| |||||||   0x002ba49c      c24b           ldr r3, [0x002ba7a8]        ; [0x2ba7a8:4]=0xb0ba6
+| |||||||   0x002ba49e      7b44           add r3, pc                  ; 0x36b048 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2505"
+| |||||||   0x002ba4a0      0df064f8       bl fcn.002c756c
+| |||||||   0x002ba4a4      0346           mov r3, r0
+| ========< 0x002ba4a6      e6e1           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba48e(x)
+| --------> 0x002ba4a8      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba4aa      fa6a           ldr r2, [var_2ch]
+| |||||||   0x002ba4ac      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba43c(x)
+| |||||`--> 0x002ba4ae      07f11803       add.w r3, r7, 0x18
+| ||||| |   0x002ba4b2      f868           ldr r0, [var_ch]            ; int32_t arg1
+| ||||| |   0x002ba4b4      1946           mov r1, r3                  ; int32_t arg2
+| ||||| |   0x002ba4b6      09f0fdfa       bl fcn.002c3ab4
+| ||||| |   0x002ba4ba      0346           mov r3, r0
+| ||||| |   0x002ba4bc      fb61           str r3, [var_clob_1ch]
+| ||||| |   0x002ba4be      fb69           ldr r3, [var_clob_1ch]
+| ||||| |   0x002ba4c0      002b           cmp r3, 0
+| |||||,==< 0x002ba4c2      01d0           beq 0x2ba4c8
+| |||||||   0x002ba4c4      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002ba4c6      d6e1           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba4c2(x)
+| |||||`--> 0x002ba4c8      bb69           ldr r3, [var_18h]
+| ||||| |   0x002ba4ca      002b           cmp r3, 0
+| |||||,==< 0x002ba4cc      3ed0           beq 0x2ba54c
+| |||||||   0x002ba4ce      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba4d0      9b6a           ldr r3, [r3, 0x28]
+| |||||||   ; DATA XREF from fcn.000302c0 @ 0x310a4(r)
+| |||||||   0x002ba4d2      002b           cmp r3, 0
+| ========< 0x002ba4d4      1ad1           bne 0x2ba50c
+| |||||||   0x002ba4d6      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba4d8      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002ba4dc      b34b           ldr r3, [0x002ba7ac]        ; [0x2ba7ac:4]=0xb0bd2
+| |||||||   0x002ba4de      7b44           add r3, pc                  ; 0x36b0b4 ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2509"
+| |||||||   0x002ba4e0      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba4e2      51f703f9       bl fcn.0020b6ec
+| |||||||   0x002ba4e6      0246           mov r2, r0
+| |||||||   0x002ba4e8      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba4ea      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba4ec      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba4ee      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba4f0      002b           cmp r3, 0
+| ========< 0x002ba4f2      0bd1           bne 0x2ba50c
+| |||||||   0x002ba4f4      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba4f6      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba4fa      ad4b           ldr r3, [0x002ba7b0]        ; [0x2ba7b0:4]=0xaaca8
+| |||||||   0x002ba4fc      7b44           add r3, pc
+| |||||||   0x002ba4fe      1a46           mov r2, r3
+| |||||||   0x002ba500      ac4b           ldr r3, [0x002ba7b4]        ; [0x2ba7b4:4]=0xb0c26
+| |||||||   0x002ba502      7b44           add r3, pc                  ; 0x36b12c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2509"
+| |||||||   0x002ba504      0df032f8       bl fcn.002c756c
+| |||||||   0x002ba508      0346           mov r3, r0
+| ========< 0x002ba50a      b4e1           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba4d4(x), 0x2ba4f2(x)
+| --------> 0x002ba50c      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba50e      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba510      1846           mov r0, r3                  ; int32_t arg1
+| |||||||   0x002ba512      4ff00401       mov.w r1, 4                 ; int32_t arg2
+| |||||||   0x002ba516      a84b           ldr r3, [0x002ba7b8]        ; [0x2ba7b8:4]=0xb0c10
+| |||||||   0x002ba518      7b44           add r3, pc                  ; 0x36b12c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2509"
+| |||||||   0x002ba51a      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba51c      51f7e6f8       bl fcn.0020b6ec
+| |||||||   0x002ba520      0246           mov r2, r0
+| |||||||   0x002ba522      7b68           ldr r3, [s]
+| |||||||   0x002ba524      da61           str r2, [r3, 0x1c]
+| |||||||   0x002ba526      7b68           ldr r3, [s]
+| |||||||   0x002ba528      db69           ldr r3, [r3, 0x1c]
+| |||||||   0x002ba52a      002b           cmp r3, 0
+| ========< 0x002ba52c      12d1           bne 0x2ba554
+| |||||||   0x002ba52e      a34b           ldr r3, [0x002ba7bc]        ; [0x2ba7bc:4]=0xb0bf8
+| |||||||   0x002ba530      7b44           add r3, pc                  ; 0x36b12c ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2509"
+| |||||||   0x002ba532      0093           str r3, [sp]
+| |||||||   0x002ba534      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba536      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba53a      a14b           ldr r3, [0x002ba7c0]        ; [0x2ba7c0:4]=0xaacfc
+| |||||||   0x002ba53c      7b44           add r3, pc
+| |||||||   0x002ba53e      1a46           mov r2, r3
+| |||||||   0x002ba540      a04b           ldr r3, [0x002ba7c4]        ; [0x2ba7c4:4]=0xb0c52
+| |||||||   0x002ba542      7b44           add r3, pc                  ; 0x36b198 ; "r->out.totalentries"
+| |||||||   0x002ba544      0df012f8       bl fcn.002c756c
+| |||||||   0x002ba548      0346           mov r3, r0
+| ========< 0x002ba54a      94e1           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba4cc(x)
+| |||||`--> 0x002ba54c      7b68           ldr r3, [s]
+| ||||| |   0x002ba54e      4ff00002       mov.w r2, 0
+| ||||| |   0x002ba552      da61           str r2, [r3, 0x1c]
+| ||||| |   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba52c(x)
+| --------> 0x002ba554      7b68           ldr r3, [s]
+| ||||| |   0x002ba556      db69           ldr r3, [r3, 0x1c]
+| ||||| |   0x002ba558      002b           cmp r3, 0
+| |||||,==< 0x002ba55a      37d0           beq 0x2ba5cc
+| |||||||   0x002ba55c      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba55e      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba560      3b63           str r3, [var_30h]
+| |||||||   0x002ba562      7b68           ldr r3, [s]
+| |||||||   0x002ba564      db69           ldr r3, [r3, 0x1c]
+| |||||||   0x002ba566      002b           cmp r3, 0
+| ========< 0x002ba568      0bd1           bne 0x2ba582
+| |||||||   0x002ba56a      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba56c      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba570      954b           ldr r3, [0x002ba7c8]        ; [0x2ba7c8:4]=0xaadda
+| |||||||   0x002ba572      7b44           add r3, pc
+| |||||||   0x002ba574      1a46           mov r2, r3
+| |||||||   0x002ba576      954b           ldr r3, [0x002ba7cc]        ; [0x2ba7cc:4]=0xb0c30
+| |||||||   0x002ba578      7b44           add r3, pc                  ; 0x36b1ac ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2515"
+| |||||||   0x002ba57a      0cf0f7ff       bl fcn.002c756c
+| |||||||   0x002ba57e      0346           mov r3, r0
+| ========< 0x002ba580      79e1           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba568(x)
+| --------> 0x002ba582      7b68           ldr r3, [s]
+| |||||||   0x002ba584      da69           ldr r2, [r3, 0x1c]
+| |||||||   0x002ba586      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba588      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba58a      7b68           ldr r3, [s]
+| |||||||   0x002ba58c      db69           ldr r3, [r3, 0x1c]
+| |||||||   0x002ba58e      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba590      4ff00101       mov.w r1, 1                 ; int32_t arg2
+| |||||||   0x002ba594      1a46           mov r2, r3                  ; int32_t arg3
+| |||||||   0x002ba596      09f041f9       bl fcn.002c381c
+| |||||||   0x002ba59a      0346           mov r3, r0
+| |||||||   0x002ba59c      fb61           str r3, [var_clob_1ch]
+| |||||||   0x002ba59e      fb69           ldr r3, [var_clob_1ch]
+| |||||||   0x002ba5a0      002b           cmp r3, 0
+| ========< 0x002ba5a2      01d0           beq 0x2ba5a8
+| |||||||   0x002ba5a4      fb69           ldr r3, [var_clob_1ch]
+| ========< 0x002ba5a6      66e1           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba5a2(x)
+| --------> 0x002ba5a8      3b6b           ldr r3, [var_30h]
+| |||||||   0x002ba5aa      002b           cmp r3, 0
+| ========< 0x002ba5ac      0bd1           bne 0x2ba5c6
+| |||||||   ; DATA XREF from fcn.000302c0 @ 0x30f62(r)
+| |||||||   0x002ba5ae      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba5b0      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba5b4      864b           ldr r3, [0x002ba7d0]        ; [0x2ba7d0:4]=0xaad96
+| |||||||   0x002ba5b6      7b44           add r3, pc
+| |||||||   0x002ba5b8      1a46           mov r2, r3
+| |||||||   0x002ba5ba      864b           ldr r3, [0x002ba7d4]        ; [0x2ba7d4:4]=0xb0c58
+| |||||||   0x002ba5bc      7b44           add r3, pc                  ; 0x36b218 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2517"
+| |||||||   0x002ba5be      0cf0d5ff       bl fcn.002c756c
+| |||||||   0x002ba5c2      0346           mov r3, r0
+| ========< 0x002ba5c4      57e1           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba5ac(x)
+| --------> 0x002ba5c6      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba5c8      3a6b           ldr r2, [var_30h]
+| |||||||   0x002ba5ca      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba55a(x)
+| |||||`--> 0x002ba5cc      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba5ce      1b68           ldr r3, [r3]
+| ||||| |   0x002ba5d0      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002ba5d4      002b           cmp r3, 0
+| |||||,==< 0x002ba5d6      3ed0           beq 0x2ba656
+| |||||||   0x002ba5d8      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba5da      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba5dc      002b           cmp r3, 0
+| ========< 0x002ba5de      1ad1           bne 0x2ba616
+| |||||||   0x002ba5e0      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba5e2      4ff00001       mov.w r1, 0                 ; int32_t arg2
+| |||||||   0x002ba5e6      7c4b           ldr r3, [0x002ba7d8]        ; [0x2ba7d8:4]=0xb0c98
+| |||||||   0x002ba5e8      7b44           add r3, pc                  ; 0x36b284 ; "talloc_new: /var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2520"
+| |||||||   0x002ba5ea      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba5ec      51f77ef8       bl fcn.0020b6ec
+| |||||||   0x002ba5f0      0246           mov r2, r0
+| |||||||   0x002ba5f2      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba5f4      9a62           str r2, [r3, 0x28]
+| |||||||   0x002ba5f6      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba5f8      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba5fa      002b           cmp r3, 0
+| ========< 0x002ba5fc      0bd1           bne 0x2ba616
+| |||||||   0x002ba5fe      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba600      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba604      754b           ldr r3, [0x002ba7dc]        ; [0x2ba7dc:4]=0xaab9e
+| |||||||   0x002ba606      7b44           add r3, pc
+| |||||||   0x002ba608      1a46           mov r2, r3
+| |||||||   0x002ba60a      754b           ldr r3, [0x002ba7e0]        ; [0x2ba7e0:4]=0xb0cec
+| |||||||   0x002ba60c      7b44           add r3, pc                  ; 0x36b2fc ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2520"
+| |||||||   0x002ba60e      0cf0adff       bl fcn.002c756c
+| |||||||   0x002ba612      0346           mov r3, r0
+| ========< 0x002ba614      2fe1           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba5de(x), 0x2ba5fc(x)
+| --------> 0x002ba616      fb68           ldr r3, [var_ch]
+| |||||||   0x002ba618      9b6a           ldr r3, [r3, 0x28]
+| |||||||   0x002ba61a      1846           mov r0, r3                  ; int32_t arg1
+| |||||||   0x002ba61c      4ff00401       mov.w r1, 4                 ; int32_t arg2
+| |||||||   0x002ba620      704b           ldr r3, [0x002ba7e4]        ; [0x2ba7e4:4]=0xb0cd6
+| |||||||   0x002ba622      7b44           add r3, pc                  ; 0x36b2fc ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2520"
+| |||||||   0x002ba624      1a46           mov r2, r3                  ; char *arg3
+| |||||||   0x002ba626      51f761f8       bl fcn.0020b6ec
+| |||||||   0x002ba62a      0246           mov r2, r0
+| |||||||   0x002ba62c      7b68           ldr r3, [s]
+| |||||||   0x002ba62e      1a62           str r2, [r3, 0x20]
+| |||||||   0x002ba630      7b68           ldr r3, [s]
+| |||||||   0x002ba632      1b6a           ldr r3, [r3, 0x20]
+| |||||||   0x002ba634      002b           cmp r3, 0
+| ========< 0x002ba636      0ed1           bne 0x2ba656
+| |||||||   0x002ba638      6b4b           ldr r3, [0x002ba7e8]        ; [0x2ba7e8:4]=0xb0cbe
+| |||||||   0x002ba63a      7b44           add r3, pc                  ; 0x36b2fc ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2520"
+| |||||||   0x002ba63c      0093           str r3, [sp]
+| |||||||   0x002ba63e      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba640      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba644      694b           ldr r3, [0x002ba7ec]        ; [0x2ba7ec:4]=0xaabf2
+| |||||||   0x002ba646      7b44           add r3, pc
+| |||||||   0x002ba648      1a46           mov r2, r3
+| |||||||   0x002ba64a      694b           ldr r3, [0x002ba7f0]        ; [0x2ba7f0:4]=0xb06c4
+| |||||||   0x002ba64c      7b44           add r3, pc                  ; 0x36ad14 ; "r->out.resumehandle"
+| |||||||   0x002ba64e      0cf08dff       bl fcn.002c756c
+| |||||||   0x002ba652      0346           mov r3, r0
+| ========< 0x002ba654      0fe1           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba5d6(x), 0x2ba636(x)
+| -----`--> 0x002ba656      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba658      9b6a           ldr r3, [r3, 0x28]
+| ||||| |   0x002ba65a      bb62           str r3, [var_28h]
+| ||||| |   0x002ba65c      fb68           ldr r3, [var_ch]
+| ||||| |   0x002ba65e      1b68           ldr r3, [r3]
+| ||||| |   0x002ba660      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002ba664      002b           cmp r3, 0
+| |||||,==< 0x002ba666      00f0cd80       beq.w 0x2ba804
+| |||||||   0x002ba66a      7b68           ldr r3, [s]
+| |||||||   0x002ba66c      1b6a           ldr r3, [r3, 0x20]
+| |||||||   0x002ba66e      002b           cmp r3, 0
+| ========< 0x002ba670      40f0c480       bne.w 0x2ba7fc
+| |||||||   0x002ba674      f868           ldr r0, [var_ch]            ; int32_t arg1
+| |||||||   0x002ba676      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba67a      5e4b           ldr r3, [0x002ba7f4]        ; [0x2ba7f4:4]=0xaacd0
+| |||||||   0x002ba67c      7b44           add r3, pc
+| |||||||   0x002ba67e      1a46           mov r2, r3
+| |||||||   0x002ba680      5d4b           ldr r3, [0x002ba7f8]        ; [0x2ba7f8:4]=0xb0ce2
+| |||||||   0x002ba682      7b44           add r3, pc                  ; 0x36b368 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2523"
+| |||||||   0x002ba684      0cf072ff       bl fcn.002c756c
+| |||||||   0x002ba688      0346           mov r3, r0
+| ========< 0x002ba68a      f4e0           b 0x2ba876
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9c54(r)
+..
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9c5a(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9cba(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9cda(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9ce2(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9cfc(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d16(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d24(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d2c(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d62(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9d6a(r)
+  |||||||   ; DATA XREF from fcn.000302c0 @ 0x31166(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9df2(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9e70(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9e78(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9eca(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9eea(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9ef2(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9f0c(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9f26(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9f34(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9f3c(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9f6c(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9f74(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9fc4(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2b9fcc(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba01e(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba03e(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba046(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba060(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba07a(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba088(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba090(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba0be(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba0c6(r)
+  |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ +0xaac(x)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba112(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba11a(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba13c(r)
+  |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ +0xa90(x)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba15c(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba164(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba17c(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba196(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba1a4(r)
+  |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ +0xabc(x)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba1ac(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba1d4(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba1f4(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba1fc(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba214(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba22e(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba23c(r)
+  |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ +0xaa0(x)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba244(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba284(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba2a4(r)
+  |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ +0xa98(x)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba2ac(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba2c4(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba2de(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba2ec(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba2f4(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba322(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba32a(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba376(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba37e(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba3be(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba3dc(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba3e2(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba3f8(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba410(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba41c(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba422(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba452(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba458(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba496(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba49c(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba4dc(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba4fa(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba500(r)
+  |||||||   ; DATA XREF from fcn.000302c0 @ 0x31066(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba516(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba52e(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba53a(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba540(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba570(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba576(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba5b4(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba5ba(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba5e6(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba604(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba60a(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba620(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba638(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba644(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba64a(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba67a(r)
+  |||||||   ; DATA XREF from fcn.000c27f0 @ 0xc2800(r)
+  |||||||   ; DATA XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba680(r)
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba670(x)
+| --------> 0x002ba7fc      7b68           ldr r3, [r7, 4]
+| |||||||   0x002ba7fe      1a6a           ldr r2, [r3, 0x20]
+| |||||||   0x002ba800      fb68           ldr r3, [r7, 0xc]
+| |||||||   0x002ba802      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba666(x)
+| |||||`--> 0x002ba804      7b68           ldr r3, [r7, 4]
+| ||||| |   0x002ba806      1b6a           ldr r3, [r3, 0x20]
+| ||||| |   0x002ba808      f868           ldr r0, [r7, 0xc]           ; int32_t arg1
+| ||||| |   0x002ba80a      4ff00101       mov.w r1, 1                 ; int32_t arg2
+| ||||| |   0x002ba80e      1a46           mov r2, r3                  ; int32_t arg3
+| ||||| |   0x002ba810      09f004f8       bl fcn.002c381c
+| ||||| |   0x002ba814      0346           mov r3, r0
+| ||||| |   0x002ba816      fb61           str r3, [r7, 0x1c]
+| ||||| |   0x002ba818      fb69           ldr r3, [r7, 0x1c]
+| ||||| |   0x002ba81a      002b           cmp r3, 0
+| |||||,==< 0x002ba81c      01d0           beq 0x2ba822
+| |||||||   0x002ba81e      fb69           ldr r3, [r7, 0x1c]
+| ========< 0x002ba820      29e0           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba81c(x)
+| |||||`--> 0x002ba822      fb68           ldr r3, [r7, 0xc]
+| ||||| |   0x002ba824      1b68           ldr r3, [r3]
+| ||||| |   0x002ba826      03f48013       and r3, r3, 0x100000
+| ||||| |   0x002ba82a      002b           cmp r3, 0
+| |||||,==< 0x002ba82c      11d0           beq 0x2ba852
+| |||||||   0x002ba82e      bb6a           ldr r3, [r7, 0x28]
+| |||||||   0x002ba830      002b           cmp r3, 0
+| ========< 0x002ba832      0bd1           bne 0x2ba84c
+| |||||||   0x002ba834      f868           ldr r0, [r7, 0xc]           ; int32_t arg1
+| |||||||   0x002ba836      4ff00b01       mov.w r1, 0xb               ; int32_t arg2
+| |||||||   0x002ba83a      154b           ldr r3, [0x002ba890]        ; [0x2ba890:4]=0xaab10
+| |||||||   0x002ba83c      7b44           add r3, pc
+| |||||||   0x002ba83e      1a46           mov r2, r3
+| |||||||   0x002ba840      144b           ldr r3, [0x002ba894]        ; [0x2ba894:4]=0xb0b8e
+| |||||||   0x002ba842      7b44           add r3, pc                  ; 0x36b3d4 ; "/var/build/workspace/src/services/samba/3.0.37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:2525"
+| |||||||   0x002ba844      0cf092fe       bl fcn.002c756c
+| |||||||   0x002ba848      0346           mov r3, r0
+| ========< 0x002ba84a      14e0           b 0x2ba876
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba832(x)
+| --------> 0x002ba84c      fb68           ldr r3, [r7, 0xc]
+| |||||||   0x002ba84e      ba6a           ldr r2, [r7, 0x28]
+| |||||||   0x002ba850      9a62           str r2, [r3, 0x28]
+| |||||||   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba82c(x)
+| |||||`--> 0x002ba852      7b68           ldr r3, [r7, 4]
+| ||||| |   0x002ba854      03f12403       add.w r3, r3, 0x24
+| ||||| |   0x002ba858      f868           ldr r0, [r7, 0xc]           ; int32_t arg1
+| ||||| |   0x002ba85a      4ff00101       mov.w r1, 1                 ; int32_t arg2
+| ||||| |   0x002ba85e      1a46           mov r2, r3                  ; int32_t arg3
+| ||||| |   0x002ba860      09f068ff       bl fcn.002c4734
+| ||||| |   0x002ba864      0346           mov r3, r0
+| ||||| |   0x002ba866      fb61           str r3, [r7, 0x1c]
+| ||||| |   0x002ba868      fb69           ldr r3, [r7, 0x1c]
+| ||||| |   0x002ba86a      002b           cmp r3, 0
+| |||||,==< 0x002ba86c      01d0           beq 0x2ba872
+| |||||||   0x002ba86e      fb69           ldr r3, [r7, 0x1c]
+| ========< 0x002ba870      01e0           b 0x2ba876
+| |||||||   ; CODE XREFS from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba266(x), 0x2ba86c(x)
+| |||||``-> 0x002ba872      4ff00003       mov.w r3, 0
+| |||||     ; XREFS(49)
+| `````---> 0x002ba876      1846           mov r0, r3
+|           0x002ba878      074b           ldr r3, [0x002ba898]        ; [0x2ba898:4]=0x540
+|           0x002ba87a      e358           ldr r3, [r4, r3]
+|           0x002ba87c      7a6b           ldr r2, [r7, 0x34]
+|           0x002ba87e      1b68           ldr r3, [r3]
+|           0x002ba880      9a42           cmp r2, r3
+|       ,=< 0x002ba882      01d0           beq 0x2ba888
+|       |   0x002ba884      53f5f6eb       blx sym.imp.__stack_chk_fail ; void __stack_chk_fail(void)
+|       |   ; CODE XREF from sym.ndr_pull_wkssvc_NetWkstaEnumUsers @ 0x2ba882(x)
+|       `-> 0x002ba888      07f13807       add.w r7, r7, 0x38
+|           0x002ba88c      bd46           mov sp, r7
+\           0x002ba88e      b0bd           pop {r4, r5, r7, pc}

@@ -1,7 +1,7 @@
 # ADR-0007: Payload-Stage Work Against the Device's Samba 3.0.37
 
 Date: 2026-12-01
-Status: PROPOSED — owner approval required before any payload rung runs
+Status: DECLINED (2026-12-03) — premise eliminated by note-15 verdict; see Amendment 1
 Related: ADR-0005 (single-device rule), ADR-0006 (A1 mechanism / display
 server for L2 — numbering neighbour, unrelated subject), research notes
 11-13, Q33, Q34, session 12 RPC recon, session 13 corpus diff
@@ -129,4 +129,39 @@ recorded as an amendment to this ADR.
 
 ## Amendment space (owner sign-offs recorded here)
 
-- (none yet)
+### Amendment 1 (2026-12-03): Ladder retired — premise eliminated, ADR declined
+
+Trigger: note 15 verdict commit (session 14, PR #19, commit b7e246d). The
+carve answer ADR-0007's condition 6 anticipated arrived, and it vetoes the
+ladder permanently, exactly as written:
+
+**CVE-2012-1182 is PATCHED on the device's smbd.** The QCFM carve recovered
+the complete smbd ELF (build-id 096c5fb8…). Six disassembly passes with
+computed debug-cite mapping pinned both container pulls in gen_ndr/
+ndr_wkssvc.c to machine-verifiable code addresses:
+
+- ndr_pull_USER_INFO_0_CONTAINER @ 0x2b5172-0x2b53e8 (12 debug cites, lines
+  1375-1395); twin Buffers loops (backedges 0x2b5360/0x2b53ac) carry the
+  per-iteration ndr_get_array_size bound = the 2012 fix.
+- ndr_pull_USER_INFO_1_CONTAINER (same structure; backedges 0x2b67bc/
+  0x2b6808) — identical patched form.
+
+The vulnerable form (flat entries_read bound) appears ONLY in cite-silent
+ndr_print_* functions, which the 2012 fix never touched in any build —
+the classic report path, not an exploit path. Q34a's BIND-OK therefore
+referred to a functionally patched surface: reachable, but hardened.
+
+**Disposition: rungs 1-3 never run and are retired at zero device risk.**
+The ladder's design (this ADR, condition 6) made this the cheapest
+possible closure: the off-device carve was authorized precisely because
+it could veto. It did. The chain closes CLOSED-CLEAN, not CLOSED-ANOMALY.
+
+**Dependent question transfers, per owner directive (2026-12-03):** Q33's
+uid question stays open but is repriced — with the wkssvc exploit path
+gone, its payoff question is now purely the smbd-vs-devuser capability
+delta for the REMAINING Samba 3.0.37 attack surface (CVE-2012-0870
+process.c heap overflow and the note-08 ~18-CVE harvest). "Get code
+exec" on this chain is no longer the target definition; "enumerate the
+capability delta between the smbd context and devuser" is. A patched-form
+verdict did not lose the avenue's residual value; it lost only its
+highest-variance branch.

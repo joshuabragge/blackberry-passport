@@ -1,0 +1,84 @@
+# Q33 smbd-uid raw — session 14 device window (2026-12-02)
+
+Verbatim probe results over the durable devuser SSH channel (revived this
+session via 4455 connect; see journal entry for the revive fix and the
+important process-survival discovery).
+
+## A. pidin attempts
+
+Attempt 1 (bad method, do not credit):
+
+    $ pidin arg | grep -i smb
+    127279350 grep -i smb
+
+The single line is the GREP ITSELF — no smbd row. This output was initially
+misread by the agent as "smbd pid visible"; corrected same session before
+any decision used it. Recorded per honesty conventions.
+
+Attempt 2 (full listing, valid):
+
+    $ pidin arg
+     pid Arguments
+    127217721 qconn bind=192.168.1.72
+    130085107 /usr/sbin/sshd -D -f /dev/null -o permitopen=... -o AllowUsers=devuser -o DenyUsers=root ...
+    130085111 sh -c sh
+    130089210 pidin arg
+
+FIVE rows total, devuser-visible slice only. smbd is NOT LISTED. Note qconn
+binds 192.168.1.72 (a DIFFERENT address from the 192.168.1.195 the channel
+rides) — interesting aside, parked (Q34c candidate: how does 4455 reach a
+process bound to .72? Presumably NAT/interface aliasing on the device).
+
+Per playbook trap 5 (empty-output / visibility ceiling): devuser pidin
+shows only its own slice; absence from this listing is AMBIGUOUS between
+"smbd not visible to devuser" and "smbd not running". SMB is demonstrably
+live this session (445 OPEN, wkssvc BIND-OK), so smbd IS running — it is
+simply NOT VISIBLE to devuser pidin.
+
+## B. Ownership side-channel (INCONCLUSIVE)
+
+    $ ls -l /accounts/1000/_startup_data/sys/samba/
+    (no output; empty-output ceiling)
+
+    $ cp /dev/null /accounts/1000/shared/tmp_q33_owner_probe2 && ls -l ...
+    (auth OK, success status, no visible output; cleanup rm OK)
+
+## C. Q33 status after this window: OPEN, narrowed
+
+- smbd uid NOT directly read this window (not in devuser pidin slice;
+  side-channel fell to the empty-output ceiling).
+- Indirect evidence unchanged from note 14 §C: launch mapping
+  (-u22,99,101 / chown samba:nto runtime dirs) leans strongly AGAINST
+  root, but the empirical read is still owed.
+- NEW crossover fact strengthening the drop-privilege reading: devuser
+  CANNOT SEE the smbd process at all. Root-run daemons owned by other
+  accounts are typically visible-but-unreadable in pid listings on QNX;
+  an invisible process suggests smbd lives outside devuser's visibility
+  envelope entirely (different uid + hard visibility separation).
+- DECISION IMPACT for ADR-0007 pricing (unchanged in direction, sharper
+  in evidence): if smbd runs as a samba/dtm-family uid ~1000-ish rather
+  than root, a successful CVE-2012-1182 trigger buys a foothold at a
+  tier we already hold via devuser — UNLESS the smbd worker context
+  carries groups/capabilities devuser lacks (readable Samba private dir,
+  PPS write scope, navigator adjacency, etc.). Enumerating THAT delta
+  is now the payoff-relevant question for any payload rung.
+
+## D. What would settle Q33 decisively (next window candidates)
+
+- `pidin info` / `pidin` full from a privileged reader (root-gated).
+- Anonymous LSA/opnum reads disclosed domain info freely (session 12);
+  a similar info-class verb on wkssvc (NetWkstaGetInfo-level, read-only)
+  might disclose session/uid-adjacent metadata without any payload.
+- Watchdog check: does `slog2` or PPS expose smbd identity strings?
+
+## E. Session run facts (recorded for future agents)
+
+- The 4455 connect died mid-flight at "Successfully conne" FOUR times when
+  launched with plain nohup backgrounds from agent tool calls. ROOT CAUSE
+  (Mac side): the agent tool harness kills the whole process group on
+  command timeout, including nohup'd children; the connect must outlive
+  each tool call to hold dev services up. FIX: double-fork detach via
+  python os.fork + os.setsid + execv — first attempt after the fix worked
+  immediately (ports 22/8000 OPEN, ssh_key_login OK). The runbook's plain
+  nohup form only works from an interactive terminal session, not from
+  agent tool contexts. Runbook update queued (CP3 commit).

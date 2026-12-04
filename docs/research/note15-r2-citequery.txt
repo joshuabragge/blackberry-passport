@@ -1,0 +1,69 @@
+total wkssvc cites 0x2b4000-0x2cd400: 235
+
+== cites for line groups 3300-4400 (mapped container/union candidates) ==
+line 3615: ['0x2be23a']
+line 3619: ['0x2be27a', '0x2be29e', '0x2be2b4', '0x2be2cc']
+line 3625: ['0x2be316']
+line 3633: ['0x2be436']
+line 3637: ['0x2be476', '0x2be49a', '0x2be4b0', '0x2be4c8']
+line 3643: ['0x2be510']
+line 3645: ['0x2be554']
+line 3759: ['0x2bed50']
+line 3763: ['0x2bed90', '0x2bedb4', '0x2bedca', '0x2bede2']
+line 3769: ['0x2bee2c']
+line 3777: ['0x2bef4c']
+line 3781: ['0x2bef8c', '0x2befb0', '0x2befc6', '0x2befde']
+line 3787: ['0x2bf026']
+line 3789: ['0x2bf06a']
+line 3920: ['0x2bfa80']
+line 3924: ['0x2bfac0', '0x2bfae4', '0x2bfafa', '0x2bfb12']
+line 3930: ['0x2bfb5c']
+line 3938: ['0x2bfc7c']
+line 3942: ['0x2bfcbc', '0x2bfce0', '0x2bfcf6', '0x2bfd0e']
+line 3948: ['0x2bfd56']
+line 3950: ['0x2bfd9a']
+line 4169: ['0x2c0af4']
+line 4173: ['0x2c0b34', '0x2c0b58', '0x2c0b6e', '0x2c0b86']
+line 4179: ['0x2c0bd0']
+line 4187: ['0x2c0cf0']
+line 4191: ['0x2c0d30', '0x2c0d54', '0x2c0d6a', '0x2c0d82']
+line 4197: ['0x2c0dca']
+line 4199: ['0x2c0e0e']
+line 4336: ['0x2c18a0']
+line 4340: ['0x2c18e0', '0x2c1904', '0x2c191a', '0x2c1932']
+line 4346: ['0x2c197c']
+line 4354: ['0x2c1a9c']
+line 4358: ['0x2c1adc', '0x2c1b00', '0x2c1b16', '0x2c1b2e']
+line 4364: ['0x2c1b76']
+line 4366: ['0x2c1bba']
+
+== cites in 0x2b5964's own body (identify twin-loop function) ==
+  0x2b5f0a -> line 1527
+  0x2b5f40 -> line 1531
+  0x2b6060 -> line 1539
+  0x2b6096 -> line 1543
+  0x2b61b6 -> line 1551
+  0x2b65ce -> line 1621
+  0x2b65f2 -> line 1621
+  0x2b6608 -> line 1621
+  0x2b6620 -> line 1621
+  0x2b6676 -> line 1629
+  0x2b66b4 -> line 1631
+  0x2b66d8 -> line 1631
+  0x2b6700 -> line 1631
+  0x2b672c -> line 1631
+  0x2b675e -> line 1633
+  0x2b681c -> line 1640
+  0x2b6840 -> line 1641
+  0x2b6c1a -> line 1732
+  0x2b6c3e -> line 1732
+  0x2b6c54 -> line 1732
+  0x2b6c6c -> line 1732
+  0x2b6cc2 -> line 1742
+  0x2b6ce6 -> line 1742
+  0x2b6cfc -> line 1742
+  0x2b6d14 -> line 1742
+  0x2b6d94 -> line 1757
+  0x2b6dd8 -> line 1759
+  0x2b6e0e -> line 1766
+  0x2b6e52 -> line 1768

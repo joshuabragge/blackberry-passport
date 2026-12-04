@@ -1,0 +1,80 @@
+            0x0001dc40      494b           ldr r3, [0x0001dd68]        ; [0x1dd68:4]=0x369032 "mba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1862"
+            0x0001dc42      7b44           add r3, pc
+            0x0001dc44      1b68           ldr r3, [r3]
+            0x0001dc46      002b           cmp r3, 0
+        ,=< 0x0001dc48      09db           blt 0x1dc5e
+        |   0x0001dc4a      484b           ldr r3, [0x0001dd6c]        ; [0x1dd6c:4]=0x369028 "37/dist/samba-3.0.37/source/librpc/gen_ndr/ndr_wkssvc.c:1862"
+        |   0x0001dc4c      7b44           add r3, pc
+        |   0x0001dc4e      1b68           ldr r3, [r3]
+        |   0x0001dc50      07f11805       add.w r5, r7, 0x18
+        |   0x0001dc54      1846           mov r0, r3
+        |   0x0001dc56      faf7f9f8       bl 0x17e4c
+        |   0x0001dc5a      0346           mov r3, r0
+        |   0x0001dc5c      2b60           str r3, [r5]
+        `-> 0x0001dc5e      f2f707fb       bl 0x10270
+            0x0001dc62      0346           mov r3, r0
+            0x0001dc64      1846           mov r0, r3
+            0x0001dc66      fdf79ff9       bl 0x1afa8
+            0x0001dc6a      07f10803       add.w r3, r7, 8
+            0x0001dc6e      1b68           ldr r3, [r3]
+            0x0001dc70      002b           cmp r3, 0
+        ,=< 0x0001dc72      18d0           beq 0x1dca6
+        |   0x0001dc74      f3f7d2fb       bl 0x1141c
+        |   0x0001dc78      0346           mov r3, r0
+        |   0x0001dc7a      012b           cmp r3, 1
+        |   0x0001dc7c      ccbf           ite gt
+        |   0x0001dc7e      0023           movle r3, 0
+        |   0x0001dc80      0123           movs r3, 1
+        |   0x0001dc82      3b4a           ldr r2, [0x0001dd70]        ; [0x1dd70:4]=0x2ca108
+        |   0x0001dc84      7a44           add r2, pc
+        |   0x0001dc86      1046           mov r0, r2
+        |   0x0001dc88      1946           mov r1, r3
+        |   0x0001dc8a      f9f76ffa       bl 0x1716c
+        |   0x0001dc8e      f3f711fd       bl 0x116b4
+        |   0x0001dc92      0346           mov r3, r0
+        |   0x0001dc94      002b           cmp r3, 0
+       ,==< 0x0001dc96      06d0           beq 0x1dca6
+       ||   0x0001dc98      364b           ldr r3, [0x0001dd74]        ; [0x1dd74:4]=0x2ca0fa
+       ||   0x0001dc9a      7b44           add r3, pc
+       ||   0x0001dc9c      1846           mov r0, r3
+       ||   0x0001dc9e      4ff00001       mov.w r1, 0
+       ||   0x0001dca2      f9f763fa       bl 0x1716c
+       ``-> 0x0001dca6      fdf72dfc       bl 0x1b504
+            0x0001dcaa      00f0e3fb       bl 0x1e474
+            0x0001dcae      fdf7a7fd       bl 0x1b800
+            0x0001dcb2      314b           ldr r3, [0x0001dd78]        ; [0x1dd78:4]=0x368c48 "dr_wkssvc.c:1742"
+            0x0001dcb4      7b44           add r3, pc
+            0x0001dcb6      4ff00102       mov.w r2, 1
+            0x0001dcba      1a60           str r2, [r3]
+            0x0001dcbc      2f4b           ldr r3, [0x0001dd7c]        ; [0x1dd7c:4]=0x368c3a "brpc/gen_ndr/ndr_wkssvc.c:1742"
+            0x0001dcbe      7b44           add r3, pc
+            0x0001dcc0      1b68           ldr r3, [r3]
+            0x0001dcc2      002b           cmp r3, 0
+        ,=< 0x0001dcc4      0fd0           beq 0x1dce6
+        |   0x0001dcc6      2e4b           ldr r3, [0x0001dd80]        ; [0x1dd80:4]=0x368c3c "pc/gen_ndr/ndr_wkssvc.c:1742"
+        |   0x0001dcc8      7b44           add r3, pc
+        |   0x0001dcca      d3f85c32       ldr.w r3, [r3, 0x25c]
+        |   0x0001dcce      002b           cmp r3, 0
+       ,==< 0x0001dcd0      09d0           beq 0x1dce6
+       ||   0x0001dcd2      4ff0ff30       mov.w r0, -1
+       ||   0x0001dcd6      2b4b           ldr r3, [0x0001dd84]        ; [0x1dd84:4]=0x2c7f98
+       ||   0x0001dcd8      7b44           add r3, pc
+       ||   0x0001dcda      1946           mov r1, r3
+       ||   0x0001dcdc      2a4b           ldr r3, [0x0001dd88]        ; [0x1dd88:4]=0x2ca0be
+       ||   0x0001dcde      7b44           add r3, pc
+       ||   0x0001dce0      1a46           mov r2, r3
+       ||   0x0001dce2      fbf7cffa       bl 0x19284
+       ``-> 0x0001dce6      eef1affc       bl 0x20c648
+            0x0001dcea      07f11803       add.w r3, r7, 0x18
+            0x0001dcee      1b68           ldr r3, [r3]
+            0x0001dcf0      1846           mov r0, r3
+            0x0001dcf2      084b           ldr r3, [0x0001dd14]        ; [0x1dd14:4]=0x540
+            0x0001dcf4      e358           ldr r3, [r4, r3]
+            0x0001dcf6      d7f82424       ldr.w r2, [r7, 0x424]
+            0x0001dcfa      1b68           ldr r3, [r3]
+            0x0001dcfc      9a42           cmp r2, r3
+        ,=< 0x0001dcfe      01d0           beq 0x1dd04
+        |   0x0001dd00      f0f7b8e9       blx sym.imp.__stack_chk_fail
+        `-> 0x0001dd04      07f12807       add.w r7, r7, 0x28
+            0x0001dd08      07f58067       add.w r7, r7, 0x400
+            0x0001dd0c      bd46           mov sp, r7

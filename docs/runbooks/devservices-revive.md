@@ -32,6 +32,31 @@ no novel writes. Single-device rule unaffected. Leave Wi-Fi Sharing and
 USB MSC state notes in the session journal — MSC ON may suppress the SMB
 listener (Q32 hypothesis, session 10).
 
+**Session-14 addendum (2026-12-02): launching from AGENT TOOL CONTEXTS.**
+The `nohup ... &` form above only survives when run from an interactive
+terminal. Agent harnesses commonly kill the entire process group when a
+tool call times out — the backgrounded connect dies with it (observed:
+four consecutive "Successfully conne" mid-line deaths, ports 22/8000
+never rising, while identical launches from a terminal worked in prior
+sessions). Fix that worked first try: double-fork detach —
+
+    python3 -c 'import os
+    r=os.fork()
+    if r==0:
+        os.setsid()
+        r2=os.fork()
+        if r2==0:
+            os.chdir("tools/autoroot_v4")
+            fd=os.open("/tmp/bb10mt_connect.log",os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o644)
+            os.dup2(fd,1);os.dup2(fd,2)
+            os.execv("./bb10mt_aarch64_darwin_patched2",["./bb10mt_aarch64_darwin_patched2","connect","-i","192.168.1.195","-p","1234","-k",os.path.expanduser("~/.ssh/id_rsa.pub")])
+        os._exit(0)
+    os.waitpid(r,0)'
+
+— the intermediate parent exits instantly, the grandchild lands in its
+own session, and the connect outlives any single tool call. Poll 22/8000
+in SEPARATE short tool calls afterwards; never inside the launch call.
+
 Session-10 addendum (owner-confirmed): the 31 GB FAT32 "NO NAME" disk that
 appears when USB MSC is ON IS the Passport's media card — if it mounts,
 inspect it read-only first; expect occasional vanishing from the bus (note

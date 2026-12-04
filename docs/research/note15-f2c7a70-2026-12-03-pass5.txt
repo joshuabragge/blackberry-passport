@@ -1,0 +1,72 @@
+            ; XREFS: CALL 0x002c7cb2  CALL 0x002c7dce  CALL 0x002c7e8e  
+            ; XREFS: CALL 0x002c7eba  CALL 0x002c7ee6  CALL 0x002c82a0  
+            ; XREFS: CALL 0x002c8336  CALL 0x002c84b8  CALL 0x002c853e  
+/ 138: fcn.002c7a70 (int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4);
+| `- args(r0, r1, r2, r3) vars(6:sp[0x8..0x20])
+|           0x002c7a70      80b5           push {r7, lr}
+|           ; DATA XREF from fcn.00020c98 @ 0x20f48(r)
+|           0x002c7a72      86b0           sub sp, 0x18
+|           0x002c7a74      00af           add r7, sp, 0
+|           0x002c7a76      f860           str r0, [var_ch]            ; arg1
+|           0x002c7a78      b960           str r1, [var_8h]            ; arg2
+|           0x002c7a7a      7a60           str r2, [var_4h]            ; arg3
+|           0x002c7a7c      3b60           str r3, [r7]                ; arg4
+|           0x002c7a7e      f868           ldr r0, [var_ch]
+|           0x002c7a80      4ff01001       mov.w r1, 0x10
+|           0x002c7a84      1d4b           ldr r3, [0x002c7afc]        ; [0x2c7afc:4]=0xa7cee
+|           0x002c7a86      7b44           add r3, pc                  ; 0x36f778 ; "struct ndr_token_list"
+|           0x002c7a88      1a46           mov r2, r3
+|           0x002c7a8a      43f72ffe       bl fcn.0020b6ec
+|           0x002c7a8e      0346           mov r3, r0
+|           0x002c7a90      7b61           str r3, [var_clob_14h]
+|           0x002c7a92      7b69           ldr r3, [var_clob_14h]
+|           0x002c7a94      002b           cmp r3, 0
+|       ,=< 0x002c7a96      04d1           bne 0x2c7aa2
+|       |   0x002c7a98      4ff01703       mov.w r3, 0x17
+|       |   0x002c7a9c      ccf20003       movt r3, 0xc000
+|      ,==< 0x002c7aa0      26e0           b 0x2c7af0
+|      ||   ; CODE XREF from fcn.002c7a70 @ 0x2c7a96(x)
+|      |`-> 0x002c7aa2      7b69           ldr r3, [var_clob_14h]
+|      |    0x002c7aa4      7a68           ldr r2, [var_4h]
+|      |    0x002c7aa6      9a60           str r2, [r3, 8]
+|      |    0x002c7aa8      7b69           ldr r3, [var_clob_14h]
+|      |    0x002c7aaa      3a68           ldr r2, [r7]
+|      |    0x002c7aac      da60           str r2, [r3, 0xc]
+|      |    0x002c7aae      bb68           ldr r3, [var_8h]
+|      |    0x002c7ab0      1b68           ldr r3, [r3]
+|      |    0x002c7ab2      002b           cmp r3, 0
+|      |,=< 0x002c7ab4      0bd1           bne 0x2c7ace
+|      ||   0x002c7ab6      bb68           ldr r3, [var_8h]
+|      ||   0x002c7ab8      7a69           ldr r2, [var_clob_14h]
+|      ||   0x002c7aba      1a60           str r2, [r3]
+|      ||   0x002c7abc      7b69           ldr r3, [var_clob_14h]
+|      ||   0x002c7abe      4ff00002       mov.w r2, 0
+|      ||   0x002c7ac2      5a60           str r2, [r3, 4]
+|      ||   0x002c7ac4      7b69           ldr r3, [var_clob_14h]
+|      ||   ; DATA XREF from fcn.000b5524 @ 0xb5534(r)
+|      ||   0x002c7ac6      5a68           ldr r2, [r3, 4]
+|      ||   0x002c7ac8      7b69           ldr r3, [var_clob_14h]
+|      ||   0x002c7aca      1a60           str r2, [r3]
+|     ,===< 0x002c7acc      0ee0           b 0x2c7aec
+|     |||   ; CODE XREF from fcn.002c7a70 @ 0x2c7ab4(x)
+|     ||`-> 0x002c7ace      bb68           ldr r3, [var_8h]
+|     ||    0x002c7ad0      1b68           ldr r3, [r3]
+|     ||    0x002c7ad2      7a69           ldr r2, [var_clob_14h]
+|     ||    0x002c7ad4      5a60           str r2, [r3, 4]
+|     ||    0x002c7ad6      bb68           ldr r3, [var_8h]
+|     ||    0x002c7ad8      1a68           ldr r2, [r3]
+|     ||    0x002c7ada      7b69           ldr r3, [var_clob_14h]
+|     ||    0x002c7adc      1a60           str r2, [r3]
+|     ||    0x002c7ade      7b69           ldr r3, [var_clob_14h]
+|     ||    0x002c7ae0      4ff00002       mov.w r2, 0
+|     ||    0x002c7ae4      5a60           str r2, [r3, 4]
+|     ||    0x002c7ae6      bb68           ldr r3, [var_8h]
+|     ||    0x002c7ae8      7a69           ldr r2, [var_clob_14h]
+|     ||    0x002c7aea      1a60           str r2, [r3]
+|     ||    ; CODE XREF from fcn.002c7a70 @ 0x2c7acc(x)
+|     `---> 0x002c7aec      4ff00003       mov.w r3, 0
+|      |    ; CODE XREF from fcn.002c7a70 @ 0x2c7aa0(x)
+|      `--> 0x002c7af0      1846           mov r0, r3
+|           0x002c7af2      07f11807       add.w r7, r7, 0x18
+|           0x002c7af6      bd46           mov sp, r7
+\           0x002c7af8      80bd           pop {r7, pc}

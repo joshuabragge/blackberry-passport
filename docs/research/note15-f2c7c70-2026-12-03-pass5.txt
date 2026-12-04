@@ -1,0 +1,55 @@
+            ; XREFS(37)
+/ 98: fcn.002c7c70 (int32_t arg1, void *arg2);
+| `- args(r0, r1) vars(6:sp[0xc..0x28])
+|           0x002c7c70      90b5           push {r4, r7, lr}
+|           0x002c7c72      87b0           sub sp, 0x1c
+|           0x002c7c74      00af           add r7, sp, 0
+|           0x002c7c76      7860           str r0, [var_4h]            ; arg1
+|           0x002c7c78      3960           str r1, [r7]                ; arg2
+|           0x002c7c7a      164c           ldr r4, [0x002c7cd4]        ; [0x2c7cd4:4]=0xb5380
+|           0x002c7c7c      7c44           add r4, pc                  ; 0x37d000
+|                                                                      ; global.0x37d000
+|                                                                      [22] -rw- section size 1904 named .got
+|           0x002c7c7e      164b           ldr r3, [0x002c7cd8]        ; [0x2c7cd8:4]=0x540
+|           0x002c7c80      e358           ldr r3, [r4, r3]            ; 0x37d540
+|                                                                      ; reloc.__stack_chk_guard
+|           0x002c7c82      1b68           ldr r3, [r3]
+|           0x002c7c84      7b61           str r3, [var_14h]
+|           0x002c7c86      07f10c03       add.w r3, r7, 0xc
+|           0x002c7c8a      7868           ldr r0, [var_4h]
+|           0x002c7c8c      4ff00101       mov.w r1, 1
+|           ; DATA XREF from fcn.00020c98 @ 0x20d2a(r)
+|           0x002c7c90      1a46           mov r2, r3
+|           0x002c7c92      fbf7c3fd       bl fcn.002c381c
+|           0x002c7c96      0346           mov r3, r0
+|           0x002c7c98      3b61           str r3, [var_clob_10h]
+|           0x002c7c9a      3b69           ldr r3, [var_clob_10h]
+|           ; DATA XREF from fcn.000205dc @ 0x209a2(r)
+|           0x002c7c9c      002b           cmp r3, 0
+|       ,=< 0x002c7c9e      01d0           beq 0x2c7ca4
+|       |   0x002c7ca0      3b69           ldr r3, [var_clob_10h]
+|      ,==< 0x002c7ca2      09e0           b 0x2c7cb8
+|      ||   ; CODE XREF from fcn.002c7c70 @ 0x2c7c9e(x)
+|      |`-> 0x002c7ca4      7b68           ldr r3, [var_4h]
+|      |    0x002c7ca6      03f11c02       add.w r2, r3, 0x1c
+|      |    0x002c7caa      fb68           ldr r3, [var_ch]            ; int32_t arg4
+|      |    0x002c7cac      7868           ldr r0, [var_4h]            ; int32_t arg1
+|      |    0x002c7cae      1146           mov r1, r2                  ; int32_t arg2
+|      |    0x002c7cb0      3a68           ldr r2, [r7]                ; int32_t arg3
+|      |    0x002c7cb2      fff7ddfe       bl fcn.002c7a70
+|      |    0x002c7cb6      0346           mov r3, r0
+|      |    ; DATA XREF from case.default.0x20846 @ +0xb8(r)
+|      |    ; CODE XREF from fcn.002c7c70 @ 0x2c7ca2(x)
+|      `--> 0x002c7cb8      1846           mov r0, r3
+|           0x002c7cba      074b           ldr r3, [0x002c7cd8]        ; [0x2c7cd8:4]=0x540
+|           0x002c7cbc      e358           ldr r3, [r4, r3]            ; 0x37d540
+|                                                                      ; reloc.__stack_chk_guard
+|           0x002c7cbe      7a69           ldr r2, [var_14h]
+|           0x002c7cc0      1b68           ldr r3, [r3]
+|           0x002c7cc2      9a42           cmp r2, r3
+|       ,=< 0x002c7cc4      01d0           beq 0x2c7cca
+|       |   0x002c7cc6      46f5d6e9       blx sym.imp.__stack_chk_fail ; void __stack_chk_fail(void)
+|       |   ; CODE XREF from fcn.002c7c70 @ 0x2c7cc4(x)
+|       `-> 0x002c7cca      07f11c07       add.w r7, r7, 0x1c
+|           0x002c7cce      bd46           mov sp, r7
+\           0x002c7cd0      90bd           pop {r4, r7, pc}
