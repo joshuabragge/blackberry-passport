@@ -45,6 +45,17 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-04 (session 16, rung 0): ADR-0009 ACCEPTED and executed to its
+  first gate — live-binary MISMATCH found; verdict transfer invalidated;
+  rung 2 self-vetoed pending the 10.3.3.2137 re-carve (Q37).** Read-only
+  device window: baseline holds (445/139 serving), but /usr/sbin/smbd on
+  the live device (3,673,888 bytes, 2018-02-21) is NOT the 10.3.2.159
+  carve the note-18 VULNERABLE verdict was rendered against (3,694,368
+  bytes). Process-discipline win: the ADR's own rung-0 pre-flight caught
+  the wrong-binary premise before any trigger work; rung 1 deferred
+  (zero-risk sequencing), rung 2 vetoed until the live-train smbd is
+  carved and re-judged offline. Analysis: note 19; Q37 opened.
+
 - **2026-12-04 (session 15, verdict): CVE-2012-0870 = VULNERABLE on the
   device's smbd (Q35 ANSWERED POSITIVE); ADR-0009 payload ladder PROPOSED
   (owner gate).** Executed note 16's pre-committed binary-phase plan in a
