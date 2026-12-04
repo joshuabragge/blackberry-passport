@@ -729,3 +729,59 @@ read-only launch-state diagnosis. After recovery: rung 1 executes
 immediately (benign chain), then the rung-2 gate re-presents to the
 owner. Related: Q33 (uid/capability), note 19 F3 (respawn observability).
 Status: OPEN, blocked on device action (owner).
+
+## Q38 (opened 2026-12-04, ADR-0010 P2): is there a SOFTWARE-ONLY path to
+boot a Nura/postmarketOS-family kernel on this Passport?
+
+The community's demonstrated Android-conversion route historically
+required eMMC chip replacement (hardware surgery, excluded by ADR-0001).
+The Nura wiki lists wolverine as "Bootloader unlocked", but the WRITE
+PATH behind that status is undocumented in our sources: nobody has
+published a software-only flash/boot sequence for retail-wolverine
+hardware. If the unlock presumes a rooted QNX host writing raw eMMC
+(Q13's lane) or an unexploited BootROM write capability, it may satisfy
+ADR-0001; if it presumes chip-level access, it does not.
+Why: this is THE gating fact for the endgame (P2 exit gate); committing
+to P3 without answering it risks building toward a wall.
+Cheapest test: dossier work — wolverine pmOS/Nura page history, Q30/pmm-
+infrastructure repos, contributor outreach (Wilcomder, BotchedRPR), and
+the Q13 boot-chain survey under provisioned root. All read-only.
+Status: OPEN (P2, WI0's first child item).
+
+## Q39 (opened 2026-12-04, ADR-0010 P2): what is the ACTUAL state of the
+wolverine Nura/pmOS port — who booted it, by what mechanism, is it
+maintained?
+
+The Nura wiki "All devices" list and the pmOS wolverine page CONTRADICT
+each other (booting/"Bootloader unlocked" vs "Not booting"), suggesting
+stale data on at least one side. Unknowns: which wiki reflects reality,
+which kernel branch (if any) the port rides on, what currently functions
+(USB net? screen? serial?), and whether the named contributors
+(Wilcomder, BotchedRPR) are still active.
+Why: determines whether P3 is "adopt and maintain an existing port" or
+"revive a dead one" — radically different effort estimates.
+Cheapest test: pure dossier work (wiki history, pmaports/gitlab search,
+Discord, direct contributor contact). Zero device interaction.
+Status: OPEN (P2, WI0's second child item).
+
+## Q40 (opened 2026-12-04, ADR-0010 P1/R0): which 10.3.3.3216 flavour
+(retail vs DEV-signed) does the provisioning flash target, given Q24
+and the channel-survival requirement?
+
+Our unit runs a DEV-signed 10.3.3.3216 train (Q24 evidence: BootROM
+branding, developer build user, AutoRoot 4455 listeners, no dev-mode
+deploy port). The verified retail 3216 SetupBypass image (note 20
+manifest) is RETAIL-signed. Flashing retail likely DESTROYS the
+AutoRoot 4455 daemon, dev-mode sshd, and devuser channels we depend on —
+but the whole POINT of P1 is that provisioned root replaces those
+channels, so loss may be acceptable or even desirable (clean slate).
+Counter-consideration: a DEV-flavour 3216 would preserve dev-mode
+behaviour and accept fake-signature repacks (grave35/grave35 note in
+note 08); dev 3216 autoloaders were historically distributed (IA holds
+10.3.3.498 dev).
+Why: the FIRST rung of the P1 ladder; wrong-flavour flash wastes the one
+approved destructive action or silently drops recovery channels.
+Cheapest test: host-side inventory of obtainable 3216 flavours + decision
+against the channel matrix (research/connection-channel-matrix.md). No
+device interaction.
+Status: OPEN (P1 R0, first action of the provisioning track).

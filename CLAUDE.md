@@ -35,10 +35,13 @@ Never run destructive flashes outside the documented downgrade test (Q4 in
   to one session without progress.
 - `docs/journal/` — one dated entry per work session, newest at top.
 
-Main line is A1 (graft: hosted Linux userland + syscall bridge over the QNX
-kernel). Background probes: A2 (EDL), A3 (autoloaders/downgrade), A4 (SD
-scan). Reserves: A5 (signature fuzzing, continuous compute), A6 (updater
-pipeline), A8 (kexec), A9 (TrustZone).
+Endgame is Nura (postmarketOS-family Linux) on this device, software-only
+(ADR-0010, 2026-12-04): P1 provisioned root via the controlled flash
+ladder R0-R4, P2 boot-path recon (Q38/Q39), P3 Nura bring-up +
+maintenance. The former main line A1 (graft toward L2) is the FALLBACK
+track, dormant. ADR-0009 rung 2 is parked as owner-gated insurance.
+Background probes: A2 (EDL, identification only), A3 (corpus), A4 (SD
+scan). Reserves: A5, A6, A8, A9.
 
 ## Conventions
 
