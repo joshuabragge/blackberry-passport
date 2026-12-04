@@ -714,3 +714,18 @@ unchanged: owner go/no-go + fresh snapshot + respawn plan first). Caveat
 recorded: size match is strong but not a byte-level hash match; the
 carrier/developer-variation check (copy live smbd out over SSH, compare
 sha256) remains a cheap pre-rung-2 confirmation.
+
+## Q38 (opened 2026-12-04, session 18 / note 21): why are smbd+nmbd wedged on the live device, and what restores them?
+
+Opened: note 21 F1/F2. Both daemons silent (TCP 445/139 accept but never
+service; UDP 137 no reply) while listeners persist in netstat, Wi-Fi
+Sharing toggle confirmed ON, SSH healthy. Wedge predates session 16 (note
+19 F4). Launcher analysis (note 14) says smbd runs under a restart
+supervisor (-t 3600 -l 10) — the wedge outlasting that window implies
+either "stopped, not crashed" state or a dead supervisor; both are
+evidence inputs for the rung-2 respawn precondition. Recovery ladder:
+Wi-Fi Sharing toggle off/on (runs launcher stop/start) → device reboot →
+read-only launch-state diagnosis. After recovery: rung 1 executes
+immediately (benign chain), then the rung-2 gate re-presents to the
+owner. Related: Q33 (uid/capability), note 19 F3 (respawn observability).
+Status: OPEN, blocked on device action (owner).

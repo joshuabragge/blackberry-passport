@@ -1,0 +1,26 @@
+Session 18 (ADR-0009 rung 1 prep), 2026-12-04. All probes read-only,
+ordinary-traffic equivalents. Zero payload content beyond a standard
+SMB1 NEGOTIATE / NetBIOS session request.
+
+Client probes from Mac (192.168.1.72):
+- 445: SMB1 NEGOTIATE (5 core dialects) -> TCP accepted; NO reply (12s timeout)
+- 445: SMB1 NEGOTIATE + "SMB 2.002" (multi-dialect) -> TCP accepted; NO reply
+- 139: RFC-1001 NetBIOS session request (*SMBSERVER / device name) -> TCP
+  accepted; NO reply
+- 139: NBT + NEGOTIATE -> same
+- 169.254.0.1:445 (link-local) -> TCP accepted; NO reply
+- UDP 137 NBSTAT (nmbd) -> NO reply
+- Hold-open probe: connection to 445 held 25s with NEGOTIATE outstanding ->
+  NO reply for the full duration (connection never serviced)
+
+Device-side (durable devuser publickey SSH):
+- /usr/sbin/smbd size/date confirmed again: 3,673,888 / Feb 21 2018
+- byte-level confirmation attempt: cp /usr/sbin/smbd -> PERMISSION DENIED
+  (root:nto, mode 750) -> devuser cannot read the live binary; blocked
+- netstat: LISTEN entries persist for 445/139 on LAN, link-local, loopback
+- Wi-Fi Sharing toggle: confirmed ON by owner (2026-12-04)
+
+Verdict: TCP completes at kernel level on all SMB ports (accept backlog),
+but no application ever services the connections; nmbd equally silent.
+The wedge PREDATES session 16 (first observed at rung 0, note 19 F4).
+Nothing in sessions 16-18 sent any payload beyond the probes listed.
