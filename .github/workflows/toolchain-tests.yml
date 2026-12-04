@@ -1,0 +1,26 @@
+name: toolchain-tests
+
+# CI for the committed disasm toolchain (ADR-0008 tooling mandate).
+# Runs the regression suite pinning the note-15 traps. Capstone is the
+# only dependency; fixtures are inline/in-repo (no device artifacts).
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/disasm/**'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/disasm/**'
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install capstone
+      - name: Regression tests (note-15 traps)
+        run: python scripts/disasm/tests/test_toolchain.py

@@ -67,6 +67,20 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-04 (governance, post session-14 review): committed disasm
+  toolchain landed (`scripts/disasm/`) — loop census, pool resolver,
+  CVE-2012-1182 signature matcher, GT builder; note-15 traps pinned as
+  CI regression tests.** Every utility encodes a real session-14
+  mistake: capstone-based loop census (replaces the hand-rolled encoder
+  masks that miscounted add-pc sites three times), value+(pc+4) pool
+  resolution with section classification (the nearest-string-coloring
+  trap, pinned to the 0x368da4->0x386c76 .bss counterexample), and a
+  vulnerable-vs-patched loop-head classifier with MIXED-verdict support
+  mirroring the executed verdict path (851abd8). Six regression tests,
+  all passing; CI workflow runs them on every PR touching
+  scripts/disasm/. Future verdict-class questions run through this
+  toolchain.
+
 - **2026-12-04 (governance, post session-14 review): playbook v2
   termination rules + ADR-0008 proposed (doc-lint CI, committed-tooling
   mandate, source manifest).** Root-caused the note-15 five-pass stall
