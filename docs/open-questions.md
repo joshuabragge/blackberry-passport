@@ -730,62 +730,57 @@ immediately (benign chain), then the rung-2 gate re-presents to the
 owner. Related: Q33 (uid/capability), note 19 F3 (respawn observability).
 Status: OPEN, blocked on device action (owner).
 
-## Q38 (opened 2026-12-04, ADR-0010 P2): is there a SOFTWARE-ONLY path to
-boot a Nura/postmarketOS-family kernel on this Passport?
+## Q39 PROGRESS UPDATE (2026-12-04, WI0 first sweep — note 22)
 
-The community's demonstrated Android-conversion route historically
-required eMMC chip replacement (hardware surgery, excluded by ADR-0001).
-The Nura wiki lists wolverine as "Bootloader unlocked", but the WRITE
-PATH behind that status is undocumented in our sources: nobody has
-published a software-only flash/boot sequence for retail-wolverine
-hardware. If the unlock presumes a rooted QNX host writing raw eMMC
-(Q13's lane) or an unexploited BootROM write capability, it may satisfy
-ADR-0001; if it presumes chip-level access, it does not.
-Why: this is THE gating fact for the endgame (P2 exit gate); committing
-to P3 without answering it risks building toward a wall.
-Cheapest test: dossier work — wolverine pmOS/Nura page history, Q30/pmm-
-infrastructure repos, contributor outreach (Wilcomder, BotchedRPR), and
-the Q13 boot-chain survey under provisioned root. All read-only.
-Status: OPEN (P2, WI0's first child item).
+Partial answers, Q39 remains OPEN. Established: BotchedRPR = Igor
+(mastodon.social/@botchedrpr), an active 2025-26 pmOS porter (CMF Phone
+1: U-Boot w/ UFS + USB gadget, display on 6.17-rc4) — the outreach path
+exists. No wolverine package found in pmaports (archived/mirrors); Nura
+wiki buckets wolverine as "booting, not packaged". Android conversion
+commercialized (Zinwa P26, official LineageOS, HARDWARE conversion kit)
+— consistent with Q5(b)/ADR-0001 exclusion. NEW SUB-QUESTION (decisive
+for Q38): does the Nura row's "Bootloader unlocked" describe converted
+(Android-conversion) hardware rather than a software-unlocked retail
+unit? The wolverine Nura device page is Anubis-protected (unread by
+us). Two owner-side next actions recorded in
+docs/notepads/wi0-wolverine-dossier-notepad.md (read page in browser;
+message Igor). Cheapest resolution unchanged: contributor outreach.
 
-## Q39 (opened 2026-12-04, ADR-0010 P2): what is the ACTUAL state of the
-wolverine Nura/pmOS port — who booted it, by what mechanism, is it
-maintained?
+## Q39 PROGRESS UPDATE (2026-12-04, WI0 first sweep — note 22)
 
-The Nura wiki "All devices" list and the pmOS wolverine page CONTRADICT
-each other (booting/"Bootloader unlocked" vs "Not booting"), suggesting
-stale data on at least one side. Unknowns: which wiki reflects reality,
-which kernel branch (if any) the port rides on, what currently functions
-(USB net? screen? serial?), and whether the named contributors
-(Wilcomder, BotchedRPR) are still active.
-Why: determines whether P3 is "adopt and maintain an existing port" or
-"revive a dead one" — radically different effort estimates.
-Cheapest test: pure dossier work (wiki history, pmaports/gitlab search,
-Discord, direct contributor contact). Zero device interaction.
-Status: OPEN (P2, WI0's second child item).
+Partial answers, Q39 remains OPEN. Established (sources retrieved
+2026-12-04, see note 22): BotchedRPR = Igor, author of the KEY2 kibo
+unlock payload and former maintainer of official LineageOS 22.2 for KEY2
+— a live outreach target with BlackBerry-porting competence (hubs: XDA,
+r/blackberry, BlackBerry Android Hideout Discord); Wilcomder still
+unidentified. No wolverine package surfaced in pmaports searches
+(absence unproven; direct tree check owed). The wiki contradiction
+stands and gains a reconciliation lead: Wikipedia (citing the pmOS wiki
+and Legacy Portable Computing wiki) states the Passport secure
+bootloader cannot be software-unlocked and that eMMC replacement is the
+documented alt-OS route (Balika011 LineageOS 18.1) — raising the
+probability that the Nura "Bootloader unloaded/unlocked" row describes
+converted hardware. POSITIVE for P1: the IkerXD1437 v2.0.0 release is
+a hardware-proven retail-3216 + SetupBypass + AutoRoot v4 + OpenSSH
+build — independent corroboration of the exact ADR-0010 P1 provisioning
+stack (retail flavour; feeds Q40; supply-chain rule still requires
+building our own). Cheapest resolution unchanged: contributor outreach +
+browser read of the Anubis-protected Nura wolverine page.
 
-## Q40 (opened 2026-12-04, ADR-0010 P1/R0): which 10.3.3.3216 flavour
-(retail vs DEV-signed) does the provisioning flash target, given Q24
-and the channel-survival requirement?
+## Q39 SECOND PROGRESS + Q38 CONTRADICTION RESOLVED (2026-12-04, owner browser read — note 22 amendment)
 
-Our unit runs a DEV-signed 10.3.3.3216 train (Q24 evidence: BootROM
-branding, developer build user, AutoRoot 4455 listeners, no dev-mode
-deploy port). The verified retail 3216 SetupBypass image (note 20
-manifest) is RETAIL-signed. Flashing retail likely DESTROYS the
-AutoRoot 4455 daemon, dev-mode sshd, and devuser channels we depend on —
-but the whole POINT of P1 is that provisioned root replaces those
-channels, so loss may be acceptable or even desirable (clean slate).
-Counter-consideration: a DEV-flavour 3216 would preserve dev-mode
-behaviour and accept fake-signature repacks (grave35/grave35 note in
-note 08); dev 3216 autoloaders were historically distributed (IA holds
-10.3.3.498 dev).
-Why: the FIRST rung of the P1 ladder; wrong-flavour flash wastes the one
-approved destructive action or silently drops recovery channels.
-Cheapest test: host-side inventory of obtainable 3216 flavours + decision
-against the channel matrix (research/connection-channel-matrix.md). No
-device interaction.
-Status: OPEN (P1 R0, first action of the provisioning track).
-two unexplored lanes:
+The owner retrieved the full Nura/postmarketOS wolverine device page
+(Anubis passed in-browser; pasted to the WI0 notepad). RESOLUTION: the
+wiki contradiction was an artefact of reading one column. The page
+states "This device is marked as **not booting**. Status: Bootloader
+unlocked\*" — i.e. the unlock asterisk refers to eMMC-REPLACED hardware;
+the page's own Notes say "there is only one way to unlock the bootloader
+by replacing the EMMC flash with subsequent reflashing", and its BL
+section documents the chip-off procedure (Realtek RTS5139 card reader,
+reflash boot0/boot1, balika011's conversion guide). So: no software-only
+boot precedent exists for wolverine anywhere in the public record we
+can now access; the first sweep's adverse-evidence lean is
+PRIMARY-SOURCE CONFIRMED. Q38 narrows to two unexplored lanes:
 (a) provisioned root + raw eMMC/boot-partition write from the running
 QNX host (Q13 — never documented as tried; the community soldered
 instead, which is Q5(b)'s framing verbatim), and (b) EDL/firehose

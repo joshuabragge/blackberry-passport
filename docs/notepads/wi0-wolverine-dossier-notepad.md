@@ -50,3 +50,44 @@ this rule.)
       software-only substitute for the eMMC swap?
 - [ ] Discord recon (Android-on-BlackBerry community) for the public
       conversion tools' exact software/hardware split (also feeds Q5).
+
+### LOG 2026-12-04 (cont.) — OWNER PASSED THE ANUBIS WALL: full Nura wolverine page retrieved
+
+Owner pasted the complete wolverine device page (browser read; source:
+wiki.postmarketos.org wolverine page, retrieved via Nura mirror by the
+owner, 2026-12-04). Decisive contents:
+
+- Status line: "This device is marked as **not booting**. Status:
+  **Bootloader unlocked\\***" — the asterisk resolves the Nura-vs-pmOS
+  contradiction: BOTH wikis describe the same state. "Not booting" is the
+  honest primary status; "Bootloader unlocked*" describes hardware that
+  has ALREADY had the eMMC replacement performed.
+- Notes section, verbatim: "At the moment, there is only one way to
+  unlock the bootloader by replacing the EMMC flash with subsequent
+  reflashing."
+- BL unlocking section, verbatim: "To unlock the bootloader, you need to
+  replace the EMMC chip and then reflash the boot0 and boot1 partitions
+  on it. For this, you can use a card reader based on Realtek RTS\\*
+  controllers. In my case, it is RTS5139. Check
+  https://balika011.hu/blackberry/guides/passport/conversion.php"
+- Contributors confirmed: Wilcomder, BotchedRPR. One registered owner
+  (DALEK 77, SQW100-1 retail, Stock FW) — NOT claiming a Nura boot.
+- Hardware table adds: Synaptics S3501B keyboard, ST LSM330DC gyro,
+  ANX7808 SlimPort, BCM4339 WiFi/BT, WCD9320 audio, PM8841 PMI.
+- "still at the writing stage" — the page itself is acknowledged
+  incomplete; nothing on it documents a software-only boot.
+
+IMPACT: The contradiction hypothesis from the first sweep is now
+PRIMARY-SOURCE CONFIRMED for the wiki row: wolverine's "unlocked"
+status presumes eMMC-replaced hardware (chip-off, RTS5139 card reader,
+reflash boot0/boot1). For OUR retail unit, Q38 now has no documented
+software-only precedent at all. Remaining software-only hopes: (1) the
+Q13 lane — provisioned root writing raw eMMC/boot partitions from the
+running QNX host (undocumented anywhere; the community bypassed it with
+soldering instead — possibly because nobody had root+raw-write, which
+is exactly Q5(b)'s original framing); (2) an undiscovered BootROM/firehose
+acceptance (Q2/Q3 identification). Outreach to Igor/KibefRPR and
+balika011 remains the cheapest discriminator for whether (1) was ever
+tried. balika011's conversion guide (balika011.hu) is now a primary
+source to mine for the boot0/boot1 partition layout we'd need for any
+raw-write experiment.
