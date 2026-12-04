@@ -45,6 +45,21 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-04 (session 15, verdict): CVE-2012-0870 = VULNERABLE on the
+  device's smbd (Q35 ANSWERED POSITIVE); ADR-0009 payload ladder PROPOSED
+  (owner gate).** Executed note 16's pre-committed binary-phase plan in a
+  single pass, zero device risk: chain_reply anchored via its unique
+  DEBUG string (fcn.000a68d4), full 463-insn census found NO upstream
+  monotonicity fix — but DID find two in-house bounds guards unknown to
+  the pristine source (offset must clear the word area; offset must stay
+  within the original packet) that narrow, yet do not remove, the
+  recursion trigger (constant/oscillating in-packet offsets pass both).
+  The smbd worker context now holds a confirmed unauthenticated
+  pre-auth crash/corruption primitive — first confirmed victim-daemon
+  atom on the device. All raw captures committed; ADR-0009 drafted per
+  the ADR-0007 mirror design with owner go/no-go before any rung 2.
+  Analysis: note 18; verdict in open-questions Q35 resolution.
+
 - **2026-12-04 (phase A): CVE-2012-0870 candidate repriced and staged —
   mechanism CORRECTED repo-wide (AndX chain-recursion overflow, not an
   oversized-read); device smbd binary staged hash-verified; verdict path
