@@ -1,0 +1,38 @@
+# Pass 6 CP4 raw state: computed debug-cite map + verified decoders + remaining gap
+
+## Computed (NOT r2-annotated) file:line cite map for the whole wkssvc cluster
+- 730 string refs resolved across 0x2b8000..0x2cd400 (narrow+wide pool loads,
+  add-pc mask FIX: (hw & 0xFFF8)==0x4478; verified vs known-good 0x2ccac0 pair).
+- ALL cited wkssvc.c lines (histogram): 2045..4366 — ZERO cites at pristine
+  container lines 1364-1404/1610-1652/1715-1772. Smallest cite 2045.
+- Interpretation (hypothesis, medium confidence): device build tree's
+  ndr_wkssvc.c is ~2251 lines LONGER than pristine (regenerated gen_ndr with
+  extra IDL content ahead of the wkssvc containers); container lines map as
+  +2251: elem0 3615-3645, elem1 3759-3789, union 3920-3950, enum-request
+  region 2494-2525. Code addresses: 3615-grp @ 0x2b91e2 area, 3759-grp @
+  0x2b9216 area, union sites 0x2b9e1a/0x2b9e50, enum-users cites 0x2b932a-0x2b9654.
+
+## Verified decoders now in service
+- Backedge decoder: narrow T1 + unconditional T2 + WIDE T3 Bcc.W
+  (mask correction on T3: includes 0xF000-block branch encodings).
+- BL decoder: full Thumb-2 T4/T5 with S/J/I1/I2 sign extension.
+- Containment result (verified): NO element-pull callsite (32 sites) sits
+  inside ANY backward-branch loop span <= 0x400 anywhere in .text.
+  => the assumption "container loops call the element pull inline" is
+  WRONG for this build; loops call some OTHER per-element helper, OR the
+  container pull itself was restructured/merged. Do NOT re-derive this
+  from r2 output; the containment scan is authoritative.
+
+## Open question blocking the verdict
+- Which callee, if any, sits inside the counted loops in the container
+  function family (cite sites 0x2b91e2-area and the union 0x2b9e1a-area)?
+  The enum-users region cites show talloc_new at :2497/:2509/:2520 —
+  plain-string cites, talloc at enum fn level. Need: per-region BL census
+  of 0x2b9100..0x2b9300 + loop membership, THEN the loop-tail bound read.
+
+## Discipline notes (this pass)
+- 3 encoder mask bugs caught by known-good-pair regression (0x2ccac0);
+  each fixed version archived in note15-pool-resolve-cluster4.txt.
+- r2 string annotations and even its BYTES COLUMN ORDER cannot be trusted
+  for hand-decoding; only computed arithmetic + regression-verified
+  decoders from here on.

@@ -1,0 +1,6 @@
+total backward branches in .text: 3871
+
+== element-pull callsites contained inside backward-branch loop spans ==
+
+callsites inside loops: 0 of 32
+=> NO element-pull callsite is inside any counted loop <= 0x400 span
