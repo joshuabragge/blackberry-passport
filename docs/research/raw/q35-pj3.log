@@ -1,0 +1,7 @@
+[26] begin
+[30] context granted
+[34] window granted
+[join] screen_join_window_group("sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ") rc=0 errno=3(ok)
+[67] JOIN GRANTED
+BUF_FAIL rc=-1 errno=2(No such file or directory)
+

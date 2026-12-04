@@ -81,6 +81,21 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-04 (session 15): Q35 ANSWERED NEGATIVE — window-group
+  membership does not gate BB10 composition; navigator registration
+  does.** (Row renumbered Q35->Q36, note 16->17 after a concurrent-PR
+  numbering collision.) Session 9's ranked "group hunt" experiment executed to
+  verdict in one session: devuser CAN create and join window groups
+  (own AND the navigator's `sys.settings.<token>` group, name read
+  from /pps/services/navigator/state) with full API success — buffers
+  at real framebuffer addresses, fill, post, VISIBLE all rc=0 — but
+  NOTHING appears on glass (owner-confirmed twice, 40 s clean hold).
+  Boundary sharpened: the blocker is app-framework registration, not
+  group membership; the L2 display server needs a registration route,
+  not a group name. One tooling trap banked for the playbook (probe
+  patch-assembly corruption -> write probe files whole). Raw:
+  raw/q35-*.log; analysis: note 16.
+
 - **2026-12-04 (governance, post session-14 review): committed disasm
   toolchain landed (`scripts/disasm/`) — loop census, pool resolver,
   CVE-2012-1182 signature matcher, GT builder; note-15 traps pinned as

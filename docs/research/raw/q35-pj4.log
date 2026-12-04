@@ -1,0 +1,18 @@
+[26] begin
+[30] context granted
+[34] window granted
+[join] screen_join_window_group("sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ") rc=0 errno=3(ok)
+[67] JOIN GRANTED
+[own] screen_create_window_group rc=0 errno=3(ok)
+[own] join own group rc=0
+[own] buffers rc=-1 errno=2(No such file or directory)
+[129] buffers granted
+[134] render buffer fetched
+STRIDE=5760 PTR=28fad000
+[146] magenta filled
+[151] posted
+VISIBLE rc=0 errno=2(No such file or directory)
+HOLDING_25S_LOOK_NOW
+[164] hidden cleanly
+DONE_CLEAN_EXIT
+

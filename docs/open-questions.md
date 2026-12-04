@@ -628,3 +628,32 @@ successor ADR + owner go/no-go + fresh snapshot (ADR-0005 safeguards);
 verdict-first, zero device interaction. Next step: the single inherited
 next command in note 16 §Open items item 1.
 Status: OPEN.
+
+## Q36 (opened+answered session 15; renumbered from Q35 post PR #22 collision): can a devuser window get composited by joining a navigator window group?
+
+NUMBERING NOTE: this row and the CVE-2012-0870 Q35 row were opened
+concurrently in parallel sessions (PR #22 phase A / this session) and
+collided on Q35. The CVE row retains Q35 (opened first, OPEN, inherits
+note 16); this display row is renumbered Q36. Numbering collision is a
+multi-agent coordination miss — flagged for the misses doc.
+
+Session 9 left display PARTIALLY reachable (API yes, pixels no) with the
+window-group hunt as the ranked next experiment. Answered 2026-12-04.
+Why it matters: positive would unblock the L2 display server without
+root (ADR-0006 critical-path component); negative sharpens the Tier-B
+boundary to navigator app-framework registration.
+Decisive observation: clean isolated paint run — context, window, OWN
+group create+join, buffers (real framebuffer 0x28b44000, STRIDE 5760),
+magenta fill, post, VISIBLE, flush — 40 s hold with owner watching.
+RESOLVED: NOT VISIBLE on glass (owner confirmed twice). Group creation
+and join both rc=0 (own group AND foreign `sys.settings.<token>` group
+read from /pps/services/navigator/state). Composition is gated by
+navigator app-framework registration, NOT window-group membership.
+Session 9 boundary sharpened: the question is no longer "which group"
+but "how does a window enter the navigator's registered window chain."
+Status: ANSWERED (negative; join avenue closed cleanly, zero device
+risk). Raw: docs/research/raw/q35-*.log; analysis: note 17.
+Successor questions (ranked, for owner): navigator/BPS registration
+probe; PPS navigator-object writability probe (one open() call);
+SCREEN_INPUT_PROVIDER_CONTEXT probe; else park display and continue
+headless Tier-B.
