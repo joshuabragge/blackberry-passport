@@ -1,0 +1,2 @@
+Process 202801403 (paint_join) terminated SIGSEGV code=1 fltno=11 ip=78523a86(/base/usr/lib/libscreen.so.1@screen_join_window_group+0x9) mapaddr=0000ba86. ref=00002a0a
+(postmortem: join invoked with uninitialized window handle - OUR patch-assembly bug, not a device denial; hypothesis withdrawn)

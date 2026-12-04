@@ -1,0 +1,13 @@
+ctx rc=0
+win rc=0
+group rc=0
+join rc=0
+buffers rc=0
+renderbuf rc=0
+STRIDE=5760 PTR=28b44000
+filled
+post rc=0
+visible rc=0
+FLUSHED - HOLDING 40S NOW - LOOK AT SCREEN
+DONE_CLEAN_EXIT
+

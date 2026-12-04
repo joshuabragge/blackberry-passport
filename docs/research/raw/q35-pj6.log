@@ -1,0 +1,11 @@
+[26] begin
+[30] context granted
+[34] window granted
+[own] screen_create_window_group rc=0 errno=89(ok)
+[own] join own group rc=0
+[82] JOIN SKIPPED (bare control run)
+[own] screen_create_window_group rc=0 errno=89(ok)
+[own] join own group rc=0
+[own] buffers rc=-1 errno=16(Resource busy)
+[own] own-group path incomplete; exiting
+
