@@ -1,0 +1,1 @@
+fcn.000a6904 0xa6b48 [STRN:r--] add r2, pc
