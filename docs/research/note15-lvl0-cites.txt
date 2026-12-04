@@ -1,0 +1,35 @@
+== cites for LEVEL-0 container lines 1364-1402 (pull_USER_INFO_0_CONTAINER) ==
+  0x2b5172 -> line 1375
+  0x2b5196 -> line 1375
+  0x2b51ac -> line 1375
+  0x2b51c4 -> line 1375
+  0x2b521a -> line 1383
+  0x2b5258 -> line 1385
+  0x2b527c -> line 1385
+  0x2b52a4 -> line 1385
+  0x2b52d0 -> line 1385
+  0x2b5302 -> line 1387
+  0x2b53c0 -> line 1394
+  0x2b53e4 -> line 1395
+== cites for element USER_INFO_0 lines 1290-1360 ==
+  0x2b4d2a -> line 1307
+  0x2b4d4e -> line 1307
+  0x2b4d64 -> line 1307
+  0x2b4d7c -> line 1307
+  0x2b4dd2 -> line 1315
+  0x2b4ece -> line 1323
+== cites for union lines 1715-1772 ==
+  0x2b6c1a -> line 1732
+  0x2b6c3e -> line 1732
+  0x2b6c54 -> line 1732
+  0x2b6c6c -> line 1732
+  0x2b6cc2 -> line 1742
+  0x2b6ce6 -> line 1742
+  0x2b6cfc -> line 1742
+  0x2b6d14 -> line 1742
+  0x2b6d94 -> line 1757
+  0x2b6dd8 -> line 1759
+  0x2b6e0e -> line 1766
+  0x2b6e52 -> line 1768
+== min/max line overall ==
+1094 4366 (235 cites)
