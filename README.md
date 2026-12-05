@@ -45,6 +45,16 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-05 (session 25, prep): R1 backup live-session package
+  staged — full P0-P5 runbook with owner decision points (D2
+  pure-read-only vs key-append write, D3 SD-volume identification,
+  D4 backup scope), prepared-state notepad, and readiness confirmed
+  (4455 answering, ~229 GB free, BootROM rescue procedure freshly
+  proven).** Ladder: R0 + R2 core closed; R1 is the sole remaining
+  pre-flash gate; live session starts on the owner's signal.
+  Runbook: docs/runbooks/r1-backup-live-session.md; notepad:
+  r1-backup-live-session-notepad.
+
 - **2026-12-05 (session 24, P1 R2 completion): the REAL AutoRoot v4
   patch set executed on our toolchain for the first time — root/SSH
   payload lands in the patched image (use.root/use.sshd flags,
