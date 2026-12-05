@@ -45,6 +45,19 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-05 (session 23, P1 R2): DRY RUN PASSES — the unpack ->
+  modify -> repack pipeline is proven lossless at the component level
+  (all five components byte-identical through pack->unpack), and our
+  own patch bytes survive the full chain intact.** First-ever proof
+  of the pack verb in project history. Bonus verifications: Iker
+  base's sole-patch claim byte-verified (autorun::0 at 0x9908b008,
+  the exact community-cited offset); correction recorded — pack is a
+  container REBUILDER (container-level hashes will never match;
+  component-level cmp is the acceptance test). Remaining pre-flash:
+  real patch.txt directive rehearsal, official unpatched 7z mirror
+  (autorun step needs it), and R1 backup (critical path). Analysis:
+  note 25; notepad: r2-dryrun-rehearsal-notepad.
+
 - **2026-12-05 (session 22, Q40 verdict): no DEV-3216 exists to
   obtain — the only lane is verified retail base + our own patch set
   (built via the R2 pipeline).** Web sweep (IA, forums, AutoRoot v4
