@@ -45,6 +45,19 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-05 (session 22, Q40 verdict): no DEV-3216 exists to
+  obtain — the only lane is verified retail base + our own patch set
+  (built via the R2 pipeline).** Web sweep (IA, forums, AutoRoot v4
+  page) shows DEV-styled 3216 images are all AutoRoot patched output,
+  never a leaked dev OS; our unit's DEV branding is thereby explained
+  (prior-owner AutoRoot flash). Hash-verification tripled: Iker retail
+  exe sha256 944c04fe...221db matches the publisher claim at zip,
+  member, and standalone level; standalone copy confirmed a dupe.
+  Community-state check closed: our bb10mt has the v4 `batch` verb;
+  root_v3.sh documented for macOS. R1 (backup) rises to critical
+  path; R2 dry run is the lane validator. Analysis: note 24; Q40
+  verdict row; notepad: q40-dev3216-obtainability-notepad.
+
 - **2026-12-05 (session 21, P1 R0): flavour ground truth locked in —
   unit is DEV-signed 10.3.3.3216 (second independent BootROM read,
   password counter 10/10); image inventory + channel matrix
