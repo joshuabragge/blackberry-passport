@@ -45,6 +45,18 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-05 (session 24, P1 R2 completion): the REAL AutoRoot v4
+  patch set executed on our toolchain for the first time — root/SSH
+  payload lands in the patched image (use.root/use.sshd flags,
+  Term49, host keys, sshd_config) and the image passes fsck clean.**
+  Honest residual recorded: the permission-fix tail of patch.txt
+  (chmod/chown on pushed files) errored "path not found" in the
+  beta-build rehearsal — candidate causes logged (op ordering /
+  boot-side install / second pass); our live device proves the
+  real-world pipeline materializes these files. R2 CORE CLOSED; R1
+  backup is now the sole remaining pre-flash gate (plus R3 owner
+  go/no-go). Analysis: note 26; notepad: r2-dryrun-rehearsal.
+
 - **2026-12-05 (session 23, P1 R2): DRY RUN PASSES — the unpack ->
   modify -> repack pipeline is proven lossless at the component level
   (all five components byte-identical through pack->unpack), and our
