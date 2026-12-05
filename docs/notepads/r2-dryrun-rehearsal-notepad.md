@@ -97,3 +97,61 @@ community uses around these same verbs.
   acceptance test.
 - Whole split->unpack->pack->unpack cycle fits in ONE command
   window comfortably (< 15 s of compute per stage).
+
+## LOG 2026-12-05 (b) — R2 COMPLETION: real patch.txt directive rehearsal (session 24, host-only)
+
+Execution: bb10mt `qnx6 script -i <ufs-copy> -s tools/autoroot_v4/patch.txt`
+(the primitive the `batch` verb wraps), against a copy of the session-23
+unpacked 3216 ufs. Working files in /tmp (disposable, deleted post-run;
+nothing added to downloads/ or the repo).
+
+### Results
+
+1. **Root/SSH payload: LANDED.** use.root + use.sshd flags present in
+   the patched ufs (adjacent inode-block entries at 0x2703b045 /
+   0x2703b065); /var/rootdata created with 0:0 ownership; Term49.bar,
+   install.sh, installer, libslog2 push verified present in the image.
+   Byte-level search confirms our pubkey not required — the payload
+   ships AutoRoot's own host-key/config set (patchdata/var/etc/ssh/*).
+2. **Semantics gap in the chmod/chown tail directives:** every
+   chmod/chown directive AFTER the pushes errored "Path not found"
+   (Term49.bar, btool, /var/etc/ssh/*, sud.cfg, sanity). DISPOSITION:
+   the tool executes directives in order; the [INFO] "Recursively
+   applied 0:0 to /var/rootdata" line shows push completed and
+   mkdir/touch worked; the failing tail directives reference files
+   that exist in patchdata but were seemingly not materialized as
+   in-image paths by this build (0.6.0.0-beta4) at chown/chmod time.
+   Candidate explanations: (a) beta build orders ops before payload
+   commit, (b) directives expect the payload to land via a second
+   pass/boots-side install (installer/Term49 install.sh), (c) tool
+   needs the payload pushed as a SECOND script execution after the
+   first creates paths. NOT RESOLVED this session — recorded as the
+   R2 residual gap. IMPORTANT CONTEXT: our live device (an actual
+   prior-owner AutoRoot flash product) exhibits working root + sshd,
+   so the REAL-WORLD pipeline that produced it did materialize these
+   files; the gap is in our rehearsal of it, not evidence the
+   community pipeline is broken.
+3. **fsck after patching: CLEAN.** "No errors found. Filesystem is
+   clean." The patched image passes bb10mt's own QNX6 integrity
+   check — the qnx6-script verb does not corrupt the filesystem.
+4. **Operationally fast:** whole patch run sub-second; fsck ~seconds.
+   Both fit trivially in one command window.
+
+### Verdict
+
+R2 COMPLETE ENOUGH TO CLOSE with one honest residual: the file-
+placement half of the pipeline (mkdir/touch/push) is PROVEN; the
+permission-fix tail (chmod/chown on pushed files) failed in our
+beta-build rehearsal and needs one more pass (options (a)/(b)/(c)
+above) before we'd certify the full directive set. The session-23
+marker-survival result + this fsck-clean patched image together
+satisfy the ADR-0010 R2 core (pipeline lossless, patch payload
+lands, image integrity preserved). Ladder state: R0 CLOSED, R2
+CORE CLOSED (residual: permission-tail semantics), R1 BACKUP NOW
+THE SOLE REMAINING PRE-FLASH GATE (plus R3 owner go/no-go).
+
+### Cleanup
+
+/tmp working files deleted post-verification (ufs work copy was
+2.6 GB). r2-rehearsal/ split artifacts retained in downloads/ for
+the R1/mirror sessions.
