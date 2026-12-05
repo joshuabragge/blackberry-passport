@@ -815,3 +815,28 @@ backup stakes rise); (b) inner-exe hash verify of the Iker archive;
 rule. Veto unfired: no candidate currently passes supply-chain +
 flavour-match. Analysis: note 23; notepad:
 r0-flavour-ground-truth-notepad.
+
+## Q40 VERDICT (2026-12-05, session 22 / note 24): no obtainable DEV-3216; lane = verified retail base + our own patch set
+
+Q40 input (a) ANSWERED (with (b) and (d) closed alongside): no
+DEV-signed 10.3.3.3216 autoloader is obtainable anywhere we can reach
+(IA tops out at 10.3.3.498 dev-beta; forums record no 3216 dev
+release ever leaked; our unit's DEV branding is consistent with
+AutoRoot v4 patched output, whose build date Feb 21 2018 the
+BootROM reports verbatim). The only obtainable base is the
+hash-verified RETAIL 3216 (Iker exe: sha256 944c04fe...221db,
+verified at zip, member, and standalone level; publisher claim
+matches; standalone dupe of the zip member confirmed). The DEV
+flavour must therefore be BUILT: retail base + our own patch set
+(tools/autoroot_v4 patchdata + patch.txt) via the R2 pipeline —
+reproducible, hash-recorded, supply-chain-clean at the patch stage.
+Implications: R0's flavour decision collapses to "retail base +
+own patch set" (the choose-between-flavours framing is retired);
+R1 (backup) becomes the critical path (retail-flavoured flash
+still destroys current channels; Q23 tension binding); R2 dry run
+is the make-or-break validator. Remaining caveats: official
+retail 7z mirror (Passport_10.3.03.3216_SQW100-1-2-3-4.7z,
+doubly-attested hashes) still unpinned for the zero-third-party-
+bytes build; Iker exe acceptable as R2 rehearsal base meanwhile.
+fsos carve (c) now LOW priority (retired as a flavour source).
+Analysis: note 24; notepad: q40-dev3216-obtainability-notepad.
