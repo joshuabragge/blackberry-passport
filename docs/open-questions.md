@@ -790,3 +790,28 @@ conversion chose chip-off. balika011's guide is also now the primary
 source for the boot0/boot1 partition layout any raw-write experiment
 would need. Q39 remains OPEN only for contributor status/contact;
 its wiki-evidence half is ANSWERED.
+
+## Q40 (opened 2026-12-04, ADR-0010; progress 2026-12-05 session 21 / note 23): which 10.3.3.3216 flavour do we flash — retail or DEV — and can each be obtained with verified provenance?
+
+PROGRESS (2026-12-05, session 21 R0 sweep, note 23): ground-truth inputs
+materially advanced; Q40 remains OPEN. Established live (second full
+BootROM info dump, 2026-12-05, password counter confirmed 10/10):
+our unit's branding is 10.3.3.3216 DEV (Feb 21 2018, "developer"),
+identical to the 2026-11-28 read — the DEV-signing is NOT a one-off
+misreading; two independent live reads agree. Channel matrix refresh:
+4455 OPEN; port 22 OPEN (OpenSSH_6.2 QNX_Secure_Shell-20130711,
+publickey + keyboard-interactive only; keyboard-interactive as devuser
+failed this session — G1b/Open ledge datapoint, host-key fingerprint
+cf:1a:b7:5f:d4:05:f9:0e:c4:1c:62:87:48:a7:96:22). Image inventory:
+retail 10.3.2.159 (archived) DEAD as flash target (anti-downgrade);
+IkerXD1437 retail-3216 prebuilt = corroborative only (supply-chain
+rule), inner-exe hash not yet verified; fsos-10.3.3.3216.carve =
+partial extraction, provenance unpinned. Open inputs, ranked: (a)
+DEV-3216 autoloader obtainability (most decisive — if unobtainable,
+retail-with-channel-loss is the only flashable candidate and R1
+backup stakes rise); (b) inner-exe hash verify of the Iker archive;
+(c) carve completeness/flavour; (d) community-state check
+(Autoroot v4 batch mode / root_v3.sh on macOS) per the M11 standing
+rule. Veto unfired: no candidate currently passes supply-chain +
+flavour-match. Analysis: note 23; notepad:
+r0-flavour-ground-truth-notepad.

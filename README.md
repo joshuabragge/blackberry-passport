@@ -45,6 +45,19 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-05 (session 21, P1 R0): flavour ground truth locked in —
+  unit is DEV-signed 10.3.3.3216 (second independent BootROM read,
+  password counter 10/10); image inventory + channel matrix
+  refreshed; no candidate image passes the provenance bar yet, so the
+  R0 veto stays armed.** Live read-only reads: 4455 OPEN; port 22 is
+  a QNX Secure Shell (OpenSSH_6.2) refusing password auth and
+  rejecting our keyboard-interactive attempt (G1b/Open datapoint).
+  First correction recorded: the IkerXD1437 prebuilt is
+  SetupBypass-only, NOT an AutoRoot+OpenSSH bundle (README read this
+  session narrows the session-20 corroboration to setup-bypass only).
+  BootROM capture workflow is now reproducible on demand (env.sh +
+  expect/PTY + direct port). Analysis: note 23; Q40 row;
+  notepad: r0-flavour-ground-truth-notepad.
 - **2026-12-04 (session 20, WI0/Q39 first sweep): wolverine dossier
   opened — ADVERSE evidence for a software-only boot path (documented
   alt-OS route is eMMC replacement per Wikipedia/pmOS-wiki citation);
