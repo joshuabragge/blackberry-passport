@@ -45,6 +45,18 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 29): R3 GO/NO-GO PACKAGE DELIVERED — the flash
+  lane's preparatory work is COMPLETE.** The decision brief assembles
+  every ladder output: the build spec (official 4x-attested base +
+  our certified patch set, zero third-party bytes), the safety
+  envelope (R1 backup + BootROM rescue re-proven, pw 10/10), the
+  honest cost list (protected pim DBs lost on flash — the one
+  unrescued datum), the gains (true root, clean provisioning state
+  for the Nura port), the recovery plan, and the GO/NO-GO/DEFER
+  decision box. Per ADR-0010 the R3 decision is the owner's and is
+  not delegable: docs/decisions/r3-flash-gonogo-package.md.
+  Ladder: R0/R1/R2 closed, base pinned; awaiting owner R3.
+
 - **2026-12-06 (session 28): OFFICIAL RETAIL 3216 BASE PINNED AND
   FULLY VERIFIED — the zero-third-party-bytes build is unblocked.**
   Direct mirror found (archive.lunar-project.org, with published hash
