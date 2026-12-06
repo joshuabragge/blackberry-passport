@@ -45,6 +45,8 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-07 (session 38): THE OS FILESYSTEM IS FULLY EXTRACTED — `bb10mt rcfs extract` unpacks the 384MB OS partition clean (578MB browsable /base tree; full tar archived out-of-repo).** Captured: board.tdf (the boot/disk contract: IFS on hd1@offset-256, base at hd1t179/hd2t179, CPU armle-v7), startup.sh (every boot service in order — Android Player is a runlevel-2 service), seed/ factory configs, build provenance (Build ID 911537, BB10_3_3). Android kernel hunt: not in the rcfs — narrowed to the IFS + android-service launch path, both now browsable. The p4build-container hypothesis was corrected (rcfs filenames, not containers). Analysis: note 38.
+
 - **2026-12-07 (session 37b): kernel hunt continued — user partition FULLY catalogued (~30 validated packages, none kernel-bearing); Android Player kernel localized to p4build containers in the OS rcfs (fingerprints at two offsets); KEY PORT FINDING: no device tree exists anywhere in the image (QNX self-configures hardware) — the Linux port must author its own Windermere DTB from msm8974 mainline references.** Analysis: note 37b.
 
 - **2026-12-06 (session 37): P2 W2-W3 — partition map COMPLETE (boot0/boot1, A/B os0/os1, radio0, cal_work0, rpmb0, user0) and boot chain IDENTIFIED: Qualcomm SBL (BOOT.BF.2.1-L, 8974A) with windermere/chester/ontario board variants — no LK/u-boot anywhere.** Raw-disk reads blocked by design (and destabilize services — standing rule: filesystem-only recon on live device). Android Player kernel not in user partition; hunt narrowed to the sys.android runtime assets. Root-primitive model corrected (u_root = interactive ksh, not argv-exec). Analysis: note 37.
