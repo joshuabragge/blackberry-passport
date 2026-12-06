@@ -45,6 +45,22 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 30): FIRST ON-DEVICE FLASH attempted per
+  owner R3 GO — custom image installed 100% but BOOT-LOOPED; live
+  recovery via known-good retail image SUCCEEDED (phone healthy);
+  root cause found and a CORRECTED image built and verified.** The
+  manual pack pipeline emitted a 5-entry container where the boot
+  chain requires the factory 8/9-entry layout (session 23's
+  "cosmetic" delta was load-bearing — corrected in the record).
+  The community `batch` verb rebuilds the factory-shaped container
+  WITH our root/SSH payload inside: use.root/use.sshd, sshd_config,
+  Term49, autorun::0 all verified present, structure matches the
+  proven-bootable reference exactly. BootROM rescue path proved
+  itself under fire (password margin 10/10 throughout). Device now
+  running pristine retail 3216 (new baseline); corrected image
+  (sha256 9c00b278...775) awaits a fresh owner go/no-go. Analysis:
+  note 30.
+
 - **2026-12-06 (session 29): R3 GO/NO-GO PACKAGE DELIVERED — the flash
   lane's preparatory work is COMPLETE.** The decision brief assembles
   every ladder output: the build spec (official 4x-attested base +
