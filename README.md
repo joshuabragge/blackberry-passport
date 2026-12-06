@@ -45,6 +45,17 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 27, R2 closure): the permission-tail "gap" is
+  root-caused and retired — it was our rehearsal's renamed payload
+  folder, not the tool.** With patchdata/ correctly named at the
+  command's working directory, the ENTIRE AutoRoot v4 patch recipe
+  (pushes + every chmod/chown, incl. sshd_config, sud.cfg, dev
+  sanity) executes perfectly in one pass; fsck clean; payload markers
+  verified. The community pipeline is now certified END-TO-END on our
+  toolchain (split -> unpack -> full patch -> fsck -> lossless pack).
+  R2 fully closed. Operational rule recorded: run qnx6 script from a
+  cwd containing patchdata/ as named. Analysis: note 27.
+
 - **2026-12-06 (session 26, R1 P4): BOOTROM RESCUE PATH RE-VERIFIED —
   full info dump captured live (third independent read: branding
   10.3.3.3216 DEV, Feb 21 2018; password counter 10/10, margin

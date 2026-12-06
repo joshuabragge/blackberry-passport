@@ -155,3 +155,33 @@ THE SOLE REMAINING PRE-FLASH GATE (plus R3 owner go/no-go).
 /tmp working files deleted post-verification (ufs work copy was
 2.6 GB). r2-rehearsal/ split artifacts retained in downloads/ for
 the R1/mirror sessions.
+
+## LOG 2026-12-06 — R2 RESIDUAL CLOSED: permission-tail was a cwd artifact (session 27)
+
+Test: fresh copy of the 3216 ufs; `qnx6 script -i <ufs> -s patch.txt`
+run ONCE with /tmp as cwd and the payload directory at the expected
+RELATIVE path `patchdata/` (patch.txt's push directives are
+"patchdata/apps" etc. — cwd-resolved).
+
+RESULT: PASS 1 SUCCEEDED COMPLETELY. Every chmod/chown tail directive
+(sshd_config 0644, sud.cfg 0777, dev sanity 0666, root files 0:0)
+reported "Operation completed successfully"; exit 0. fsck clean
+after patching; payload markers verified (use.root 0x2703b045,
+use.sshd 0x2703b065, AuthorizedKeysFile present, autorun::0 at
+0x9908b008 intact).
+
+ROOT CAUSE of session-24's "gap": our rehearsal had copied the payload
+to /tmp/r2-patchdata (RENAMED directory), so push directives found
+nothing to place and the subsequent chmod/chown on those paths errored
+"path not found". Candidate-cause list from note 26 collapses to this
+simple one: (a) beta op-ordering WRONG; (b) boot-side install WRONG;
+(c) second-pass WRONG. It was (d) cwd-relative payload resolution in
+the REHEARSAL, not the tool. No tool defect exists.
+
+OPERATIONAL RULE going forward (added to runbook knowledge): always
+run `qnx6 script` from a working directory containing `patchdata/`
+exactly as named, or use absolute push paths in a customized script.
+
+R2 IS NOW FULLY CLOSED. Remaining ladder items: official 7z mirror
+hunt (needed only for the zero-third-party-bytes build) and R3 owner
+go/no-go.
