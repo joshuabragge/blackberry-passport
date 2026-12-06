@@ -45,6 +45,20 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 31): THE FLASH LANE SUCCEEDS — the
+  corrected batch-built image flashed 2-of-2 at 100%, the phone
+  BOOTS our custom OS, and the device announced itself
+  successfully ROOTED.** Setup wizard bypassed as designed;
+  daemons live on Wi-Fi AND the auto-enumerated USB dev-mode NIC
+  (Q27 answered: 169.254.0.1 self-configures on macOS); a QNX
+  HTTPS server on 443 self-identifies as BLACKBERRY-326A (new,
+  unmapped surface). One gap remains, documented honestly: our
+  beta4 client tool cannot complete the v4 daemon's handshake
+  (all simple causes ruled out systematically — password,
+  transport, restart, session-slot); fix routes queued (derive
+  protocol from image bytes / author outreach / Term49 on-device
+  terminal). P1 ladder COMPLETE. Analysis: note 31.
+
 - **2026-12-06 (session 30): FIRST ON-DEVICE FLASH attempted per
   owner R3 GO — custom image installed 100% but BOOT-LOOPED; live
   recovery via known-good retail image SUCCEEDED (phone healthy);
