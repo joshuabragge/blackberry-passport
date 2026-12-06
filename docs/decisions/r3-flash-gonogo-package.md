@@ -91,8 +91,8 @@ rescue with uncertain payoff, keeping flash as the fallback.
 
 ## 8. Decision
 
-- [ ] GO — build from official base, schedule R4 flash session
+- [x] GO — build from official base, schedule R4 flash session
 - [ ] NO-GO — hold flash; pursue root-first pim rescue first
 - [ ] DEFER — revisit after P2 recon advances
 
-Owner signature/date: ____________________
+Owner signature/date: Joshua Bragge, 2026-12-06 — GO issued verbally in live session ("GO"), recorded by agent contemporaneously.
