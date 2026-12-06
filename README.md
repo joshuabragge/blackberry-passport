@@ -45,6 +45,15 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 26, R1 P4): BOOTROM RESCUE PATH RE-VERIFIED —
+  full info dump captured live (third independent read: branding
+  10.3.3.3216 DEV, Feb 21 2018; password counter 10/10, margin
+  untouched).** R1 is now COMPLETE end-to-end: 1.08 GB backed up and
+  hash-attested (session 25) + rescue path proven (this session). Ladder:
+  R0 closed, R1 closed, R2 core closed (residuals queued), R3 owner
+  go/no-go pending. Cleaned transcript: docs/research/raw/
+  q40-bootrom-dump-2026-12-06-p4.txt.
+
 - **2026-12-06 (session 25, R1 live): BACKUP COMPLETE — 1.08 GB captured
   across three hash-attested archives (irreplaceable.tar 163.4 MB,
   downloads.tar 885.4 MB, appdata-sdcard.tar 30.0 MB), every photo,
