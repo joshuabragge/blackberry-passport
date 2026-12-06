@@ -47,3 +47,44 @@ hunt for the autorun directive) remain host-only items that can run
 before or after the live session. After R1 + residuals: R3 owner
 go/no-go presentation (flavour rationale, backup attestation,
 dry-run diffs, recovery plan, channel matrix).
+
+---
+
+# Session 25 LIVE UPDATE (2026-12-06): R1 backup EXECUTED — P3 COMPLETE
+
+## Executive summary (plain English)
+
+We did the backup. Everything the phone will give up through our channels
+is now safely copied onto the Mac: all photos and videos, the documents
+folder (including the KeePass vault), messenger data (Telegram, WhatsApp,
+Signal), podcasts, game saves, the app-settings tree, and the SD card —
+about 1.08 GB across three verified archives, each with a hash
+attestation. The big "downloads" folder (885 MB of re-downloadable app
+installers) was captured too, for completeness.
+
+Two honest gaps remain: the phone refuses to hand over its protected app
+databases (contacts/messages stores) to our current credential — those
+stay on the phone until we get true root, and they're a reason to keep
+pursuing root before any flash decision. And the BootROM rescue-path
+re-check (P4) was deferred at owner request until right after this merge.
+
+The session also produced a genuinely useful engineering discovery: the
+device can be made to push data to the Mac directly over Wi-Fi at 12x
+the speed of our previous channel — that technique (on-device persistent
+senders, surviving window rollovers) is now in the runbook for future
+sessions.
+
+## D2 resolution
+
+Owner approved the key-append write; the launcher's argument-length limit
+blocked it before any bytes were written. Net device change: none.
+Side-discovery: sshd reads authorized_keys (not authorized_keys2), which
+already holds our key with a from="192.168.1.109" restriction plus an
+older unrestricted entry — the from-restriction explains why key auth
+failed from other IPs.
+
+## Ladder state
+
+R1 P3 complete. Remaining: P4 (BootROM rescue re-verify, immediately
+post-merge), then R2 residuals (permission-tail second pass; official
+7z mirror hunt), then R3 owner go/no-go.
