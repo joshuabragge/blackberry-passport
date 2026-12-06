@@ -45,6 +45,8 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-07 (session 37b): kernel hunt continued — user partition FULLY catalogued (~30 validated packages, none kernel-bearing); Android Player kernel localized to p4build containers in the OS rcfs (fingerprints at two offsets); KEY PORT FINDING: no device tree exists anywhere in the image (QNX self-configures hardware) — the Linux port must author its own Windermere DTB from msm8974 mainline references.** Analysis: note 37b.
+
 - **2026-12-06 (session 37): P2 W2-W3 — partition map COMPLETE (boot0/boot1, A/B os0/os1, radio0, cal_work0, rpmb0, user0) and boot chain IDENTIFIED: Qualcomm SBL (BOOT.BF.2.1-L, 8974A) with windermere/chester/ontario board variants — no LK/u-boot anywhere.** Raw-disk reads blocked by design (and destabilize services — standing rule: filesystem-only recon on live device). Android Player kernel not in user partition; hunt narrowed to the sys.android runtime assets. Root-primitive model corrected (u_root = interactive ksh, not argv-exec). Analysis: note 37.
 
 - **2026-12-06 (session 36): P2 boot-surface recon begins — wave-1 baseline captured live from the rooted phone.** Confirmed SoC Snapdragon 801 (MSM8974AA), 3 GB RAM, 4x ARMv7; storage map (user0/os0/radio0/cal_work0 partitions); boot-critical device inventory (trustzone, sapphire, hd6/hd7, rpmb, nvram, kgsl-3D). HEADLINE: the Android Player runs a genuine Blackberry-built Linux 3.2.41-QNX on this exact board — manufacturer reference material for the port, derivable from our flash image. Feasibility assessed STRONG POSITIVE (note 36); waves W2-W5 planned.
