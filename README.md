@@ -45,6 +45,8 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 33): the offline route pays off immediately — the mystery 8443 service is decoded from the flashed image's own config: it is the dev-mode app installer** (bozohttpd + /cgi-bin/appInstaller.cgi, live-verified HTTP 200), the universal upload failures are explained (server rejects the Expect: 100-continue header; suppressing it yields a clean 200), and the File Manager's "unable to open" is conclusively the installer's signature gate (cgiCertSubject in appInstaller.cgi) which root does not disable — closing the unsigned-install lanes and leaving the 4455 root-channel protocol as the single decisive remaining problem, with every byte needed to solve it already on disk. Analysis: note 33.
+
 - **2026-12-06 (session 32): transfer-lane exploration — BROWSER
   DOWNLOAD LANE PROVEN (Mac http.server <-> phone Browser over
   Wi-Fi: Term49.bar downloaded end-to-end), 8443 dev-deploy
