@@ -840,3 +840,22 @@ doubly-attested hashes) still unpinned for the zero-third-party-
 bytes build; Iker exe acceptable as R2 rehearsal base meanwhile.
 fsos carve (c) now LOW priority (retired as a flavour source).
 Analysis: note 24; notepad: q40-dev3216-obtainability-notepad.
+
+## Q40 FINAL CLOSURE INPUT (2026-12-06, session 28 / note 28): official retail 3216 base pinned and verified
+
+The last open input for the flash lane is closed: the official
+unpatched retail 10.3.3.3216 archive (Passport_10.3.03.3216_
+SQW100-1-2-3-4.7z) is pinned at archive.lunar-project.org with a
+detached PGP signature + published hash manifest, downloaded, and
+verified byte-exactly on all four hashes against four independent
+attestations. Inner exe extracted, split, unpacked: autorun::1 at
+0x9908b008 confirms the TRUE UNPATCHED RETAIL BASE. Comparison vs
+the Iker rehearsal base: 196 differing bytes total, of which ONE is
+the functional setup-bypass byte (claim confirmed byte-exact) and the
+rest are repack metadata/bookkeeping — validating the decision to
+build from the official base (zero third-party bytes). fsos carve
+shown materially different from retail (~3.86M bytes) — consistent
+with it being our device's DEV-flavoured image; provenance unpinned,
+priority minimized. Q40 is now fully answerable at R3: retail base +
+our own patch set, provenance-clean end to end. Analysis: note 28;
+notepad: q40-7z-mirror-hunt-notepad.
