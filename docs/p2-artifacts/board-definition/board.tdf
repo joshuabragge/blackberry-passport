@@ -1,0 +1,12 @@
+################################################################################
+# Target Definition File
+################################################################################
+VERSION="1.0.0"
+CPU="armle-v7"
+BOARD="qc8960"
+BOARD_CONFIG="factory_sfi_hybrid_qc8974"
+HDROOT="hd3"
+HDIFS0="hd1"
+OFFSET_IFS0="256"
+HDBASE0="hd1t179"
+HDBASE1="hd2t179"
