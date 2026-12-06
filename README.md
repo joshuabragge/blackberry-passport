@@ -45,6 +45,19 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 28): OFFICIAL RETAIL 3216 BASE PINNED AND
+  FULLY VERIFIED — the zero-third-party-bytes build is unblocked.**
+  Direct mirror found (archive.lunar-project.org, with published hash
+  manifest + detached PGP signature); all four hashes verified
+  byte-exact against FOUR independent attestations; inner exe
+  extracted (3.06 GB), split, unpacked — autorun::1 confirmed at
+  0x9908b008 (true unpatched base). Official-vs-Iker comparison:
+  196 differing bytes — ONE functional bypass byte (claim confirmed)
+  + 195 repack-bookkeeping bytes, validating the build-from-official
+  decision. fsos carve shown DEV-flavoured (~3.86M bytes vs retail);
+  priority minimized. Every input for R3 is now in hand. Analysis:
+  note 28; notepad: q40-7z-mirror-hunt-notepad.
+
 - **2026-12-06 (session 27, R2 closure): the permission-tail "gap" is
   root-caused and retired — it was our rehearsal's renamed payload
   folder, not the tool.** With patchdata/ correctly named at the
