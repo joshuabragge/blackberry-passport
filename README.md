@@ -45,6 +45,30 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 25, R1 live): BACKUP COMPLETE — 1.08 GB captured
+  across three hash-attested archives (irreplaceable.tar 163.4 MB,
+  downloads.tar 885.4 MB, appdata-sdcard.tar 30.0 MB), every photo,
+  document (incl. the KeePass vault), messenger dataset, and the SD
+  card safely on the Mac.** Engineering breakthrough recorded: device-
+  initiated Wi-Fi push via qconn-launched persistent python senders
+  (zlib-packed one-liners past the launcher arg limit) runs at 2.27
+  MB/s — 12x the qconn read channel — and on-device processes survive
+  Mac window rollovers, solving the sandbox listener problem for good.
+  Honest gaps: protected pim databases remain on-device (reason to
+  pursue true root before any flash); P4 BootROM rescue re-verify
+  deferred to immediately post-merge. Attestation: docs/research/
+  r1-attestation-2026-12-06.md; notepad: r1-backup-live-session-notepad.
+
+- **2026-12-05 (session 25, prep): R1 backup live-session package
+  staged — full P0-P5 runbook with owner decision points (D2
+  pure-read-only vs key-append write, D3 SD-volume identification,
+  D4 backup scope), prepared-state notepad, and readiness confirmed
+  (4455 answering, ~229 GB free, BootROM rescue procedure freshly
+  proven).** Ladder: R0 + R2 core closed; R1 is the sole remaining
+  pre-flash gate; live session starts on the owner's signal.
+  Runbook: docs/runbooks/r1-backup-live-session.md; notepad:
+  r1-backup-live-session-notepad.
+
 - **2026-12-05 (session 24, P1 R2 completion): the REAL AutoRoot v4
   patch set executed on our toolchain for the first time — root/SSH
   payload lands in the patched image (use.root/use.sshd flags,
