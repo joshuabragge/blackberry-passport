@@ -45,6 +45,8 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-07 (session 38b): ANDROID PLAYER FILESYSTEM FOUND in the user partition — unpacked and manifest-mapped.** init.rc carved VERBATIM (27.8KB standard Android boot script — directly reusable for Linux-port bring-up); two QNX↔Linux bridge ELFs catalogued (the seam a standalone port deletes); the package manifest (per-file SHA-512 digests) provides a complete carve map. The Player kernel is one step away: android-player-cmd.sh + native/images/ are the named locations. Analysis: note 38b.
+
 - **2026-12-07 (session 38): THE OS FILESYSTEM IS FULLY EXTRACTED — `bb10mt rcfs extract` unpacks the 384MB OS partition clean (578MB browsable /base tree; full tar archived out-of-repo).** Captured: board.tdf (the boot/disk contract: IFS on hd1@offset-256, base at hd1t179/hd2t179, CPU armle-v7), startup.sh (every boot service in order — Android Player is a runlevel-2 service), seed/ factory configs, build provenance (Build ID 911537, BB10_3_3). Android kernel hunt: not in the rcfs — narrowed to the IFS + android-service launch path, both now browsable. The p4build-container hypothesis was corrected (rcfs filenames, not containers). Analysis: note 38.
 
 - **2026-12-07 (session 37b): kernel hunt continued — user partition FULLY catalogued (~30 validated packages, none kernel-bearing); Android Player kernel localized to p4build containers in the OS rcfs (fingerprints at two offsets); KEY PORT FINDING: no device tree exists anywhere in the image (QNX self-configures hardware) — the Linux port must author its own Windermere DTB from msm8974 mainline references.** Analysis: note 37b.
