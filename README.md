@@ -45,6 +45,16 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 32): transfer-lane exploration — BROWSER
+  DOWNLOAD LANE PROVEN (Mac http.server <-> phone Browser over
+  Wi-Fi: Term49.bar downloaded end-to-end), 8443 dev-deploy
+  surface discovered on the USB NIC (POST+Expect accepted,
+  endpoint path TBD), mass-storage lane confirmed permanently
+  dead, and the File-Manager "unable to open" signing gate
+  proven to survive root.** Next: offline analysis of the
+  flashed image (protocol, endpoint, gate) — the self-sufficient
+  route to a root shell. Analysis: note 32.
+
 - **2026-12-06 (session 31): THE FLASH LANE SUCCEEDS — the
   corrected batch-built image flashed 2-of-2 at 100%, the phone
   BOOTS our custom OS, and the device announced itself
