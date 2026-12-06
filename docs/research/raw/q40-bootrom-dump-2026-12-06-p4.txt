@@ -1,0 +1,214 @@
+spawn ./tools/autoroot_v4/bb10mt_aarch64_darwin_patched2 info -d 100
+Connecting to BootROM...
+BlackBerry device found
+Enter password (10/10):
+
+loader: LDR_77 
+Loader start address: 0x0DD00000
+Sending loader to device...
+
+[progress 1-100% complete]
+Running loader...
+Switching to Mode(2)...
+Getting Password Info...
+
+Retrieving Bugdisp log...
+Retrieving Flash region info...
+
+
+QNX Device Info:
+  PIN:                2BEF326A
+  BSN:                1158964712
+
+Bootrom Version:   5.42.0.39
+  Hardware ID:        0x87002C0A RIM BlackBerry Device
+  HW ID Override:    0x87002C0A (OSTypes: 0x00000010)
+  Hardware OS ID:    0x051D0001
+  BR ID:              0xFF008974
+  Metrics Version:   6.47
+  Build Date:         Apr 10 2014
+  Build Time:         16:51:34
+  Build User:         ec_agent
+  Supported Options: 0x0000270D
+  Drivers:           0x00000010
+  Processor:         0x8000000F
+  FlashID:           0x00000000
+  LDR Blocks:        0xF80393F8
+  Bootrom Size:      0x00100000
+  Persist Data Addr: 0xF8048BA4
+  External MCT/HWV:  Enabled
+  OS Blocking by Date:   Enabled
+    Oldest Allowed MFI:  11/13/2012
+    Oldest Allowed SFI:  11/26/2012
+
+  HWV:
+    Board Revision        0x01 - 0x0D
+    CPU Version           0x02 - 0x10
+    SW Compatibility      0x03 - 0x01
+    POP Revision          0x04 - 0x03
+    CPU Family            0x05 - 0x04
+    Power Mgt Hardware    0x07 - 0x5C
+    POP Security          0x0B - 0x01
+    BSIS support          0x41 - 0x02
+    WLAN FEM              0x45 - 0x0B
+    NFC                   0x49 - 0x87
+    MFG DDR Traceability  0x4F - 0x50
+    Keyboard Lang Var     0x55 - 0x30
+    WLAN chip             0x58 - 0x04
+
+  Mem Config Table (ver 1.29):
+    Flash Chip:         blocks 0-524287, Chip 0, Sub 0
+    Boot0 MMC:          blocks 0-31, total: 32, flags = 0x0003
+    User MMC:           blocks 32-524287, total: 524256, flags = 0x0003
+    Bootrom:            blocks 0-31
+    MCT:                block 32
+    OS NV:              blocks 33-95, total: 63
+    Cal Working:        
+    OS Extended:        blocks 544-1055
+    Cal Backup:         blocks 1056-2079, total: 1024
+    MBR:                blocks 2080-2095
+    OS Fixed:           blocks 2096-18463
+    Radio Fixed:        blocks 18464-20511
+    FS Fixed:           blocks 20512-524287, total: 503776
+    QNX region 0:       blocks 2096-10271, total: 8176
+    QNX region 1:       blocks 10288-18463, total: 8176
+    QNX Partition:      type=0x03:80, blocks 33-95, total: 63, "nvram"
+    QNX Partition:      type=0x0F:80, blocks 96-543, total: 448, "cal_work"
+    QNX Partition:      type=0x11:80, blocks 544-1055, total: 512, "dmi"
+    QNX Partition:      type=0x12:00, blocks 544-544, total: 1, "dmi_mbr"
+    QNX Partition:      type=0x93:00, blocks 559-559, total: 1, "dmi_sig"
+    QNX Partition:      type=0x13:00, blocks 560-1055, total: 496, "dmi_fsys"
+    QNX Partition:      type=0x10:00, blocks 1056-2079, total: 1024, "cal_backup"
+    QNX Partition:      type=0x01:80, blocks 2080-10271, total: 8192, "os"
+    QNX Partition:      type=0x06:20, blocks 2080-2080, total: 1, "os_mbr"
+    QNX Partition:      type=0x07:40, blocks 2095-2095, total: 1, "os_sig"
+    QNX Partition:      type=0x89:40, blocks 2095-2095, total: 1, "os_sig"
+    QNX Partition:      type=0x08:40, blocks 2096-2271, total: 176, "system"
+    QNX Partition:      type=0x09:40, blocks 2272-10271, total: 8000, "os_fsys"
+    QNX Partition:      type=0x01:80, blocks 10272-18463, total: 8192, "os"
+    QNX Partition:      type=0x06:20, blocks 10272-10272, total: 1, "os_mbr"
+    QNX Partition:      type=0x07:00, blocks 10287-10287, total: 1, "os_sig"
+    QNX Partition:      type=0x89:00, blocks 10287-10287, total: 1, "os_sig"
+    QNX Partition:      type=0x08:00, blocks 10288-10463, total: 176, "system"
+    QNX Partition:      type=0x09:00, blocks 10464-18463, total: 8000, "os_fsys"
+    QNX Partition:      type=0x02:80, blocks 18464-20511, total: 2048, "radio"
+    QNX Partition:      type=0x0A:20, blocks 18464-18464, total: 1, "radio_mbr"
+    QNX Partition:      type=0x0B:40, blocks 18479-18479, total: 1, "radio_sig"
+    QNX Partition:      type=0x8C:40, blocks 18479-18479, total: 1, "radio_sig"
+    QNX Partition:      type=0x0C:40, blocks 18480-19487, total: 1008, "radio_fsys"
+    QNX Partition:      type=0x0A:20, blocks 19488-19488, total: 1, "radio_mbr"
+    QNX Partition:      type=0x0B:00, blocks 19503-19503, total: 1, "radio_sig"
+    QNX Partition:      type=0x8C:00, blocks 19503-19503, total: 1, "radio_sig"
+    QNX Partition:      type=0x0C:00, blocks 19504-20511, total: 1008, "radio_fsys"
+    QNX Partition:      type=0x05:80, blocks 20512-524287, total: 503776, "user"
+    Tag Entry:          
+    Tag Entry:          
+    Tag Entry:          
+    Tag Entry:          
+    NAND Config:        type 0, data 0x00001000 0x00010000
+    NAND Config:        type 1, data 0x35170008 0x00FF0015
+    NAND Config:        type 4, data 0x00000702 0x00FF0015
+    NAND Config:        type 1, data 0x35170008 0x00FF0011
+    NAND Config:        type 4, data 0x00000702 0x00FF0011
+    CRC:                0x8DC9A65A
+
+  Mem Config Table (ver 1.28) (actual):
+    Flash Chip:         blocks 0-524287, Chip 0, Sub 0
+    Boot0 MMC:          blocks 0-31, total: 32, flags = 0x0003
+    User MMC:           blocks 32-524287, total: 524256, flags = 0x0003
+    Bootrom:            blocks 0-31
+    MCT:                block 32
+    OS NV:              blocks 33-95, total: 63
+    Cal Working:        
+    OS Extended:        blocks 544-1055
+    Cal Backup:         blocks 1056-2079, total: 1024
+    MBR:                blocks 2080-2095
+    OS Fixed:           blocks 2096-18463
+    Radio Fixed:        blocks 18464-20511
+    FS Fixed:           blocks 20512-524287, total: 503776
+    QNX region 0:       blocks 2096-10271, total: 8176
+    QNX region 1:       blocks 10288-18463, total: 8176
+    QNX Partition:      type=0x03:80, blocks 33-95, total: 63, "nvram"
+    QNX Partition:      type=0x0F:80, blocks 96-543, total: 448, "cal_work"
+    QNX Partition:      type=0x11:80, blocks 544-1055, total: 512, "dmi"
+    QNX Partition:      type=0x12:00, blocks 544-544, total: 1, "dmi_mbr"
+    QNX Partition:      type=0x93:00, blocks 559-559, total: 1, "dmi_sig"
+    QNX Partition:      type=0x13:00, blocks 560-1055, total: 496, "dmi_fsys"
+    QNX Partition:      type=0x10:00, blocks 1056-2079, total: 1024, "cal_backup"
+    QNX Partition:      type=0x01:80, blocks 2080-10271, total: 8192, "os"
+    QNX Partition:      type=0x06:20, blocks 2080-2080, total: 1, "os_mbr"
+    QNX Partition:      type=0x07:40, blocks 2095-2095, total: 1, "os_sig"
+    QNX Partition:      type=0x89:40, blocks 2095-2095, total: 1, "os_sig"
+    QNX Partition:      type=0x08:40, blocks 2096-2271, total: 176, "system"
+    QNX Partition:      type=0x09:40, blocks 2272-10271, total: 8000, "os_fsys"
+    QNX Partition:      type=0x01:80, blocks 10272-18463, total: 8192, "os"
+    QNX Partition:      type=0x06:20, blocks 10272-10272, total: 1, "os_mbr"
+    QNX Partition:      type=0x07:00, blocks 10287-10287, total: 1, "os_sig"
+    QNX Partition:      type=0x89:00, blocks 10287-10287, total: 1, "os_sig"
+    QNX Partition:      type=0x08:00, blocks 10288-10463, total: 176, "system"
+    QNX Partition:      type=0x09:00, blocks 10464-18463, total: 8000, "os_fsys"
+    QNX Partition:      type=0x02:80, blocks 18464-20511, total: 2048, "radio"
+    QNX Partition:      type=0x0A:20, blocks 18464-18464, total: 1, "radio_mbr"
+    QNX Partition:      type=0x0B:40, blocks 18479-18479, total: 1, "radio_sig"
+    QNX Partition:      type=0x8C:40, blocks 18479-18479, total: 1, "radio_sig"
+    QNX Partition:      type=0x0C:40, blocks 18480-19487, total: 1008, "radio_fsys"
+    QNX Partition:      type=0x0A:20, blocks 19488-19488, total: 1, "radio_mbr"
+    QNX Partition:      type=0x0B:00, blocks 19503-19503, total: 1, "radio_sig"
+    QNX Partition:      type=0x8C:00, blocks 19503-19503, total: 1, "radio_sig"
+    QNX Partition:      type=0x0C:00, blocks 19504-20511, total: 1008, "radio_fsys"
+    QNX Partition:      type=0x05:80, blocks 20512-524287, total: 503776, "user"
+    Tag Entry:          
+    Tag Entry:          
+    Tag Entry:          
+    Tag Entry:          
+    NAND Config:        type 0, data 0x00001000 0x00010000
+    NAND Config:        type 1, data 0x35170008 0x00FF0015
+    NAND Config:        type 4, data 0x00000702 0x00FF0015
+    NAND Config:        type 1, data 0x35170008 0x00FF0011
+    NAND Config:        type 4, data 0x00000702 0x00FF0011
+    HWV Entry:          0x55 - 0x31
+    CRC:                0xD892C71F
+
+Flash:
+  Flash ID:              NAND blocks 0-477151
+  Device ID:             0x20
+  Vendor ID:             0x11
+  Manufacturer Name:     Toshiba
+  Product Name:          032GE4
+  Product Serial Number: 0xCBE90685
+  MMC Partition Info:
+    User:                30535680 KB
+
+DRAM:
+  Size:               3072 MB
+  VendorID:           0x1
+  Vendor Name:        Samsung
+  Revision:           0x300
+
+Branding:
+  ECID:               10534
+
+OS Version:          10.3.3.3216 DEV
+  Hardware ID:        0x051D0001 RIM BlackBerry Device
+  Metrics Version:   3.18
+  Build Date:         Feb 21 2018
+  Build Time:         17:54:00
+  Build User:         developer
+  OS Address:         0x10000000-0x109FACEF
+
+OS Blocklist:
+   range:             From 0.0.0.0 DEV To 255.31.31.8191 PROD
+    type:             Unsupported,Untrusted
+   range:             From 0.0.0.0 DEV To 10.3.3.1 DEV
+    type:             MFI
+   range:             From 4.0.10.0 DEV To 4.0.10.513 DEV
+    type:             SFI
+   range:             From 4.0.11.0 DEV To 4.0.11.307 DEV
+    type:             SFI
+   range:             From 127.0.0.0 DEV To 127.0.1.4892 DEV
+    type:             MFI
+Radio Blocklist:
+   range:             From 0.0.0.0 DEV To 0.0.0.0 DEV
+    type:             MFI
+[31mError executing command: Init: LIBUSB_ERROR_OTHER
+[0m[0m

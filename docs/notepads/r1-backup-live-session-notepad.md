@@ -112,3 +112,36 @@ device contact occurred during prep.
 ### P5 — close-out
 - Keep-alive remains up pending P4 (will close after).
 - Owner to confirm homescreen normal post-session.
+
+## LOG 2026-12-06 — P4 EXECUTED (session 26): BootROM rescue-path re-verification PASS
+
+- Procedure: session-21-proven flow (env.sh sourced; expect/PTY capture;
+  synchronous ~100s cold-plug window; direct Mac mini port, not the dock).
+- Password counter: 10/10 CONFIRMED — no attempts consumed by this or any
+  prior session's listening attempts (third verification).
+- Branding: 10.3.3.3216 DEV, Feb 21 2018 17:54:00, user "developer" —
+  IDENTICAL to 2026-11-28 and 2026-12-05 captures. Third independent
+  confirmation; no drift.
+- MCT dual-tables (ver 1.29 expected / ver 1.28 actual) structurally match
+  prior reads; HWV KeyboardLangVar 0x31-vs-0x30 variance persists
+  (cosmetic, both CRC-valid — as recorded in note 23).
+- A/B OS slots, dual radio fsys, user partition blocks 20512-524287 all
+  re-confirmed. eMMC: Toshiba 032GE4, DRAM 3 GB Samsung — unchanged.
+- Benign exit quirk as usual: host-side LIBUSB_ERROR_OTHER after dump
+  completes (same tail as session-21 log; the dump itself is complete).
+- Raw log preserved out-of-repo (downloads/q40-bootrom-dump-2026-12-06-p4
+  .raw.log); cleaned transcript committed at docs/research/raw/.
+
+### R1 STATUS AFTER P4: RUNG COMPLETE
+
+R1 is now fully executed per the runbook: P0-P5 all done. The backup
+(1.08 GB, three hash-attested archives) is secured; the BootROM rescue
+path is re-verified live with the password margin untouched (10/10).
+The pre-flash gate ladder now stands at: R0 closed, R1 closed, R2
+core closed (residuals queued), R3 owner go/no-go pending.
+
+### P5 close-out (final)
+
+- Keep-alive can be retired; device back to normal BB10 boot post-dump.
+- Device-side /tmp staging (b.tar, done.txt, e.txt) was already removed
+  in session 25; sender processes died with their sockets' closure.
