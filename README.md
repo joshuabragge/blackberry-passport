@@ -45,6 +45,8 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-06 (session 34): the v4 root-channel protocol is recovered from the author's open-sourced client and our Python port LIVE-NEGOTIATES with the flashed device** — hello accepted, AES session established, cryptographic challenge passed (the exact gate where every prior attempt died); the ancient beta4 'Socket disconnected' mystery is fully explained (dev mode off makes the daemon drop clients silently). One gate remains: the flashed daemon is a newer revision with an undocumented 16-byte challenge token (id=18), and the authenticate step awaits that answer — bounded next work. Bonus: the full on-device root SSH kit (OpenSSH suite, sshd_config, master key) carved intact from the flashed image. Analysis: note 34.
+
 - **2026-12-06 (session 33): the offline route pays off immediately — the mystery 8443 service is decoded from the flashed image's own config: it is the dev-mode app installer** (bozohttpd + /cgi-bin/appInstaller.cgi, live-verified HTTP 200), the universal upload failures are explained (server rejects the Expect: 100-continue header; suppressing it yields a clean 200), and the File Manager's "unable to open" is conclusively the installer's signature gate (cgiCertSubject in appInstaller.cgi) which root does not disable — closing the unsigned-install lanes and leaving the 4455 root-channel protocol as the single decisive remaining problem, with every byte needed to solve it already on disk. Analysis: note 33.
 
 - **2026-12-06 (session 32): transfer-lane exploration — BROWSER
