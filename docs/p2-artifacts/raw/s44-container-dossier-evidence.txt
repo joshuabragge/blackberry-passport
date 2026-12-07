@@ -1,0 +1,64 @@
+SESSION 44 RAW EVIDENCE — os-slot container dossier + signature-tolerance proof
+Date: 2026-12-07 (offline session; no device contact)
+Inputs: downloads/official-3216-extract/split/* (base.0.*, base.1.signed),
+        downloads/r5-os-autoloader-patched.exe, session-28 PROVENANCE.md
+
+=== [A] OS container layout (base.0.lst order) ===
+base.0.0.ifs   10,485,760 B   ARM IFS: branch magic fe0300ea @0, ident
+                             strings @0x40: "developer\0Feb 21 2018\0
+                             17:54:00\0RIM BlackBerry Device"
+base.0.1.rcfs 402,849,792 B   "rimh" magic @0, volname "fs-os "
+                             (QNX rcfs; hash-bearing header bytes follow)
+base.0.2.sig2     65,536 B   sig block: 32B prefix c166b847...
+                             QNXH-OS-1 @0xfdd0, QNXL-OS-1 @0xfe8c
+base.0.3.mbr     65,536 B   slot disk-map (DOS-MBR-like boot sector,
+                             partition-entry bytes at 0x66+)
+base.0.4.ufs 2,596,012,032 B user-data fs image
+Total: 3,009,479,608 B = base.0.signed
+
+=== [B] sig2 record block structure (base.0.2.sig2) ===
+QNXH-OS-1 at 0xfdd0: "QNXH-OS-1\0...(pad)...\QNXH" + len 0x88 LE + 16B
+                     nonce/digest 759ca877 0bbf2097 + 0x88-byte record
+QNXL-OS-1 at 0xfe8c: "QNXL-OS-1\0...(pad)...QNXL" + len 0x88 + record
+Note: H-record and L-record pair (high/low or hash/list) both present;
+identical framing used in radio container at its own tail.
+
+=== [C] Radio container (base.1.signed, 38,470,464 B) ===
+Head framing: type codes "mfcq"(x2)/"pfcq" — 0x18-size entries, 0x3c-
+size subentry, typical BlackBerry signed-container chunk list.
+QNXH-OS-1 @0x249fee0 (99.83% depth), QNXL-OS-1 @0x249ff9c.
+=> Same QNXH/QNXL record convention across BOTH image classes.
+
+=== [D] SIGNATURE-TOLERANCE PROOF (the headline) ===
+Method: patched-R5 container sig2 extraction vs official retail sig2.
+R5 patched exe: r5-os-autoloader-patched.exe (3,018,732,228 B).
+IFS magic located at 0x8d3094 (first hit, verified vs container shape).
+sig2 window = 0x8d3094 + 10,485,760 + 402,849,792 = 0x19303094.
+Result: R5 patched sig2 vs official base.0.2.sig2:
+    DIFFERING BYTES: 0  (byte-identical, all 65,536)
+    QNXH-OS-1 @0xfdd0 and QNXL-OS-1 @0xfe8c both present.
+Context (session-28 PROVENANCE): R5 base differs functionally from
+official retail by the autorun bypass byte at 0x9908b008 (INSIDE the
+2.6GB ufs payload) plus ~195 B of repack bookkeeping INSIDE ufs.
+=> The flashed R5 content diverged from the official image in the
+   payload region while the sig2 record stayed 100% RETAIL.
+=> The device BOOTED this container (R5 flash success, session 31).
+CONCLUSION: SBL on this DEV train does NOT enforce sig2 content
+hashes for the OS-slot container; enforcement (if any) is structural
+(framing/magic) or dev-cert based, not content-match based.
+Stated confidence: strong for THIS train (direct experimental
+evidence: patched container with stale sig2 booted). Not proven for
+retail train (irrelevant: this unit is DEV, session 21 R0).
+
+=== [E] Implication for ADR-0012 Option A ===
+A foreign-authored OS-slot container whose framing (lst order, magics,
+sizes, sig2-record placement) mimics the factory shape is bootable-
+candidate on this unit; the sig2 can be carried verbatim from a
+factory container (as R5 proved empirically).
+First-boot failure modes remain bounded: slot-level fault with the
+other slot untouched + BootROM-rescue lane proven (session 30/31).
+
+=== [F] Session hygiene ===
+Backup/dump files deliberately kept OUT of the repo per convention;
+evidence quoted as hashes/offsets above. Working files in
+downloads/official-3216-extract (untracked, pre-existing).
