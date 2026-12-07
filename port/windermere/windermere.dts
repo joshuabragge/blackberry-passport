@@ -10,6 +10,8 @@
  * Target SoC: Qualcomm MSM8974AA-ES1.1 (Snapdragon 801 AA)
  *             "WindermereEMEA Rev:05" [BB-p2-recon]
  * CPU: 4x Krait 400 (ARMv7) [BB-ifs CPUID strings]
+ * GPU: Adreno 330 [BB env.override.board: ADRENO=A330, ASIC_PATH=asic_8974]
+ * WLAN: Qualcomm WCNSS / wcn36xx [BB wifi.sh WCNSS_* staging, note 41]
  * RAM: 3GB [BB-live /proc]
  */
 
@@ -48,8 +50,11 @@
 	 */
 	sdcc1: sdcc@f9824900 {   /* address [ML msm8974] */
 		status = "okay";
-		/* TODO(emmc): bus width, timing (HS200?), vmmc/vqmmc
-		 * regulators — probe: BB hwinit2 eMMC init strings. */
+		/* NOTE(emmc) [note 41]: live partition set verified
+		 * (/dev/emmc: boot0/boot1, os0+os0t179, os1+os1t179, radio0,
+		 * cal_work0, nvram0, dmi0, rpmb0, uda0, user0) — matches
+		 * board.tdf/note 37 exactly. Bus width/timing still TODO:
+		 * probe = u_root read of sdcc init or IFS startup decode. */
 	};
 
 	/* ---- console (first boot lifeline) ---- */
@@ -66,8 +71,11 @@
 	 * Probe: BB input service configs [BB-os-base]. */
 
 	/* ---- wlan/bt ---- */
-	/* WCN3680? TODO(wlan): confirm chip from BB wifi scripts
-	 * [BB-os-base calibrate_wifi.sh]; mainline ath/wcn drivers. */
+	/* SOLVED [BB-wifi.sh, note 41]: Qualcomm WCNSS (wcn36xx family).
+	 * BB stages WCNSS_cfg.dat, WCNSS_qcom_cfg.ini, WCNSS_qcom_wlan_nv.bin,
+	 * WCNSS_sar.cfg at runtime; capture for B3. Mainline: ath wcn36xx. */
+	/* TODO(wlan-node): exact regs/irq from msm8974.dtsi wcnss node [ML] +
+	 * board antenna/sar constants from BB WCNSS files. */
 
 	/* ---- modem/radio ---- */
 	/* TODO(modem): mpss remoteproc [ML]; BB radio0 partition
