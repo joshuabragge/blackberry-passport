@@ -1,0 +1,47 @@
+[1/4] starting bb10mt connect keep-alive (background)...
+keep-alive FAILED:
+[2/4] probe: emmc partition listing (root lane)...
+ls -la /dev/emmc/
+total 124342622
+brw-rw----   1 root      Disk_Drivers   11,   0 Dec 07 17:52 boot0
+brw-rw----   1 root      Disk_Drivers    1,  13 Dec 07 17:52 boot0.01000000-0000-0000-0000-000000000000
+brw-rw----   1 root      Disk_Drivers   11,   1 Dec 07 17:54 boot1
+brw-rw----   1 root      Disk_Drivers    6,   0 Dec 07 17:52 cal_work0
+brw-rw----   1 root      Disk_Drivers    7,   0 Dec 07 17:54 dmi0
+brw-rw----   1 root      Disk_Drivers    5,   0 Dec 07 17:53 nvram0
+brw-rw----   1 root      Disk_Drivers    8,   0 Dec 07 17:52 os0
+brw-rw----   1 root      Disk_Drivers    1,   9 Dec 07 17:52 os0t179
+brw-rw----   1 root      Disk_Drivers    8,   1 Dec 07 17:52 os1
+brw-rw----   1 root      Disk_Drivers    1,  10 Dec 07 17:52 os1t179
+brw-rw----   1 root      Disk_Drivers    9,   0 Dec 07 17:52 radio0
+brw-rw----   1 root      Disk_Drivers    1,  12 Dec 07 17:54 radio0t178
+brw-rw----   1 root      Disk_Drivers    1,  11 Dec 07 17:52 radio0t179
+brw-rw----   1 root      Disk_Drivers   12,   0 Dec 07 17:52 rpmb0
+brw-rw----+  1 root      Disk_Drivers    4,   0 Dec 07 17:52 uda0
+brw-rw----   1 root      Disk_Drivers   10,   0 Dec 07 17:52 user0
+# 
+[3/4] probe: partition sizes for backup planning (root lane)...
+fdisk /dev/hd1 show
+
+     _____OS_____     Start      End     ______Number______   Size    Boot  
+     name    type    Cylinder  Cylinder  Cylinders   Blocks                 
+
+1.   QNX6     179         12        511       500    1024000    500 MB
+2.   ------   ---   --------   --------   -------  --------  -----          
+3.   ------   ---   --------   --------   -------  --------  -----          
+4.   ------   ---   --------   --------   -------  --------  -----          
+
+# 
+---
+ls -la /dev/hd1t179 /dev/hd1t178 /dev/hd2 2>&1
+ls: No such file or directory (/dev/hd1t178)
+lrwxrwxrwx   1 root      nto              17 Dec 07 18:00 /dev/hd1t179 -> /dev/emmc/os0t179
+lrwxrwxrwx   1 root      nto              13 Dec 07 18:00 /dev/hd2 -> /dev/emmc/os1
+# 
+---
+df -k /base /accounts 2>&1
+/dev/emmc/os0t179         393364    393364         0     100%  /base/          
+/dev/emmc/user0         29224944   3214704  26010240      11%  /               
+# 
+[4/4] cleanup: stopping keep-alive (pid 39333)...
+DONE — results in /tmp/s45_probe_results.txt
