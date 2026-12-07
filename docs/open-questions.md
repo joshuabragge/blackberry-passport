@@ -859,3 +859,33 @@ with it being our device's DEV-flavoured image; provenance unpinned,
 priority minimized. Q40 is now fully answerable at R3: retail base +
 our own patch set, provenance-clean end to end. Analysis: note 28;
 notepad: q40-7z-mirror-hunt-notepad.
+
+## Q41 (opened 2026-12-07, session 41 / note 41): can a deliberately fabricated, executable-free image be forged through the proven flash lane — and how does the boot chain respond to it?
+
+Why: (a) live falsification of the "hidden second kernel" competing
+hypothesis from note 39, using the strongest single evidence line (zImage
+census) on the live chain; (b) the ADR-0012 Option A dress rehearsal — the
+same container work a Linux payload would need, exercised with an inert
+payload first, so the first deliberate non-retail flash is a controlled
+experiment rather than a milestone gamble.
+Status: OPEN — ladder designed (note 41 §2.2): R0 container dossier (offline)
+→ R1 fake-payload fabrication (offline) → R2 forgeability verdict (offline,
+sig2/HS-record surface, note-15 disasm toolchain) → R3 slot-selector read
+(root channel, read-only) → R4 OWNER GATE → R5 flash+observe with
+known-good-restore pre-planned. Every outcome is a verdict; none is wasted.
+Analysis: note 41.
+
+## Q42 (opened 2026-12-07, session 41 / note 41): is note 39's mechanism-level finding (fabricated /proc/version, shim resource-managers, fake mount table) actually novel, or just unindexed?
+
+Why: the concept (Dalvik-on-QNX, no second OS) is public since ~2013, but
+the mechanism evidence appears in no retrieved source. If novel, note 39 is
+a genuine correction to the public record and strengthens the fallback
+track's reference-material claim; if merely unindexed, we cite the prior art
+and adjust.
+Status: OPEN — provisional: plausibly novel at mechanism level (note 41 §1,
+raw log 41-pubrecord-websearch-log.md). Settling evidence: targeted
+string-level sweeps (exact joke-timestamp "Thu Oct 10 10:10:10 EST 2013",
+"Cannot allocate /proc/version info!", android_resmgr) across GitHub code
+search, XDA/CrackBerry/BB10 forums, and archived bb10.root.sx mirrors.
+Negative results recorded in the raw log as claims are struck or upheld.
+Analysis: note 41 §1; raw: raw/41-pubrecord-websearch-log.md.
