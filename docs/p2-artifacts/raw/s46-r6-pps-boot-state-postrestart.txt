@@ -1,0 +1,127 @@
+[1/3] lane check
+8000 UP
+[2/3] nvram PPS state capture (root lane)
+cat /pps/system/nvram/osregion
+@osregion
+ActualBootCount:n:6
+ActualBootRegion:n:0
+BootStatus::Success.
+[n]BootUp::booted
+InstallTime:n:0
+MaxBootCount:n:0
+[n]PerimeterBootUp::booted
+RequestedBootCount:n:6
+RequestedBootRegion:n:0
+TimeStamp::Mon Dec  7 17:53:25 2026 GMT
+Version:n:3
+# 
+---
+cat /pps/system/nvram/osregionhistory0
+@osregionhistory0
+ActualBootCount:n:1
+ActualBootRegion:n:0
+BootStatus::Success.
+InstallTime:n:0
+MaxBootCount:n:0
+RequestedBootCount:n:1
+RequestedBootRegion:n:0
+TimeStamp::Wed Feb 21 20:43:30 2018 GMT
+Version:n:3
+# 
+---
+cat /pps/system/nvram/osregionhistory1
+@osregionhistory1
+ActualBootCount:n:3
+ActualBootRegion:n:0
+BootStatus::Success.
+InstallTime:n:0
+MaxBootCount:n:0
+RequestedBootCount:n:3
+RequestedBootRegion:n:0
+TimeStamp::Sun Dec  6 18:23:40 2026 GMT
+Version:n:3
+# 
+---
+cat /pps/system/nvram/osregionhistory2
+@osregionhistory2
+ActualBootCount:n:5
+ActualBootRegion:n:0
+BootStatus::Success.
+InstallTime:n:0
+MaxBootCount:n:0
+RequestedBootCount:n:5
+RequestedBootRegion:n:0
+TimeStamp::Mon Dec  7 02:40:29 2026 GMT
+Version:n:3
+# 
+---
+cat /pps/system/nvram/radioregion
+@radioregion
+ActualBootRegion:n:0
+BootStatus::Success
+ErrCode:n:0
+RadioMaxBootCount:n:0
+RequestedBootRegion:n:0
+Version:n:2
+# 
+---
+cat /pps/system/nvram/deviceinfo
+[n]@deviceinfo
+BSN::1158964712
+BTMAC::a4e4b8195120
+BootMode::product
+BootromBuildDate::Apr 10 2014
+BootromBuildTime::16:51:34
+BootromBuildUserName::ec_agent
+BootromID::0xff008974
+BootromMetricsVersion::6.47
+BootromOptionsSupported::0x0000270d
+BootromSize::0x00100000
+BootromVersion::5.42.0.39
+CDMA:n:0
+DeviceName::RIM BlackBerry Device
+DeviceSerialNumber::073709629852
+ECID::10534
+EscreensExtraLock:b:true
+GSM:n:1
+GUID::cf9a69568308f4dc92d780ba6fef6e7efba5c872
+HSPAplus:n:1
+HardwareID::0x87002c0a
+HardwareIDBootrom::0x87002c0a
+HardwareIDNvram::0x87002c0a
+IMEI::351852062088397
+InProduction:b:false
+LTE:n:1
+MBSerialNumber::a4e4b819512300000
+MMSBackdoorOpen:b:false
+OSID::0x051d0001
+OSIDBootrom::0x051d0001
+PIN::0x2BEF326A
+PIN64::0x000000002BEF326A
+SecureDevice:b:true
+SecureProcessor:b:true
+StoragePercent::4
+SystemSerialNumber::a4e4b819512411
+TotalBigRecords::0
+TotalRecords::63
+USBNetMAC1::a6e4b8195122
+USBNetMAC2::a6e4b8195120
+VendorId::?
+WLANMAC::a4e4b8195122
+# 
+[3/3] boot selector tools state (safe verbs only: -p probe, NO -c)
+/base/bin/boot_region -p
+OS region version: 3
+OS max_boot_count: 0
+OS requested_region: 0
+OS actual_region: 0
+OS region 0 boot_count: 6
+OS region 1 boot_count: 0
+Extra region version: 2
+Extra region number of regions: 1
+Extra region error_code: 0
+Extra region radio_max_boot_count: 0
+Radio requested: 0
+Radio actual: 0
+# 
+R6-PPS CAPTURE DONE
