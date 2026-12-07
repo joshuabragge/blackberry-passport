@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * windermere.dts — BlackBerry Passport (SQW100-1) device tree skeleton
+ *
+ * AUTHORED per ADR-0011: BB10's image contains no DTB of any kind
+ * (note 39); this tree is derived from mainline qcom msm8974 SoC
+ * descriptions plus board constants from BlackBerry's own extracted
+ * files. See port/windermere/README.md for the citation rules.
+ *
+ * Target SoC: Qualcomm MSM8974AA-ES1.1 (Snapdragon 801 AA)
+ *             "WindermereEMEA Rev:05" [BB-p2-recon]
+ * CPU: 4x Krait 400 (ARMv7) [BB-ifs CPUID strings]
+ * RAM: 3GB [BB-live /proc]
+ */
+
+/dts-v1/;
+
+#include "msm8974.dtsi"   /* [ML] silicon truth — pin version at B0 */
+/* NOTE: include path resolves against the chosen mainline/LTS tree at
+ * bring-up; until then this file documents structure and citations. */
+
+/ {
+	model = "BlackBerry Passport (SQW100-1)";
+	compatible = "blackberry,windermere", "qcom,msm8974";
+
+	chosen {
+		/* TODO(console): determine earlycon UART — candidates:
+		 * gsbi5-uart / gsbi6-uart [ML typical for msm8974 boards];
+		 * BB hwinit2_qc8974.sh UART usage is the deciding probe. */
+	};
+
+	memory@0 {
+		device_type = "memory";
+		/* TODO(mem-map): exact banks from IFS startup RAM init
+		 * [BB-ifs note 38]; placeholder 0x80000000 start, size
+		 * filled at B0 from startup-code decode. */
+		reg = <0x80000000 0x40000000>; /* STUB — not sourced */
+	};
+};
+
+&soc {
+	/* ---- storage: eMMC ---- */
+	/* Partition geometry ground truth [BB-board.tdf + note 37 map]:
+	 *   IFS (boot kernel+ramdisk) on hd1 @ sector offset 256
+	 *   base OS  on hd1t179 / hd2t179
+	 *   A/B: os0/os1, radio0, user0, cal_work0, nvram0, rpmb0, dmi0
+	 * eMMC controller: sdhc-1 (msm sdcc) [ML msm8974.dtsi].
+	 */
+	sdcc1: sdcc@f9824900 {   /* address [ML msm8974] */
+		status = "okay";
+		/* TODO(emmc): bus width, timing (HS200?), vmmc/vqmmc
+		 * regulators — probe: BB hwinit2 eMMC init strings. */
+	};
+
+	/* ---- console (first boot lifeline) ---- */
+	/* TODO(uart): pick gsbi uart + pins; blocked on hwinit2/qconn
+	 * console probe; see ADR-0012 B1 veto. */
+
+	/* ---- display ---- */
+	/* TODO(panel): Passport is 1440x1440 square LCD, MIPI-DSI.
+	 * Probe: etc/ display configs in extracted /base
+	 * [BB-os-base]; driver: msm/mdp5 [ML]. */
+
+	/* ---- touch ---- */
+	/* TODO(touch): Passport touch + keyboard touchpad module.
+	 * Probe: BB input service configs [BB-os-base]. */
+
+	/* ---- wlan/bt ---- */
+	/* WCN3680? TODO(wlan): confirm chip from BB wifi scripts
+	 * [BB-os-base calibrate_wifi.sh]; mainline ath/wcn drivers. */
+
+	/* ---- modem/radio ---- */
+	/* TODO(modem): mpss remoteproc [ML]; BB radio0 partition
+	 * [BB-note37] carries its firmware; deliberately LAST in
+	 * bring-up (B3+) — hardest, least needed for first boot. */
+};
+
+/* Keyboard: Passport's physical 3-row touch keyboard — no mainline
+ * precedent; entirely board-custom. TODO(kbd) at B3: treat as input
+ * device to be characterized from BB inputservice files. */
