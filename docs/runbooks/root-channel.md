@@ -1,7 +1,7 @@
 # Runbook: the root channel (one command now)
 
-Implements note 35 §3, persisted after the session-39 lesson (the
-channel died twice mid-session; the manual ritual cost real time).
+Implements note 35 §3, persisted after the session-39 lesson. Updated
+session 41: exec lane corrected (see "the two lanes").
 
 **Tool: `tools/root_channel.sh`** (untracked in tools/ with the other
 device binaries; this runbook is the tracked documentation).
@@ -9,7 +9,20 @@ device binaries; this runbook is the tracked documentation).
 ## Usage
     tools/root_channel.sh status           # health report: ports + tool state
     tools/root_channel.sh up               # idempotent bring-up, 3 attempts
-    tools/root_channel.sh exec "ls /base"  # one root command via qconn→u_root
+    tools/root_channel.sh exec CMD...      # one-shot command (devuser lane)
+
+## The two lanes (critical, learned session 41)
+
+- **`exec` lane = qconn one-shot as DEVUSER** via
+  tools/qconn_shell.py (start/flags run BIN x ARGS). World-readable
+  files only; root-owned/ACL'd paths return a clean "Permission
+  denied". Safe and repeatable; one command per connection.
+- **root lane = u_root interactive ksh** (tools/root_exec.py pattern:
+  start/flags run /base/bin/u_root x /bin/ksh). ROOT reads/writes go
+  through here: SLOW-TYPED input (chars drop otherwise), one session
+  at a time, don't burn the slot on throwaway probes.
+- FAILURE MODE RECORDED: routing exec through root_exec.py delivered
+  no command (bare ksh prompt). exec now routes through qconn_shell.py.
 
 ## Standing facts encoded in the script (change only with a new note)
 - Dev mode ON, charging mode off, USB mass storage off (dev-mode OFF was
@@ -22,9 +35,11 @@ device binaries; this runbook is the tracked documentation).
   device-side zombie → OWNER ACTION: power-cycle the phone (~10s hold),
   verify dev mode ON, rerun `up`.
 - Single-session-slot rule still applies: one qconn/4455 session at a
-  time; raw-disk probes remain banned (destabilize the service stack).
+  time; raw-disk probes remain banned for the devuser lane (cleanly
+  refused by ACL; root lane reads only, never writes raw).
 
-Verified 2026-12-07: script deployed live; correctly diagnosed a real
-zombie state (4455 answers, 8000 refuses) and printed the exact owner
-action. It also successfully suppressed the stale-tool race by killing
-prior connect instances before each attempt.
+## Verified states (2026-12-07)
+- Zombie diagnosed by script (4455 answers, 8000 refuses) → owner
+  power-cycle → `up` restored in 12s, first attempt.
+- exec lane live-verified: /etc/os.version = 10.3.3.3216 read cleanly.
+- devuser lane denials are clean (no service-stack destabilization).
