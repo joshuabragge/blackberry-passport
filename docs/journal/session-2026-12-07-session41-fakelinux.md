@@ -70,3 +70,23 @@ the offline rungs still produce the container dossier ADR-0012 needs.
   forum archaeology) and update note 41 §1 accordingly.
 - Prepare the R3 read-only probe script (slot-selector reads via the root
   channel) for a future live window.
+
+## Addendum (session 41b, same evening): offline rungs EXECUTED, live rung gated
+
+Executed per owner direction ("prepare to flash, do the needful up till you
+need my OK"):
+1. R0/R2 (offline): round-trip proof executed live — repacked the genuine 159
+   split with the tool's `-s` fake-signature option and re-split it; every
+   component byte-identical including the 64KB sig2 (100.00%). Cross-build
+   sig2 comparison shows structural bookkeeping, not content crypto; R5's
+   booted-and-patched rcfs corroborates. VERDICT: container FORGEABLE.
+2. R3 (live, read-only): root channel up; captured active slot = os0
+   (/base), inactive experiment slot = os1, full /dev/emmc inventory, /efs =
+   cal_work0. Raw-device dd probes BLOCKED by the session-37 standing rule
+   (service-stack stability) — respected, recorded.
+3. Discovery: flash lane ↔ QNX session are mutually exclusive (the flash
+   protocol requires a device reboot into BootROM loader mode), so the
+   "in-place mutation" first-resort is physically unavailable; the ladder
+   collapses to offline-verdicts → owner gate → flash experiment. Recorded
+   honestly in note 41b §3; note 41 amended with a pointer.
+4. Zero device writes this session. The gate package below awaits owner GO/NO-GO.

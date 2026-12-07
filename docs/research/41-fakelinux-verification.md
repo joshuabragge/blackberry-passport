@@ -146,6 +146,14 @@ failure. Nothing reaches the device until the owner gate.
 - Cost: R0–R2 are pure offline tool-work (hours); R3 one read-only device
   window; R5 one flash window, fully recoverable.
 
+## Amendment (2026-12-07, executed phase): see note 41b for rung outcomes
+
+The ladder was amended during execution per owner direction (in-place slot
+mutation considered as first live resort) and then SIMPLIFIED by a discovered
+physical constraint: the flash lane and the running QNX session are mutually
+exclusive, so all boot-slot writes ride the flash lane regardless. The
+executed sequence and verdicts are recorded in 41b-fakelinux-r2-verdict.md.
+
 ## 4. Raw evidence pointer
 
 `docs/research/raw/41-pubrecord-websearch-log.md` (this branch) — queries,
