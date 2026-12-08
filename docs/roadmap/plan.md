@@ -108,11 +108,29 @@ Exit criterion: the P2 gate decision (software-only Nura path exists?).
        histories (Nura "All devices" row vs pmOS page), pmaports/git
        search for the wolverine device package, contributor status
        (Wilcomder, BotchedRPR), Discord, kernel branch. Companion
-       running notepad per convention.
+       running notepad per convention. EXTENDED (session 48 / note 23):
+       bb2droid + BBAndroids recon done; kernel located (lineage-18.1
+       wolverine tree, cloned under `downloads/`); passport_stage3
+       decoded; remaining WI0 sub-items are contributor outreach
+       (Igor, balika011, meowingwhitey) and the balika011.hu guide
+       read (fetch timed out 2026-12-08).
 2. [ ] **Q38 write-path determination:** from provisioned root (post-P1),
        complete the Q13 raw-eMMC/boot-chain survey; determine whether
        retail/wolverine hardware accepts a software-only boot-image
        write, or whether "bootloader unlocked" presumes chip access.
+       REVISED (session 48 / note 23): three lanes now —
+       (a) raw eMMC write from the QNX host (evidence strengthened:
+       stage3 chain proves no media write-lock, only chain-signing
+       and the missing in-OS write path stand in the way);
+       (b) EDL/firehose acceptance (Q2/Q3, unchanged);
+       (c) bb2droid-style HANDOFF (leading candidate): park cores,
+       stop QNX, jump to the wolverine Linux 3.4 kernel in RAM, OS
+       from microSD — no flash writes at all; failure mode is a
+       watchdog reset back into BB10. Prerequisite measurement
+       checklist (RAM map, preserved memory, AP/PMIC/TZ watchdog
+       profiles for OUR 10.3.3.2137 build) drafted from
+       bb2droid's porting doc + the wolverine dts; execution is
+       read-only and queued post-P1.
 3. [ ] **Q5 (separate item, feeds P2):** record the Android-conversion
        community's answers on signing roots and the eMMC-swap question
        under Q5; A16 certificate comparison continues unchanged.
