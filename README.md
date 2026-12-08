@@ -337,6 +337,24 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 50d): double-check demand pays off —
+  the chip's current WP byte IS readable read-only; step-1
+  sequence revised to measure-first (note 31).** Owner required
+  verification that step-1 values match current device state.
+  Audit: EXT_CSD[0xAB] appears in NO prior raw capture — the
+  current value was never actually measured (raw-artifact-first
+  rule honored; nothing re-claimed from paper). Offline decode:
+  full dispatcher pair-map completed; QUERY_A (0x40241a79)
+  routes to the driver's own cache-reader (fcn.0000cc82) —
+  the exact function the WP setter consults for its old value;
+  note-29's "no peek exists" verdict corrected (the rc=48s were
+  the caps gate, plausibly due to all-zero ctrl/unit index
+  fields in runs 1-2, not a missing interface). Fallback reader
+  decoded too: 0xC0181a78 = RAW COMMAND pass-through devctl
+  (arbitrary MMC command frames, 4..0x200 B). Revised owner-gate
+  package: QUERY_A 16-combo index sweep → MEASURE cached
+  EXT_CSD[0xAB] → setter same-value fire with the measured
+  value → log comparison. Zero device contact this session.
 - **2026-12-08 (session 50c): WP setter request grammar DECODE
   COMPLETE (note 30) — ready state for the owner-gated write.**
   Final offline pass (zero device contact) decoded the wrapper
