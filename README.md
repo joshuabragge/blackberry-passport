@@ -337,6 +337,29 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 51): FIRST ACCEPTED DEVICE-WRITE of the
+  project — the WP setter fired, rc=0 (note 34).** Owner-gated
+  fire executed after R6 verification. Journey: boot0 node
+  attempts got rc=5 (media-state gate — boot0's raw partition
+  window is not an "active disk unit"); a 16-combo sweep proved
+  the struct right (rc=22 = invalid index at empty slots, rc=5 at
+  the one real slot) and pinned the blocker on the node, not the
+  payload. Header check (_io_devctl = 16 bytes) corrected note
+  33: data bytes 0x0a/0x0b ARE our ctrl/unit index fields. Then
+  the same approved temporary-mode payload fired from the uda0
+  node: **rc=0, ACCEPTED at ctrl=0/unit=0** — the write-protect
+  machinery is reachable from root with no permission barrier.
+  HONEST CAVEAT: "accepted" is not "WP cleared" — the driver's WP
+  log lines (format strings confirmed in-binary at 0x16d7e) did
+  not surface in sloginfo, so old/new EXT_CSD[0xAB] values are
+  NOT captured and the effect is UNVERIFIED. Next session picks
+  from: HEALTH/DEVINFO diff vs baseline (read-only), slog2 buffer
+  enumeration, or the direct scratch-write test (owner-gated).
+  Two honesty-ledger incidents this session (phantom "fire
+  executed" claim during a Wi-Fi drop; premature artifact claim),
+  both caught by the artifact rule, both logged. Raws:
+  s51-fire-result / fire2_out / fire3_out / slog-after-fire.
+  Analysis: note 34.
 - **2026-12-08 (session 50f): value-encoding DECODED — fire
   package fully specified, no guessed bytes; temporary mode
   proven set-incapable at instruction level (note 33).** Full

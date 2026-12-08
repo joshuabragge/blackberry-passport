@@ -1,0 +1,17 @@
+ctrl=0 unit=0 rc=5 errno=0
+ctrl=0 unit=1 rc=22 errno=0
+ctrl=0 unit=2 rc=22 errno=0
+ctrl=0 unit=3 rc=22 errno=0
+ctrl=1 unit=0 rc=22 errno=0
+ctrl=1 unit=1 rc=22 errno=0
+ctrl=1 unit=2 rc=22 errno=0
+ctrl=1 unit=3 rc=22 errno=0
+ctrl=2 unit=0 rc=22 errno=0
+ctrl=2 unit=1 rc=22 errno=0
+ctrl=2 unit=2 rc=22 errno=0
+ctrl=2 unit=3 rc=22 errno=0
+ctrl=3 unit=0 rc=22 errno=0
+ctrl=3 unit=1 rc=22 errno=0
+ctrl=3 unit=2 rc=22 errno=0
+ctrl=3 unit=3 rc=22 errno=0
+=== all combos rejected — no chip-state change ===
