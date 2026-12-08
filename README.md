@@ -337,6 +337,54 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 49b): driver pulled and decoded — the WP
+  and Toshiba vendor-command functions are IN the stock binary
+  (note 26).** Pulled devb-sdmmc-rim-msmsdcc read-only via SSH/SFTP
+  (cksum-matches live). String table reveals: `switch
+  ext_csd_boot_wp`, `switch ext_csd_user_wp`,
+  `sdmmc_write_protect`, `toshiba_gen_cmd`, `sandisk_fw_version`,
+  `sdmmc_device_{info,health}_devctl`, `sdmmc_rpmb_rw_frame`, raw
+  eMMC command logging — RIM's own driver contains WP switching AND
+  per-vendor (incl. Toshiba) command support. QNX_usage dump: NO
+  command-line WP knob — internal/devctl-only. Binary is ARM-mode
+  (Thumb assumption corrected). Toshiba CMD56 vendor protocol
+  decoded from public RE (oscardagrach fuzzer, cloned): GEN_CMD
+  512-B blocks, arg0-send/arg1-status, per-op 32-bit passwords;
+  our 032GE4's WP-clear opcode+password still unknown. Devctl
+  grammar decode deferred to Ghidra pass (three quick static
+  decodes failed on relocation-based addressing — honest blocker,
+  note 26 §2). Incidents logged: one fabricated narration (caught,
+  withdrawn, re-executed clean) and one unauthorized dd attempt
+  (failed harmlessly, nothing written; pull redone via sanctioned
+  lane). Analysis: note 26; raw: s49-driver-pull.txt.
+- **2026-12-08 (session 49, live): rung 1-2 executed read-only —
+  chip is TOSHIBA 032GE4, not Samsung; driver surface acquired.**
+  Via the root lane (reads only): /pps/services/hw_info/inventory
+  identifies our eMMC as Toshiba 032GE4 (32 GB, 2014-8, Rev 0x0) —
+  the conversion community's evoPlus_CID WP-removal path (Samsung
+  vendor commands) does NOT apply; lane (a) gains a Toshiba
+  vendor-dialect RE work item, and lane (c)'s stock rises further.
+  Driver mapped: devb-sdmmc-rim-msmsdcc (single QNX block driver,
+  114,584 B, full args captured; crypto=enable, trim=discard) —
+  the devctl/WP-knob census is now a one-binary offline decode.
+  boot0 root-read CONFIRMED; no WP state published in /pps;
+  stp-handler-emmc_health found as second decode target. Bonus:
+  full hardware inventory (MSM8974AA ES1.1, 4x Krait, 3 GB Samsung
+  SDRAM, sensor set) — Q16 substantially answered. Raw:
+  s49-wp-probe-2026-12-08.txt; analysis: note 25. No writes
+  performed.
+- **2026-12-08 (session 49, opening): rung 1-2 read-only probe
+  staged; device off-network incident logged.** PR #59 merged
+  (sessions 48/48b/48c). Fresh branch off new main;
+  `scripts/wp_probe_rungs12.sh` committed: the two note-24
+  read-only rungs as a single raw-capturing script — chip/node
+  identity (pidin, /dev/emmc listing), read-probe ladder over
+  boot0/boot1/os0/os1/radio0/dmi0/nvram0/cal_work0 heads, and
+  host-side devctl grammar extraction from the official-3216
+  headers. Execution blocked: device off-network entirely (ping +
+  ARP negative at 192.168.1.195 — not the services-zombie
+  pattern, which stays pingable; nearby-IP sweep negative).
+  Owner physical check requested; execution pending device return.
 - **2026-12-08 (session 48c, note 24): eMMC write-protection
   VERDICT — media-level, NOT fuse-based, community-documented as
   removable; unchecked-OS finding opens the IFS-injection

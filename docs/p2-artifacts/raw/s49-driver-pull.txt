@@ -1,0 +1,4 @@
+ls -la /proc/boot/devb-sdmmc-rim-msmsdcc; md5sum /proc/boot/devb-sdmmc-rim-msmsdcc 2>/dev/null || cksum /proc/boot/devb-sdmmc-rim-msmsdcc
+-rwxr-xr-x   1 root      nto          114584 Dec 31  1969 /proc/boot/devb-sdmmc-rim-msmsdcc
+1895783591     114584 /proc/boot/devb-sdmmc-rim-msmsdcc
+# 
