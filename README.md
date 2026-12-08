@@ -141,6 +141,33 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 48): Q38 gains a third lane — the
+  bb2droid-style handoff; the Passport kernel gap closes for L3.**
+  Deep read (desk, sources retrieved + repos cloned to `downloads/`)
+  of two community projects nobody has combined: (1)
+  meowingwhitey/**bb2droid** runs Android 12L on the BlackBerry
+  Classic via a NO-FLASH handoff — a root-side loader under BB10
+  stops QNX and jumps to a Linux kernel in RAM, OS runs from
+  microSD, reset returns BB10; software-only and reversible by
+  construction, but Classic/MSM8960-only. (2) BBAndroids
+  (balika011/Guizmox, LineageOS 18.1 on the Passport) supplies a
+  proven Linux 3.4 kernel + `msm8974pro-pm8941-wolverine` device tree
+  for OUR SoC — but delivers it by eMMC swap, which ADR-0001
+  excludes. Decoded `passport_stage3` ("secure boot exploit"): a
+  reimplementation of the PBL/RPM chain that neuters secure boot by
+  substitution (`pbl_authenticate_sbl` returns 0), landed by RAW
+  EMMC WRITE to boot0/boot1 — not a software vector into a locked
+  phone, but decisive evidence that no media write-lock exists for
+  Q38 lane (a). Lane (c) — combine the handoff with the wolverine
+  kernel, write nothing, evades the eMMC question entirely — is now
+  the leading P2 candidate; failure mode is a benign watchdog reset
+  into BB10. Session-37b's "no Linux kernel exists" finding
+  (BB10's fake 3.2.41-QNX string) stands, but is no longer a
+  blocker: the BBAndroids tree runs on this exact hardware. Open
+  sub-questions: OUR-build TZ watchdog profile, four-core park
+  mechanics, board revision match (Q16). Analysis: note 23; Q38
+  amendment in open-questions.md; outreach list extended to
+  meowingwhitey.
 - **2026-12-04 (session 15): Q35 ANSWERED NEGATIVE — window-group
   membership does not gate BB10 composition; navigator registration
   does.** (Row renumbered Q35->Q36, note 16->17 after a concurrent-PR
