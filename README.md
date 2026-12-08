@@ -337,6 +337,18 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 49, opening): rung 1-2 read-only probe
+  staged; device off-network incident logged.** PR #59 merged
+  (sessions 48/48b/48c). Fresh branch off new main;
+  `scripts/wp_probe_rungs12.sh` committed: the two note-24
+  read-only rungs as a single raw-capturing script — chip/node
+  identity (pidin, /dev/emmc listing), read-probe ladder over
+  boot0/boot1/os0/os1/radio0/dmi0/nvram0/cal_work0 heads, and
+  host-side devctl grammar extraction from the official-3216
+  headers. Execution blocked: device off-network entirely (ping +
+  ARP negative at 192.168.1.195 — not the services-zombie
+  pattern, which stays pingable; nearby-IP sweep negative).
+  Owner physical check requested; execution pending device return.
 - **2026-12-08 (session 48c, note 24): eMMC write-protection
   VERDICT — media-level, NOT fuse-based, community-documented as
   removable; unchecked-OS finding opens the IFS-injection
