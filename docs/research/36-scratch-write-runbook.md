@@ -1,3 +1,26 @@
+
+## Decisive observation (added at correction, session 53b)
+
+| Measurement (from project record, offline) | Interpretation | Route-B check |
+|---------------------------------------------|----------------|---------------|
+| note 37 §3: raw dd of boot0 fails ENOTTY even as root | Raw block I/O on this device is blocked by the resource manager | Consistent with hd*/emmc ACL management; no live raw-byte access exists |
+| note 46: R6 completed as PPS state capture, NOT raw byte dump | No byte-for-byte boot0 backup exists to verify or restore from | ADR-0013's "R6 covers restore" claim was false; would not have helped |
+| note 37 standing rule: raw block probes destabilize the service stack | Opening boot0 directly from userspace is a known-harmful operation | wp_scratch as designed violated this rule |
+| session 51 rc=0 fire reached the chip ONLY through devctl | The devctl surface, not raw node I/O, is the sole proven write path | Future write probes must be devctl-mediated (P-1) or driver-config-mediated (P-2) |
+
+## STATUS: BLOCKED (see ADR-0013 correction, session 53b)
+
+The pre-fire audit found this runbook non-executable as designed.
+Do NOT fire. Replacement paths P-1..P-4 live in the corrected ADR.
+Original design retained below for the record.
+
+> **STATUS: BLOCKED — see ADR-0013 correction (session 53b) and note
+> 53-addendum.** The pre-fire audit found raw block I/O is ENOTTY-
+> blocked (note 37 standing rule) and R6 contains no boot0 bytes
+> (note 46), making this runbook non-executable as designed and
+> the ADR's recovery claim false. Do NOT fire. Replacement paths
+> P-1..P-4 in the corrected ADR.
+
 # Research note 36: scratch-write experiment runbook (session 53)
 
 Date: 2026-12-08 (session 53) — owner-gated

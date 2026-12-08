@@ -1,10 +1,70 @@
 # ADR-0013: Boot0 scratch write-and-readback experiment
 
-Status: PROPOSED (awaiting owner gate)
+Status: SUPERSEDED-IN-PLACE (correction 2026-12-08, session 53b —
+pre-fire audit found the design non-executable and rule-violating;
+see §Correction below. Original design retained for the record.)
 Date: 2026-12-08 (session 53)
 Depends: ADR-0001 (software-only), R6 (boot-partition backup),
 notes 33/34/35 (setter grammar, fire accepted, no observable
 change, read-only avenue exhausted)
+
+## Correction (session 53b, BEFORE any fire — owner asked for backup verification first)
+
+The owner chose "verify backup first" and the audit invalidated
+this ADR on three independent grounds:
+
+1. **No raw-byte boot0 backup exists.** Note 46 (session 46)
+   redefined R6 before it ran: raw dd of /dev/hd* and
+   /dev/emmc/boot0 returns ENOTTY — the block-device resource
+   manager refuses raw partition reads even to root. R6 landed
+   as a PPS state capture + boot_region snapshot. The claim
+   "R6 covers restore" in §Safety envelope below is FALSE as
+   written. The wp_scratch in-process backup read would itself
+   fail ENOTTY, hard-aborting at STEP 2 — the experiment would
+   yield NO discrimination between hypotheses (a) and (b).
+2. **Standing-rule violation.** Note 37 records the project's
+   standing rule: "do not poke raw block devices from the live
+   phone" — repeated raw probes historically destabilized the
+   service stack (socket-disconnect flapping). wp_scratch as
+   designed does exactly that.
+3. **The premise "first 4 KiB of boot0 is addressable" was
+   never validated.** Sessions 50-51 wrote through the DRIVER's
+   devctl surface, never through raw node I/O. The ENOTTY
+   evidence suggests raw node I/O is blocked, making the whole
+   read-modify-write design moot on this device as configured.
+
+### What survives
+
+- The verdict matrix (refused / match / mismatch) remains the
+  right frame for ANY eventual write probe.
+- The single-process atomic design remains good practice.
+- wp_scratch.c remains a useful artifact for an environment
+  where raw node I/O works (e.g. a kernel we control later).
+
+### Paths that remain open for the (a)/(b) discrimination
+
+- **P-1: devctl-mediated write probe.** Determine whether the
+  driver exposes a WRITE through its own devctl family (the
+  RW codes 0xC0201a76/7c decoded as INFO_RW; candidate for a
+  write-behind-handler route). Decode-first, read-only.
+- **P-2: raw-access enablement.** Find how the driver's media-
+  state gate grants "active disk unit" status (note 34's rc=5
+  fix worked via uda0); whether boot0 can be presented as an
+  active unit through driver configuration (mount flags,
+  driver args, resmgr config) — decode-first, offline.
+- **P-3: file-system-layer write.** The fs-qnx6/rcfs stack
+  sits ABOVE io-blk; if any boot-partition filesystem object
+  is mounted writable and maps to boot0's extents, a file
+  write could exercise the WP question through the normal
+  kernel write path. Decode-first, offline.
+- **P-4: owner-consultation.** Ask whether Toshiba WP state
+  after the accepted setter fire is determinable offline via
+  the CMD56 vendor-command surface (note 26), avoiding any
+  live raw probe at all.
+
+NONE of these fire without a fresh owner gate on a revised ADR.
+
+## Original design (retained, not executable as written)
 
 ## Context
 

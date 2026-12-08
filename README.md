@@ -337,6 +337,26 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 53b): the scratch-write ADR fails its own
+  pre-fire audit — BLOCKED before any device contact.** Owner's
+  "verify backup first" check surfaced three findings: (1) R6
+  (note 46) holds NO boot0 raw bytes — it was redefined to a PPS
+  state capture because raw dd of boot0 fails ENOTTY even as
+  root; (2) note 37's standing rule forbids poking raw block
+  devices from the live phone (service-stack destabilization
+  history) — wp_scratch as designed violated it; (3) the only
+  proven write path to the chip is the driver's devctl surface,
+  not raw node I/O. The in-process backup step would have
+  hard-aborted pre-write and yielded NO hypothesis
+  discrimination. ADR-0013 corrected in place (original design
+  retained); note 36 runbook blocked with a Decisive-Observation
+  table; note 53b records the audit. Four replacement paths
+  defined, all decode-first offline, none firing without a
+  revised owner gate: P-1 devctl-mediated write probe, P-2
+  raw-access enablement via driver config, P-3 filesystem-layer
+  write through mounted boot extents, P-4 offline WP-state
+  determination via the CMD56 vendor surface. ZERO device
+  contact this session.
 - **2026-12-08 (session 53): scratch-write experiment STAGED
   awaiting owner gate (note 36, ADR-0013).** Single-purpose
   binary (wp_scratch) compiled and committed: one-shot, one-
