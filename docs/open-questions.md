@@ -889,3 +889,67 @@ string-level sweeps (exact joke-timestamp "Thu Oct 10 10:10:10 EST 2013",
 search, XDA/CrackBerry/BB10 forums, and archived bb10.root.sx mirrors.
 Negative results recorded in the raw log as claims are struck or upheld.
 Analysis: note 41 §1; raw: raw/41-pubrecord-websearch-log.md.
+
+## Q38 THIRD LANE ADDED (2026-12-08, session 48 — note 23): the bb2droid handoff (lane c)
+
+Desk research on meowingwhitey/bb2droid (Android 12L on the
+BlackBerry Classic via a no-flash QNX-to-Linux "handoff") plus the
+BBAndroids repos (balika011/Guizmox: LineageOS 18.1 lineage-18.1
+kernel + wolverine device tree for OUR SoC) supplies both halves of
+a THIRD, stronger lane: (c) write NOTHING — from provisioned root,
+run a bb2droid-style loader under BB10 that parks the other cores,
+stops QNX, and jumps to the BBAndroids Linux 3.4 kernel in RAM, with
+the OS running from microSD. Failure mode is a watchdog reset back
+into BB10 (benign; single device safe; ADR-0001 clean — no flash
+writes at all). Also established this session: passport_stage3 is
+not a software vector into a locked phone but a reimplementation of
+the PBL/RPM boot chain neutering secure boot by substitution, whose
+stage1-3/bbss/abootr MBNs are written to boot0/boot1 by raw eMMC
+write — the thing that NEEDS the chip-off on retail. It is however
+decisive lane-(a) evidence: nothing about the media is write-locked;
+the security is the signed chain and the absence of an in-OS write
+path. Q38's three lanes now: (a) raw eMMC write from QNX (evidence
+strengthened), (b) EDL/firehose (unchanged), (c) handoff (leading
+candidate — evades the write question entirely). Kernel-gap fear
+retired for L3: a working wolverine kernel exists (session 37b's
+"no kernel" finding concerned BB10 userland's fake 3.2.41-QNX string,
+not this tree). Open sub-questions: OUR 10.3.3.2137 TZ watchdog
+profile (per-build, must be measured), four-core park/release (two
+on Classic, four here), board-id/revision match for our SQW100-1
+(Q16). Details: note 23; outreach targets extended to include
+meowingwhitey (bb2droid explicitly invites new-device ports).
+
+SESSION 48B AMENDMENT (2026-12-08, note 23 §6): the eMMC
+write-proof dossier consolidates lane (a). Chip facts merged
+(ours + BBAndroids): 16 raw /dev/emmc nodes; os1 spare slot and
+nvram selector real; sig2 content-hash NOT enforced on our DEV
+train (empirical, note 44); boot0/boot1 hold the counterfeit
+partitions (imggen GPT: hwi/stage1-3/bbss/sbl1r/tzr/rpmr/sdir/
+abootr); raw-node access root-gated; flash lane the only known
+write lane (note 41b mutex). Core verdict: no MEDIA write-lock
+exists — one unchecked software write to boot0 suffices to
+permanently unlock the device (stage3 chain ready-made as the
+payload). Lane-(a) unknowns bounded: (i) does the QNX block driver
+permit node writes to boot partitions (untested; device-write
+gated), (ii) does the bb10mt flash lane cover boot0/boot1
+(offline check owed), (iii) RPMB/nvram write coherence. Outreach
+question for balika011 sharpened: was a root node-write to boot0
+ever tried, or was chip-off chosen by default?
+
+SESSION 48C AMENDMENT (2026-12-08, note 24 — WP verdict retrieved):
+the question "is the chip write-protected, and has anyone checked"
+is ANSWERED: YES, and YES. The retail-conversion PDF (xwtk.cloud,
+2025-02-19, saved downloads/) states the eMMC is write-protected,
+removable on SAMSUNG chips (KLMBG4GEND/KLMCG8GEND-B031) via
+evoPlus_CID vendor commands from an ordinary host; bench flow is
+force_ro + dd. Protection = eMMC boot-area WP (EXT_CSD class), NOT
+QFPROM fuses, NOT one-way. Note 23 §6.1 corrected accordingly: a
+media-level WP EXISTS; lane (a)'s remaining question is raw-CMD
+reachability from our positions (root driver devctls / IFS-stage
+code / BootROM lane). New composition recorded: unchecked OS
+containers (note 44) + authorized flash lane => patched-IFS boot
+code injection on our DEV train, composing with stage3 + A/B
+fallback into a fully software-only reversible unlock — flagged for
+its own ADR. Q38 leans YES: two software-only shapes, both gated
+only on read-only measurements.
+
