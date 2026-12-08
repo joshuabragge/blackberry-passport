@@ -337,6 +337,22 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 49, live): rung 1-2 executed read-only —
+  chip is TOSHIBA 032GE4, not Samsung; driver surface acquired.**
+  Via the root lane (reads only): /pps/services/hw_info/inventory
+  identifies our eMMC as Toshiba 032GE4 (32 GB, 2014-8, Rev 0x0) —
+  the conversion community's evoPlus_CID WP-removal path (Samsung
+  vendor commands) does NOT apply; lane (a) gains a Toshiba
+  vendor-dialect RE work item, and lane (c)'s stock rises further.
+  Driver mapped: devb-sdmmc-rim-msmsdcc (single QNX block driver,
+  114,584 B, full args captured; crypto=enable, trim=discard) —
+  the devctl/WP-knob census is now a one-binary offline decode.
+  boot0 root-read CONFIRMED; no WP state published in /pps;
+  stp-handler-emmc_health found as second decode target. Bonus:
+  full hardware inventory (MSM8974AA ES1.1, 4x Krait, 3 GB Samsung
+  SDRAM, sensor set) — Q16 substantially answered. Raw:
+  s49-wp-probe-2026-12-08.txt; analysis: note 25. No writes
+  performed.
 - **2026-12-08 (session 49, opening): rung 1-2 read-only probe
   staged; device off-network incident logged.** PR #59 merged
   (sessions 48/48b/48c). Fresh branch off new main;

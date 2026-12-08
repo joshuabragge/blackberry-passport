@@ -1,0 +1,214 @@
+===[0] root channel status
+ port:4455=OPEN port:22=OPEN port:8000=OPEN port:5555=OPEN tool=running(pid 6508)
+===[1] RUNG 1: eMMC chip identity (CID-equivalent)
+[pid 22749420]
+     pid tid name               prio STATE       Blocked                     
+couldn't open /proc/1/as: Operation not permitted
+couldn't open /proc/17543170/as: Operation not permitted
+couldn't open /proc/73731/as: Operation not permitted
+couldn't open /proc/1286148/as: Operation not permitted
+couldn't open /proc/3223557/as: Operation not permitted
+couldn't open /proc/8198/as: Operation not permitted
+couldn't open /proc/16391/as: Operation not permitted
+couldn't open /proc/16392/as: Operation not permitted
+couldn't open /proc/28681/as: Operation not permitted
+couldn't open /proc/16394/as: Operation not permitted
+could[pid 22765791]
+accounts       db             lib            root           system
+air            dev            mnt            sbin           tmp
+apps           efs            opt            scripts        usr
+base           enterprise     pps            sdcard         var
+bin            etc            proc           services
+data           fs             radio          sys
+===[1b] driver devctl candidates (root lane, u_root ksh)
+===[2] RUNG 2 host-side prep: devctl grammar extraction
+pidin ar | grep -i -E "emmc|mmc|sd|disk|block"
+  266271 /proc/boot/devb-sdmmc-rim-msmsdcc blk vnode=8000,cache=64M,commit=none,noatime,hookdll=vfs-hooks-rim.so,ra=1024k:512k,devdir=/dev/emmc cam cache,async,user=132:132:562 qnx6 crypto=enable,trim=discard sdmmc cache=on,bs=dname=compat sdio idx=0 block mntperms=0660,mntuid=0,mntgid=132
+  331802 /proc/boot/nvram_resource_manager -U 28:28 -b /dev/emmc/boot0.01000000-0000-0000-0000-000000000000 /dev/emmc/nvram0 0 0x003EFFFF
+ 1286148 /proc/boot/devb-sdmmc-rim-msmsdcc blk cache=10M,commit=none,noatime,hookdll=vfs-hooks-rim.so,ra=128k:128k,devdir=/dev/emmc cam cache,pnp,user=132:132 qnx6 crypto=enable sdio idx=1 disk name=sd block mntperms=0660,mntuid=0,mntgid=132
+ 4268101 /base/usr/sbin/nwsd -i900 -c /dev/nws -d /var/nws/db.nws -a /var/nws/api.nws
+ 8302748 sys.airservices -runtime app/native/runtimeSDK app/native/AIRServices-app.xml
+ 8994975 restart -t 3600 -l 10 /base/usr/sbin/mdnsd -f -U 376:376,1000,750
+ 8994976 restart -t 3600 -l 10 /base/usr/sbin/mdnsd -f -e -U 381:381,1200,751
+ 8994977 /base/usr/sbin/mdnsd -f -U 376:376,1000,750
+ 8994979 /base/usr/sbin/mdnsd -f -e -U 381:381,1200,751
+ 9330879 /base/usr/sbin/cfsd
+22007913 stp_dispatcher -c stp-handler-dc.so -c stp-handler-dc-private.so -c stp-handler-device_timestamp.so -c stp-handler-memory.so -c stp-handler-mep.so -c stp-handler-output.so -c stp-handler-service.so -c stp-handler-power.so -c stp-handler-nfc.so -c stp-handler-bluetooth.so -c stp-handler-radio.so -c stp-handler-emmc_health.so -c stp-handler-dc-qct.so
+22167668 stp_dispatcher -c stp-handler-dc.so -c stp-handler-dc-private.so -c stp-handler-device_timestamp.so -c stp-handler-memory.so -c stp-handler-mep.so -c stp-handler-output.so -c stp-handler-service.so -c stp-handler-power.so -c stp-handler-nfc.so -c stp-handler-bluetooth.so -c stp-handler-radio.so -c stp-handler-emmc_health.so -c stp-handler-dc-qct.so
+22839532 grep -i -E emmc|mmc|sd|disk|block
+# 
+dd if=/dev/emmc/boot0 of=/dev/null bs=512 count=1
+1+0 records in
+1+0 records out
+# 
+ls /base/bin/ /base/sbin/ 2>/dev/null | grep -i -E "mmc|sd|emmc|flash|disk" ; ls /bin /sbin 2>/dev/null | grep -i -E "mmc|emmc|disk"
+mmcsdpub
+fdisk
+mmcsdpub
+fdisk
+# 
+file /base/bin/mmcsdpub 2>/dev/null || ls -la /base/bin/mmcsdpub; use /base/bin/mmcsdpub 2>/dev/null; mmcsdpub 2>&1 | head -20
+-rwxr-x---   1 root      nto           23600 Feb 21  2018 /base/bin/mmcsdpub
+
+mmcsdpub - MMCSD publisher.
+
+Syntax:
+mmcsdpub -f raw_device [options*]
+
+Required:
+ -f raw_device        Path of the raw device
+ 
+Options:
+ -b                   Don't run in background
+
+ -l                   Use slog for logging instead of standard out
+
+ -m pps_path          PPS folder path (default "/fs/pps/qnx")
+
+ -s dll_path          Plugin DLLs path
+
+ -p insertion:removal Polling arguments in milliseconds
+                      (default 1000 ms insertion, 2000 ms removal)
+
+ -e                   Enumerate raw device when card is ready and unmount
+More (Y/n)? 
+ls /pps/services/ 2>/dev/null | grep -i -E "emmc|mmc|sd|hw|flash|disk"; echo ---; grep -r -i -l "emmc" /pps/services/ 2>/dev/null | head -5; echo ---; cat /pps/services/hwinfo/emmc.* 2>/dev/null | head -40
+hw_info
+---
+/bin/ksh: head: cannot execute - No such file or directory
+
+ls /pps/services/hw_info/; echo ---; grep -r -i emmc /pps/services/hw_info/ 2>/dev/null
+inventory
+---
+/pps/services/hw_info/inventory:Boot_Devices::EMMC
+/pps/services/hw_info/inventory:Booted_From::EMMC
+/pps/services/hw_info/inventory:eMMC_DiskSize::31268536320byte
+/pps/services/hw_info/inventory:eMMC_ManufacturingDate::2014-8
+/pps/services/hw_info/inventory:eMMC_ProductName::032GE4
+/pps/services/hw_info/inventory:eMMC_Rev::0x0
+/pps/services/hw_info/inventory:eMMC_Vendor::Toshiba
+# 
+ls -la /proc/boot/devb-sdmmc-rim-msmsdcc; grep -c . /pps/services/hw_info/inventory
+-rwxr-xr-x   1 root      nto          114584 Dec 31  1969 /proc/boot/devb-sdmmc-rim-msmsdcc
+57
+# 
+cat /pps/services/hw_info/inventory
+[n]@inventory
+Board_Rev::Rev:05
+Board_Type::WINDERMEREEMEA
+Boot_Devices::EMMC
+Booted_From::EMMC
+CAMERA::present
+CAMERA_FRONT_ID::CAM-41671-001/Rev:0x08
+CAMERA_FRONT_VENDOR::SEMCO
+CAMERA_ISP_info::QC ISP 
+CAMERA_REAR_EXTRA_info::OIS/FW:4846/HW:1795 
+CAMERA_REAR_ID::CAM-55593-001/Rev:0x17
+CAMERA_REAR_VENDOR::SEMCO 
+CPU_Type::ARM
+HDMI::Micro
+Keyboard::QWERTY
+KeyboardType::3ROW
+Miracast_Supported::Yes
+NFC::unknown
+PMIC_Fab_ID::65282
+PMIC_Fab_ID2::1
+PMIC_Model::PM8941
+PMIC_Model2::PM8841
+PMIC_Rev::3
+PMIC_Rev2::2
+Plastic::0x00
+Processor1_CPUName::QCT Krait (MP)
+Processor1_CPUSpeed::2265MHz
+Processor2_CPUName::QCT Krait (MP)
+Processor2_CPUSpeed::2265MHz
+Processor3_CPUName::QCT Krait (MP)
+Processor3_CPUSpeed::2265MHz
+Processor4_CPUName::QCT Krait (MP)
+Processor4_CPUSpeed::2265MHz
+Processor_Name::MSM8974AA
+Processor_Numbers:n:4
+Processor_Rev::ES1.1
+Processor_Type::PVS14SB1
+Processor_UID::0d49f10e-0000000b
+RAM_Size::3072Mb
+SDRAM_Other_MR8::S8 SDRAM ::6Gb ::x32
+SDRAM_RevID1_MR6::0x03
+SDRAM_RevID2_MR7::0x00
+SDRAM_Size::3221225472byte
+SDRAM_Vendor::Samsung
+SENSOR_accel::sensor-accelmag-r303d
+SENSOR_accel_ID::5
+SENSOR_gyro::sensor-gyro-r3gd20
+SENSOR_gyro_ID::7
+SENSOR_light::sensor-lightprox-vl6180
+SENSOR_light_ID::22
+SENSOR_prox::sensor-lightprox-vl6180
+SENSOR_prox_ID::22
+eMMC_DiskSize::31268536320byte
+eMMC_ManufacturingDate::2014-8
+eMMC_ProductName::032GE4
+eMMC_Rev::0x0
+eMMC_Vendor::Toshiba
+# 
+cat /pps/services/hw_info/inventory
+[n]@inventory
+Board_Rev::Rev:05
+Board_Type::WINDERMEREEMEA
+Boot_Devices::EMMC
+Booted_From::EMMC
+CAMERA::present
+CAMERA_FRONT_ID::CAM-41671-001/Rev:0x08
+CAMERA_FRONT_VENDOR::SEMCO
+CAMERA_ISP_info::QC ISP 
+CAMERA_REAR_EXTRA_info::OIS/FW:4846/HW:1795 
+CAMERA_REAR_ID::CAM-55593-001/Rev:0x17
+CAMERA_REAR_VENDOR::SEMCO 
+CPU_Type::ARM
+HDMI::Micro
+Keyboard::QWERTY
+KeyboardType::3ROW
+Miracast_Supported::Yes
+NFC::unknown
+PMIC_Fab_ID::65282
+PMIC_Fab_ID2::1
+PMIC_Model::PM8941
+PMIC_Model2::PM8841
+PMIC_Rev::3
+PMIC_Rev2::2
+Plastic::0x00
+Processor1_CPUName::QCT Krait (MP)
+Processor1_CPUSpeed::2265MHz
+Processor2_CPUName::QCT Krait (MP)
+Processor2_CPUSpeed::2265MHz
+Processor3_CPUName::QCT Krait (MP)
+Processor3_CPUSpeed::2265MHz
+Processor4_CPUName::QCT Krait (MP)
+Processor4_CPUSpeed::2265MHz
+Processor_Name::MSM8974AA
+Processor_Numbers:n:4
+Processor_Rev::ES1.1
+Processor_Type::PVS14SB1
+Processor_UID::0d49f10e-0000000b
+RAM_Size::3072Mb
+SDRAM_Other_MR8::S8 SDRAM ::6Gb ::x32
+SDRAM_RevID1_MR6::0x03
+SDRAM_RevID2_MR7::0x00
+SDRAM_Size::3221225472byte
+SDRAM_Vendor::Samsung
+SENSOR_accel::sensor-accelmag-r303d
+SENSOR_accel_ID::5
+SENSOR_gyro::sensor-gyro-r3gd20
+SENSOR_gyro_ID::7
+SENSOR_light::sensor-lightprox-vl6180
+SENSOR_light_ID::22
+SENSOR_prox::sensor-lightprox-vl6180
+SENSOR_prox_ID::22
+eMMC_DiskSize::31268536320byte
+eMMC_ManufacturingDate::2014-8
+eMMC_ProductName::032GE4
+eMMC_Rev::0x0
+eMMC_Vendor::Toshiba
+# 
+grep -r -i -l -E "write.protect|writeprotect|boot_wp|wp_status" /pps/ 2>/dev/null
+
