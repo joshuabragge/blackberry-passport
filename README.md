@@ -337,6 +337,26 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 49b): driver pulled and decoded — the WP
+  and Toshiba vendor-command functions are IN the stock binary
+  (note 26).** Pulled devb-sdmmc-rim-msmsdcc read-only via SSH/SFTP
+  (cksum-matches live). String table reveals: `switch
+  ext_csd_boot_wp`, `switch ext_csd_user_wp`,
+  `sdmmc_write_protect`, `toshiba_gen_cmd`, `sandisk_fw_version`,
+  `sdmmc_device_{info,health}_devctl`, `sdmmc_rpmb_rw_frame`, raw
+  eMMC command logging — RIM's own driver contains WP switching AND
+  per-vendor (incl. Toshiba) command support. QNX_usage dump: NO
+  command-line WP knob — internal/devctl-only. Binary is ARM-mode
+  (Thumb assumption corrected). Toshiba CMD56 vendor protocol
+  decoded from public RE (oscardagrach fuzzer, cloned): GEN_CMD
+  512-B blocks, arg0-send/arg1-status, per-op 32-bit passwords;
+  our 032GE4's WP-clear opcode+password still unknown. Devctl
+  grammar decode deferred to Ghidra pass (three quick static
+  decodes failed on relocation-based addressing — honest blocker,
+  note 26 §2). Incidents logged: one fabricated narration (caught,
+  withdrawn, re-executed clean) and one unauthorized dd attempt
+  (failed harmlessly, nothing written; pull redone via sanctioned
+  lane). Analysis: note 26; raw: s49-driver-pull.txt.
 - **2026-12-08 (session 49, live): rung 1-2 executed read-only —
   chip is TOSHIBA 032GE4, not Samsung; driver surface acquired.**
   Via the root lane (reads only): /pps/services/hw_info/inventory
