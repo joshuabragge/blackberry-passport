@@ -1,0 +1,87 @@
+Error with argument 'l'
+
+slog2info [options]
+
+If no options are specified then all the logs are displayed.
+
+Options:
+
+-w / -W             Wait mode, listens for new prints. Ctrl-C to stop.
+                    [-w] Prints all available older logs prior to live
+                         streaming.
+                    [-W] Ignores all older logs and starts live streaming
+                         from the current moment.
+
+-l filename         Specify a specific buffer_set file to parse.  This allows
+                    selection of PID-specific buffer_set.  Choose one of the
+                    files under /dev/shmem/slogger2/.
+
+-b bset1,bset2,...  Only parse logs with that match one of the list of buffer
+                    set names.
+                    Alternative permitted usage: -b bset1 -b bset2 -b ...
+
+-i                  Display information about a buffer_set file specified by -l
+
+-r [resetfilename]  Display logs preserved through the most recent reset.
+                    Optionally, specify a reset file to display logs from
+                    another reset.
+
+-c                  Clears the live slog2 buffers. Can be used with -b to
+                    clear target buffer sets.
+
+-s / -S             [-s] Show the numeric severity level for each log line.
+                    [-S] Show the severity level for each log line as one of:
+                    SLOG2_[SHUTDOWN|CRITICAL|ERROR|WARNING|NOTICE|INFO|DEBUG1
+                    |DEBUG2]
+
+-e code1,code2,...  Only parse logs that match one of the specified event
+                    code names.
+
+-t                  Display thread id.
+
+-n                  Newline '\n' characters will be discarded from logs and
+                    each log line in a multiline log will appear as a
+                    separate log line in the output.
+
+-a                  Highlight logs with ANSI terminal color-codes.  Logs of
+                    different severity levels are shown with different
+                    text/background colors for readability.  Note - this
+                    may not format correctly on all terminals/emulators.
+
+-p pluginpath[:arg] Load a compatible parsing plugin. Optionally supply
+                    an argument that will get passed to the plugin when
+                    first loaded.
+
+-d path             Directory containing slogger2 buffer sets. This is only
+                    for static snapshots.
+
+-v                  Parse buffers that were registered with the
+                    SLOG2_HINT_SKIP_BUFFER_x series of flags.
+
+-h                  This help menu
+
+Examples:
+
+Dump all logs for a live system:
+    slog2info
+
+Dump the logs only from a given buffer_set file:
+    slog2info -l /dev/shmem/slogger2/my_test_buff.86749364
+
+Dump the logs from all buffer_sets with a matching name:
+    slog2info -b my_test_buff
+
+Dump all logs from the latest reset:
+    slog2info -r
+
+Dump the logs from all buffer_sets with a matching name
+from the latest reset:
+    slog2info -r -b my_test_buff
+
+Dump information pertaining to a given buffer_set_file:
+    slog2info -i -l <buffer_set_filename>
+
+Dump all logs from a live system and wait:
+    slog2info -w
+
+

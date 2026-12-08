@@ -337,6 +337,25 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 52): post-fire verification complete —
+  NO chip-state change observable; the driver's private log
+  buffer found and the read-only avenue is exhausted (note 35).**
+  Both note-34 verification options executed: (1) DEVINFO diff
+  via uda0 vs session-50 baseline — 29 diffs all in the
+  transient 0xb8-0xff stats region (reboot-cleared), identity/
+  geometry identical, no WP signal; (2) the driver's PRIVATE
+  slog2 buffer discovered (/dev/shmem/slogger2/
+  devb_sdmmc_rim_msmsdcc.266272) — it logged our failed fires
+  as io-blk devctl errors but is SILENT on the rc=0 fire
+  (LEGACY retention; driver runs without verbose). Two
+  hypotheses survive, indistinguishable read-only: (a) WP is
+  permanent and the chip silently refused, (b) WP was already
+  power-on-clear and the fire was a no-op write. Next and only
+  discriminator: the owner-gated scratch write-and-readback to
+  boot0 — ends the campaign with the truth either way. Bonus:
+  full driver-boot sequence captured (volatile cache, BSP init,
+  verifier stack); rejected-fire telemetry channel identified.
+  Raws: s52-devinfo-uda0-verify, s52-devb_slog, s52-slog2list.
 - **2026-12-08 (session 51): FIRST ACCEPTED DEVICE-WRITE of the
   project — the WP setter fired, rc=0 (note 34).** Owner-gated
   fire executed after R6 verification. Journey: boot0 node

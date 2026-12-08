@@ -1,0 +1,120 @@
+buffer_set_name=devb_sdmmc_rim_msmsdcc, num_buffers=1
+  buffer_name=SLOGGER_LEGACY
+Dec 08 15:35:50.524  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY*  1800  devb-mmcsd-msm8974 1.00A (Apr 16 2015 18:15:41)
+Dec 08 15:35:50.529  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  libcam.so (Oct  8 2014 19:29:11) bver 606010b
+Dec 08 15:35:50.532  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1800  mmcsd_bsp_init: SDC BSP initialized for slot ID 1
+
+Dec 08 15:35:50.532  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1800  mmcsd_bsp_init: Clock base: fc400000 
+Dec 08 15:35:50.727  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1800  sdmmc_attach:  Enabling volatile cache
+Dec 08 15:35:50.735  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY    100  cam-disk.so (Mar 20 2014 15:07:10)
+Dec 08 15:35:50.814  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  android_add_path: path 'accounts/1000/appdata/sys.android.gYABgKAOw1czN6neiAT72SGO.ns/'
+Dec 08 15:35:50.814  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  vfs-hooks: Initialization: Hooks v3, DLL v0, nfuncs:11
+Dec 08 15:35:50.855  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  scsi_interpret_sense (sdmmc ptl-0:3:0):  cam_status=56, scsi_status=0, flag=00000040, vuflag=0008, cmd=28
+Dec 08 15:35:50.857  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  scsi_interpret_sense (sdmmc ptl-0:3:0):  cam_status=56, scsi_status=0, flag=00000050, vuflag=0001, cmd=28
+Dec 08 15:35:50.857  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  scsi_io_done:  I/O error 25 lba 0x0 (0x0 - 0x7), nlba 8, resid 8
+Dec 08 15:35:50.876  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: Alimit set to 65536 blocks
+Dec 08 15:35:50.876  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: Allocation strategy 0
+Dec 08 15:35:50.876  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: Use btree directory 0
+Dec 08 15:35:50.885  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: discard (0,1048576,2) was requested, and is usable
+Dec 08 15:35:51.889  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool created
+Dec 08 15:35:51.889  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 0
+Dec 08 15:35:51.892  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-verifier: [/base] Loading validation file 'verifier.log'.
+
+Dec 08 15:35:51.913  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-verifier: [/base] header lists 12572 files and 628 soft links
+Dec 08 15:35:51.913  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-verifier: [/base] link records at 10f0a02c, softlink records at 10f9d56c
+Dec 08 15:35:51.913  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-verifier: [/base] *** Verifier Installed ***
+Dec 08 15:35:51.938  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:35:51.938  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 1
+Dec 08 15:35:51.940  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-verifier: [/radio] Loading validation file 'verifier.log'.
+
+Dec 08 15:35:51.941  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-verifier: [/radio] header lists 230 files and 22 soft links
+Dec 08 15:35:51.941  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-verifier: [/radio] link records at 10eb902c, softlink records at 10ebbb4c
+Dec 08 15:35:51.941  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-verifier: [/radio] *** Verifier Installed ***
+Dec 08 15:35:53.540  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: fs-qnx6: q6_crypt_ioctl() - UNLOCK_DOMAIN 1
+Dec 08 15:35:53.588  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: ccl_shutdown (NIAP) succeeded
+Dec 08 15:35:53.608  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: Alimit set to 65536 blocks
+Dec 08 15:35:53.608  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: Allocation strategy 0
+Dec 08 15:35:53.608  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: Use btree directory 0
+Dec 08 15:35:53.610  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: discard (0,1048576,2) was requested, and is usable
+Dec 08 15:35:53.612  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-cryptrelay: [/] cryptrelay_mount_init():15 - PROVIDER_GID '562' requested
+Dec 08 15:35:53.612  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-cryptrelay: [/] cryptrelay_mount_init():15 - Relay using meta file '.relaymeta'
+Dec 08 15:35:53.612  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-cryptrelay: [/] cryptrelay_vfs_mount():15 - mount_init passed
+Dec 08 15:35:53.613  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-cryptrelay: [/] relay_info_read():15 - invalid record for relay_info: 2
+Dec 08 15:35:53.613  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-cryptrelay: [/] key_management_init():15 - failed to read the relay information: 2
+Dec 08 15:35:53.613  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-cryptrelay: [/] record_list_init():15 - failed to read keystore record 0: 2
+Dec 08 15:35:53.613  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-cryptrelay: [/] record_list_init():15 - key records: 0 loaded, 0 relay (not 1!), 0 files, 0 unused (0 reclaimed), 0 unknown
+Dec 08 15:35:53.613  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  fsf-cryptrelay: [/] cryptrelay_vfs_mount():15 - INSTALLED
+Dec 08 15:35:53.694  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (unlink returned 22 on 10 to 0,1609769,1073741825)
+Dec 08 15:35:53.826  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: fs-qnx6: q6_crypt_ioctl() - UNLOCK_DOMAIN 1
+Dec 08 15:36:01.445  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: fs-qnx6: DESTROY_DOMAIN 13
+Dec 08 15:36:01.446  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: fs-qnx6: DESTROY_DOMAIN 14
+Dec 08 15:36:01.446  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: fs-qnx6: DESTROY_DOMAIN 12
+Dec 08 15:35:51.214  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 16 to 0,2768953,1073741825)
+Dec 08 15:35:51.651  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: Allocation strategy 0
+Dec 08 15:35:51.651  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: Use btree directory 0
+Dec 08 15:35:51.657  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: discard (0,1048576,2) was requested, and is usable
+Dec 08 15:35:51.783  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 10 to 0,2768953,1073741825)
+Dec 08 15:35:52.265  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 11 to 0,3485762,1073741825)
+Dec 08 15:35:52.807  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 12 to 0,3485762,1073741825)
+Dec 08 15:35:54.592  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:35:54.592  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 2
+Dec 08 15:35:54.611  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:35:54.611  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 3
+Dec 08 15:35:54.916  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:35:54.916  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 4
+Dec 08 15:35:54.931  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:35:54.931  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 5
+Dec 08 15:35:54.946  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:35:54.946  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 6
+Dec 08 15:35:54.960  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:35:54.960  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 7
+Dec 08 15:35:54.972  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1000  fs-qnx6: fs-qnx6: q6_crypt_ioctl() - UNLOCK_DOMAIN 2
+Dec 08 15:35:54.974  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:35:54.974  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 8
+Dec 08 15:35:55.811  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 15 to 0,5206096,1073741825)
+Dec 08 15:36:01.588  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:36:01.588  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 9
+Dec 08 15:36:01.866  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:36:01.866  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 10
+Dec 08 15:36:01.881  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:36:01.881  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 11
+Dec 08 15:36:01.896  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:36:01.896  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 12
+Dec 08 15:36:12.559  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 15 to 0,7852089,1073741825)
+Dec 08 15:36:13.095  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 16 to 0,7852089,1073741825)
+Dec 08 15:36:43.372  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:36:43.372  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 13
+Dec 08 15:36:53.244  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:36:53.244  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 14
+Dec 08 15:36:56.663  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 23 to 0,11964631,1073741825)
+Dec 08 15:36:58.803  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 20 to 0,11964631,1073741825)
+Dec 08 15:37:06.110  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:37:06.110  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 15
+Dec 08 15:37:06.398  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:37:06.398  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 16
+Dec 08 15:37:06.880  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  android_add_path: path 'system'
+Dec 08 15:37:06.880  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  android_add_path: path 'data'
+Dec 08 15:37:14.331  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  android_add_path: path 'system'
+Dec 08 15:37:14.331  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  android_add_path: path 'data'
+Dec 08 15:37:17.203  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool already exists...
+Dec 08 15:37:17.203  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY   1400  fs-rcfs: buffer pool (10bb0eb8) referenced, devno: 17
+Dec 08 15:37:26.952  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 16 to 0,17309751,1073741825)
+Dec 08 15:37:28.128  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 20 to 0,17309751,1073741825)
+Dec 08 15:38:32.665  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 19 to 0,17358887,1073741825)
+Dec 08 15:38:33.058  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (readlink returned 22 on 12 to 0,17358887,1073741825)
+Dec 08 15:52:01.711  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.712  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.713  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.713  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.714  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.715  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.718  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.719  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.720  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.721  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.722  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.723  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.724  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.724  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 15:52:01.725  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 19 to 0,20246686,3)
+Dec 08 16:21:16.085  devb_sdmmc_rim_msmsdcc.266272       SLOGGER_LEGACY      0  io-blk: verbose error (devctl-buffer returned 22 on 10 to 0,20553886,3)
