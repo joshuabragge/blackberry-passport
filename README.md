@@ -337,6 +337,19 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 53): scratch-write experiment STAGED
+  awaiting owner gate (note 36, ADR-0013).** Single-purpose
+  binary (wp_scratch) compiled and committed: one-shot, one-
+  process write-and-readback against the first 4 KiB of boot0
+  — backup to RAM+/tmp BEFORE any write (hard abort if backup
+  incomplete), seeded 4 KiB pattern at sector 0, fresh-handle
+  readback + memcmp, IMMEDIATE in-process restore with
+  byte-exact verification before the verdict prints. Verdict
+  matrix published: refused = (a) permanent WP, lane (a)
+  closed; match = (b) power-on WP, lane (a) PROVEN; mismatch =
+  inconclusive halt. R6 backup re-verification and a before-
+  snapshot of the driver's private slog2 buffer are on the
+  pre-fire checklist. Awaiting explicit owner OK.
 - **2026-12-08 (session 52): post-fire verification complete —
   NO chip-state change observable; the driver's private log
   buffer found and the read-only avenue is exhausted (note 35).**
