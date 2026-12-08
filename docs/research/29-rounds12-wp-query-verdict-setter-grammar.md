@@ -33,6 +33,15 @@ protect bits/type" are SD-card commands), the honest conclusion:
 This is a REAL negative: it prices round 3 accurately. We cannot
 "peek before we poke" via devctl; the poke is the peek.
 
+## Decisive observation
+
+| Measurement (live probe run-2 + driver decode) | Interpretation | Route-B check |
+|----------------------------------------------|----------------|---------------|
+| QUERY_A/B, INFO_RW return rc=48 on ALL nodes with valid request fields (run-2 raw) | Not a malformed request: the handlers' shared gate (fcn.0000cd3c) checks caps bits `[state+4]&0x20`, `[state+0xf8]&0x800` | Those bits are SD-card heritage; eMMC units fail the gate — no WP query exists on this path |
+| INFO_RW2 returns 32-B status blocks (status 0x1) on user0/radio0/cal_work0/os0/os1 only | A status register exists for user-area-class partitions; boot/rpmb/nvram excluded | Not a WP carrier — no byte changes with WP relevance across both runs |
+| HEALTH/DEVINFO blocks identical across runs, per-partition schema, no WP byte | Driver exposes no WP-state field in any READ structure | Peek-before-poke via devctl: IMPOSSIBLE; setter is the only WP interface |
+| Setter reads cached EXT_CSD[0xAB] before switching (0x10162) | The first setter call necessarily reveals the current WP byte in its old/new log | The poke doubles as the peek |
+
 ## Round 2: the setter request grammar (fcn.000100d4 + wrapper 0x108d0), ~80% decoded
 
 What is now DECODED (from session-49c logs + today's full-function

@@ -337,6 +337,23 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 50c): WP setter request grammar DECODE
+  COMPLETE (note 30) — ready state for the owner-gated write.**
+  Final offline pass (zero device contact) decoded the wrapper
+  (0x108d0) and call-site validation (0x10900-0x10988) fully. The
+  48-byte request struct is named: ctrl-index [+0xa], unit-index
+  [+0xb], payload via [req+0x30] (cmd-version 1, flags [+0x04],
+  range/value [+0x08/+0x10]). KEY SAFETY DECODE: flags bit0=1
+  selects the temporary/PWR_ON path whose bit-math (`bic 0xd`)
+  CANNOT set permanent WP by construction; bit0=0 takes the
+  persistent 'orr' path. Safe fire plan drafted, NOT executed:
+  step-1 same-value rewrite of cached EXT_CSD[0xAB] (chip state
+  unchanged by construction; validates the full path AND yields
+  the first honest WP-state read via the setter's old/new
+  logging); step-3 owner-gated temporary-mode clear + scratch
+  write. Remaining unknowns reduced to cosmetic. Analysis:
+  note 30 (with decisive-observation table); companion note 29
+  given its ADR-0008 table; lint clean.
 - **2026-12-08 (session 50b, rounds 1-2): no WP query exists for
   eMMC — the setter is the only WP door, and its grammar is ~80%
   decoded (note 29).** Validated re-probe (decoded request fields):
