@@ -337,6 +337,27 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 50f): value-encoding DECODED — fire
+  package fully specified, no guessed bytes; temporary mode
+  proven set-incapable at instruction level (note 33).** Full
+  setter-body decode completed the offline phase (note-32
+  option i). Selector arithmetic resolved: 0x1c + disk-index
+  (4-entry per-LUN table; 0x1c = boot area); WP param &7:
+  0 → EXT_CSD[0xAB], 1-2 → 0xAD, >2 rejected (no accidental
+  targets). Exact value math: temporary mode (flags bit0=1)
+  writes `cached & ~0xd & 0xfa` — computed solely from the
+  chip's own cached byte, requester bits NOT incorporated; can
+  only CLEAR bits 0-3. The only set-path is persistent mode,
+  reachable only by deliberately clearing the safety bit.
+  Post-switch: driver polls (10 ms, bounded) and SLogs old/new
+  EXT_CSD[0xAB] — after a fire, sloginfo on-device yields the
+  chip's true WP state (the read no QUERY code could give).
+  Struct correction: ctrl/unit bytes are resmgr-header fields
+  from the opened node, not request bytes (earlier index sweeps
+  wrote dead bytes). Fire package: 0xC0301a77 on boot0, payload
+  = disk 0 / flags 1 (TEMPORARY) / start 0 / count 1. Any
+  decode miss = clean rejection, not corruption. AWAITS OWNER
+  GO for the write session.
 - **2026-12-08 (session 50e, live read-only): QUERY codes
   definitively closed — WP byte proven unreadable in advance;
   step-1 safety basis reframed to the decoded structural
