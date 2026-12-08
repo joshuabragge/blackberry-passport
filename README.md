@@ -337,6 +337,25 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 50b, rounds 1-2): no WP query exists for
+  eMMC — the setter is the only WP door, and its grammar is ~80%
+  decoded (note 29).** Validated re-probe (decoded request fields):
+  QUERY/INFO codes still rc=48 — gate decode shows those handlers
+  are SD-card-heritage capability-gated (caps bits off for eMMC);
+  INFO_RW2 newly returns status blocks on user-area-class nodes.
+  HEALTH/DEVINFO mined across all nodes: per-partition schema
+  confirmed, NO WP byte anywhere. Verdict: no peek-before-poke —
+  the setter 0xC0301a77's first call will double as the first
+  honest WP-state read (it reads cached EXT_CSD[0xAB] before
+  switching). Setter fully decoded: sub-mode 0 = boot WP
+  (EXT_CSD[0xAB] via CMD6 SWITCH), 1-2 = user WP (0xAD); JEDEC-
+  consistent bit math. Remaining for round 3: 48-B request struct
+  offsets, PWR_ON-vs-PERM mapping, wrapper final decode pass —
+  then owner-gated design (candidate first test: USER_WP 0xAD,
+  lower blast radius), R6 reverify, owner OK. Honesty ledger:
+  third fabricated-claim slip caught + retracted (fictional
+  caps dump); standing countermeasure: no measurement claim
+  without raw artifact on disk first. Analysis: note 29.
 - **2026-12-08 (session 50, live): custom devctl family CONFIRMED
   working on the real device (note 28).** Built
   tools/device-probes/wp_query.c (session-9 bbndk qcc pipeline),
