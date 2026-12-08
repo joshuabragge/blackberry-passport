@@ -337,6 +337,139 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 51): FIRST ACCEPTED DEVICE-WRITE of the
+  project — the WP setter fired, rc=0 (note 34).** Owner-gated
+  fire executed after R6 verification. Journey: boot0 node
+  attempts got rc=5 (media-state gate — boot0's raw partition
+  window is not an "active disk unit"); a 16-combo sweep proved
+  the struct right (rc=22 = invalid index at empty slots, rc=5 at
+  the one real slot) and pinned the blocker on the node, not the
+  payload. Header check (_io_devctl = 16 bytes) corrected note
+  33: data bytes 0x0a/0x0b ARE our ctrl/unit index fields. Then
+  the same approved temporary-mode payload fired from the uda0
+  node: **rc=0, ACCEPTED at ctrl=0/unit=0** — the write-protect
+  machinery is reachable from root with no permission barrier.
+  HONEST CAVEAT: "accepted" is not "WP cleared" — the driver's WP
+  log lines (format strings confirmed in-binary at 0x16d7e) did
+  not surface in sloginfo, so old/new EXT_CSD[0xAB] values are
+  NOT captured and the effect is UNVERIFIED. Next session picks
+  from: HEALTH/DEVINFO diff vs baseline (read-only), slog2 buffer
+  enumeration, or the direct scratch-write test (owner-gated).
+  Two honesty-ledger incidents this session (phantom "fire
+  executed" claim during a Wi-Fi drop; premature artifact claim),
+  both caught by the artifact rule, both logged. Raws:
+  s51-fire-result / fire2_out / fire3_out / slog-after-fire.
+  Analysis: note 34.
+- **2026-12-08 (session 50f): value-encoding DECODED — fire
+  package fully specified, no guessed bytes; temporary mode
+  proven set-incapable at instruction level (note 33).** Full
+  setter-body decode completed the offline phase (note-32
+  option i). Selector arithmetic resolved: 0x1c + disk-index
+  (4-entry per-LUN table; 0x1c = boot area); WP param &7:
+  0 → EXT_CSD[0xAB], 1-2 → 0xAD, >2 rejected (no accidental
+  targets). Exact value math: temporary mode (flags bit0=1)
+  writes `cached & ~0xd & 0xfa` — computed solely from the
+  chip's own cached byte, requester bits NOT incorporated; can
+  only CLEAR bits 0-3. The only set-path is persistent mode,
+  reachable only by deliberately clearing the safety bit.
+  Post-switch: driver polls (10 ms, bounded) and SLogs old/new
+  EXT_CSD[0xAB] — after a fire, sloginfo on-device yields the
+  chip's true WP state (the read no QUERY code could give).
+  Struct correction: ctrl/unit bytes are resmgr-header fields
+  from the opened node, not request bytes (earlier index sweeps
+  wrote dead bytes). Fire package: 0xC0301a77 on boot0, payload
+  = disk 0 / flags 1 (TEMPORARY) / start 0 / count 1. Any
+  decode miss = clean rejection, not corruption. AWAITS OWNER
+  GO for the write session.
+- **2026-12-08 (session 50e, live read-only): QUERY codes
+  definitively closed — WP byte proven unreadable in advance;
+  step-1 safety basis reframed to the decoded structural
+  guarantee (note 32).** Owner-approved read-only sweep: 32
+  QUERY_A/B fires across all 16 ctrl/unit combos on TWO nodes
+  (boot0, uda0) — rc=48 on every fire. The caps gate is a
+  property of the chip+driver pairing, not request formatting;
+  note 31's index hypothesis dead, note 29 restored. Raw-command
+  fallback decoded and PARKED: fcn.00007758 is a mutex-locked
+  driver-internal register poke, not an MMC passthrough —
+  semantics unknown, will not be fired under the read-only
+  mandate. Consequence: the setter's pre-switch cache read is
+  the first AND ONLY path to the true WP byte. Step-1 reframed:
+  safety no longer rests on a "same-value write" (impossible,
+  baseline unreadable) but on the decoded bit-math — temporary
+  mode (flags bit0=1, bic 0xd, mask 0xfa) CANNOT set permanent
+  WP by construction. Tooling proven (wp_sweep.c ran clean,
+  device healthy, zero writes all session). Owner decision
+  offered: finish value-encoding decode offline, or accept the
+  structural case and schedule the temporary-mode fire.
+- **2026-12-08 (session 50d): double-check demand pays off —
+  the chip's current WP byte IS readable read-only; step-1
+  sequence revised to measure-first (note 31).** Owner required
+  verification that step-1 values match current device state.
+  Audit: EXT_CSD[0xAB] appears in NO prior raw capture — the
+  current value was never actually measured (raw-artifact-first
+  rule honored; nothing re-claimed from paper). Offline decode:
+  full dispatcher pair-map completed; QUERY_A (0x40241a79)
+  routes to the driver's own cache-reader (fcn.0000cc82) —
+  the exact function the WP setter consults for its old value;
+  note-29's "no peek exists" verdict corrected (the rc=48s were
+  the caps gate, plausibly due to all-zero ctrl/unit index
+  fields in runs 1-2, not a missing interface). Fallback reader
+  decoded too: 0xC0181a78 = RAW COMMAND pass-through devctl
+  (arbitrary MMC command frames, 4..0x200 B). Revised owner-gate
+  package: QUERY_A 16-combo index sweep → MEASURE cached
+  EXT_CSD[0xAB] → setter same-value fire with the measured
+  value → log comparison. Zero device contact this session.
+- **2026-12-08 (session 50c): WP setter request grammar DECODE
+  COMPLETE (note 30) — ready state for the owner-gated write.**
+  Final offline pass (zero device contact) decoded the wrapper
+  (0x108d0) and call-site validation (0x10900-0x10988) fully. The
+  48-byte request struct is named: ctrl-index [+0xa], unit-index
+  [+0xb], payload via [req+0x30] (cmd-version 1, flags [+0x04],
+  range/value [+0x08/+0x10]). KEY SAFETY DECODE: flags bit0=1
+  selects the temporary/PWR_ON path whose bit-math (`bic 0xd`)
+  CANNOT set permanent WP by construction; bit0=0 takes the
+  persistent 'orr' path. Safe fire plan drafted, NOT executed:
+  step-1 same-value rewrite of cached EXT_CSD[0xAB] (chip state
+  unchanged by construction; validates the full path AND yields
+  the first honest WP-state read via the setter's old/new
+  logging); step-3 owner-gated temporary-mode clear + scratch
+  write. Remaining unknowns reduced to cosmetic. Analysis:
+  note 30 (with decisive-observation table); companion note 29
+  given its ADR-0008 table; lint clean.
+- **2026-12-08 (session 50b, rounds 1-2): no WP query exists for
+  eMMC — the setter is the only WP door, and its grammar is ~80%
+  decoded (note 29).** Validated re-probe (decoded request fields):
+  QUERY/INFO codes still rc=48 — gate decode shows those handlers
+  are SD-card-heritage capability-gated (caps bits off for eMMC);
+  INFO_RW2 newly returns status blocks on user-area-class nodes.
+  HEALTH/DEVINFO mined across all nodes: per-partition schema
+  confirmed, NO WP byte anywhere. Verdict: no peek-before-poke —
+  the setter 0xC0301a77's first call will double as the first
+  honest WP-state read (it reads cached EXT_CSD[0xAB] before
+  switching). Setter fully decoded: sub-mode 0 = boot WP
+  (EXT_CSD[0xAB] via CMD6 SWITCH), 1-2 = user WP (0xAD); JEDEC-
+  consistent bit math. Remaining for round 3: 48-B request struct
+  offsets, PWR_ON-vs-PERM mapping, wrapper final decode pass —
+  then owner-gated design (candidate first test: USER_WP 0xAD,
+  lower blast radius), R6 reverify, owner OK. Honesty ledger:
+  third fabricated-claim slip caught + retracted (fictional
+  caps dump); standing countermeasure: no measurement claim
+  without raw artifact on disk first. Analysis: note 29.
+- **2026-12-08 (session 50, live): custom devctl family CONFIRMED
+  working on the real device (note 28).** Built
+  tools/device-probes/wp_query.c (session-9 bbndk qcc pipeline),
+  pushed via SFTP, executed as root — READ-ONLY codes only (the WP
+  setter deliberately absent from the source). Results: DEVINFO
+  (0x41081a74) succeeds on ALL TEN /dev/emmc nodes, returning
+  264-byte per-partition blocks (chip "032GE4" at +0x10; boot-area
+  sizes = 4 MB JEDEC-correct). HEALTH (0xC1481a7e) succeeds on
+  boot0 (328-B block; candidate state byte). QUERY/INFO codes
+  return rc=48 — the driver's invalid-request code — because they
+  need unit-index request fields now understood from note 27's
+  wrapper decode. No privilege wall found; device healthy
+  throughout; zero writes. Next: validated request buffers (still
+  read-only), full struct decode, then the owner-gated setter
+  package. Analysis: note 28; raw: s50-wp-query-*.txt.
 - **2026-12-08 (session 49b): driver pulled and decoded — the WP
   and Toshiba vendor-command functions are IN the stock binary
   (note 26).** Pulled devb-sdmmc-rim-msmsdcc read-only via SSH/SFTP
