@@ -337,6 +337,21 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 50, live): custom devctl family CONFIRMED
+  working on the real device (note 28).** Built
+  tools/device-probes/wp_query.c (session-9 bbndk qcc pipeline),
+  pushed via SFTP, executed as root — READ-ONLY codes only (the WP
+  setter deliberately absent from the source). Results: DEVINFO
+  (0x41081a74) succeeds on ALL TEN /dev/emmc nodes, returning
+  264-byte per-partition blocks (chip "032GE4" at +0x10; boot-area
+  sizes = 4 MB JEDEC-correct). HEALTH (0xC1481a7e) succeeds on
+  boot0 (328-B block; candidate state byte). QUERY/INFO codes
+  return rc=48 — the driver's invalid-request code — because they
+  need unit-index request fields now understood from note 27's
+  wrapper decode. No privilege wall found; device healthy
+  throughout; zero writes. Next: validated request buffers (still
+  read-only), full struct decode, then the owner-gated setter
+  package. Analysis: note 28; raw: s50-wp-query-*.txt.
 - **2026-12-08 (session 49b): driver pulled and decoded — the WP
   and Toshiba vendor-command functions are IN the stock binary
   (note 26).** Pulled devb-sdmmc-rim-msmsdcc read-only via SSH/SFTP

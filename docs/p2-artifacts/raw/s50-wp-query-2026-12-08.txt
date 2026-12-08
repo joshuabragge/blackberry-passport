@@ -1,0 +1,4 @@
+chmod +x /accounts/devuser/tmp/wp_query; /accounts/devuser/tmp/wp_query > /accounts/devuser/tmp/wp_out.txt 2>&1; wc -l /accounts/devuser/tmp/wp_out.txt
+      475 /accounts/devuser/tmp/wp_out.txt
+# 
+OUTPUT PULLED
