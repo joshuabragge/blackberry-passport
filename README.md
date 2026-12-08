@@ -337,6 +337,26 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 50e, live read-only): QUERY codes
+  definitively closed — WP byte proven unreadable in advance;
+  step-1 safety basis reframed to the decoded structural
+  guarantee (note 32).** Owner-approved read-only sweep: 32
+  QUERY_A/B fires across all 16 ctrl/unit combos on TWO nodes
+  (boot0, uda0) — rc=48 on every fire. The caps gate is a
+  property of the chip+driver pairing, not request formatting;
+  note 31's index hypothesis dead, note 29 restored. Raw-command
+  fallback decoded and PARKED: fcn.00007758 is a mutex-locked
+  driver-internal register poke, not an MMC passthrough —
+  semantics unknown, will not be fired under the read-only
+  mandate. Consequence: the setter's pre-switch cache read is
+  the first AND ONLY path to the true WP byte. Step-1 reframed:
+  safety no longer rests on a "same-value write" (impossible,
+  baseline unreadable) but on the decoded bit-math — temporary
+  mode (flags bit0=1, bic 0xd, mask 0xfa) CANNOT set permanent
+  WP by construction. Tooling proven (wp_sweep.c ran clean,
+  device healthy, zero writes all session). Owner decision
+  offered: finish value-encoding decode offline, or accept the
+  structural case and schedule the temporary-mode fire.
 - **2026-12-08 (session 50d): double-check demand pays off —
   the chip's current WP byte IS readable read-only; step-1
   sequence revised to measure-first (note 31).** Owner required
