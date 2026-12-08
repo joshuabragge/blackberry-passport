@@ -337,6 +337,29 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-08 (session 48c, note 24): eMMC write-protection
+  VERDICT — media-level, NOT fuse-based, community-documented as
+  removable; unchecked-OS finding opens the IFS-injection
+  composition.** Retrieved the retail-conversion PDF (xwtk.cloud,
+  2025-02-19; saved `downloads/`): "The eMMC chip on your phone is
+  write-protected" — protection is standard eMMC boot-area WP
+  (EXT_CSD BOOT_WP family), removable on SAMSUNG chips
+  (KLMBG4GEND/KLMCG8GEND-B031) via evoPlus_CID vendor commands from
+  an ordinary host; bench flow is plain force_ro + dd. NOT a QFPROM
+  fuse, NOT one-way. Corrects note 23 §6.1 (media lock EXISTS);
+  lane (a) re-scoped: question is raw-CMD reachability from our
+  positions (root driver devctls / IFS-stage code / BootROM lane),
+  rungs 1-2 read-only (chip ID + EXT_CSD state; driver devctl
+  census). Second thread: since the SBL does not hash-check OS
+  containers (note 44), the IFS component of any flashed slot is
+  effectively attacker-controlled boot code on our DEV train —
+  composing authorized-flash-lane + patched IFS + (post-WP-clear)
+  stage3 chain + A/B fallback yields a fully software-only,
+  reversible unlock path; flagged for its own ADR. Honesty ledger:
+  an earlier assistant message pre-claimed guide contents before
+  retrieval; withdrawn on the record; this entry cites only the
+  retrieved PDF + README. Analysis: note 24; correction: note 23
+  §6.1; serves Q38 lane (a).
 - **2026-12-08 (session 48b): stage3 decoded into a write-proof
   dossier — "all the security is in the PATH, none in the MEDIA."**
   Following the session-48 recon, the eMMC write question was

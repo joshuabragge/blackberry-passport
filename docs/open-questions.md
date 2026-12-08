@@ -936,3 +936,20 @@ gated), (ii) does the bb10mt flash lane cover boot0/boot1
 question for balika011 sharpened: was a root node-write to boot0
 ever tried, or was chip-off chosen by default?
 
+SESSION 48C AMENDMENT (2026-12-08, note 24 — WP verdict retrieved):
+the question "is the chip write-protected, and has anyone checked"
+is ANSWERED: YES, and YES. The retail-conversion PDF (xwtk.cloud,
+2025-02-19, saved downloads/) states the eMMC is write-protected,
+removable on SAMSUNG chips (KLMBG4GEND/KLMCG8GEND-B031) via
+evoPlus_CID vendor commands from an ordinary host; bench flow is
+force_ro + dd. Protection = eMMC boot-area WP (EXT_CSD class), NOT
+QFPROM fuses, NOT one-way. Note 23 §6.1 corrected accordingly: a
+media-level WP EXISTS; lane (a)'s remaining question is raw-CMD
+reachability from our positions (root driver devctls / IFS-stage
+code / BootROM lane). New composition recorded: unchecked OS
+containers (note 44) + authorized flash lane => patched-IFS boot
+code injection on our DEV train, composing with stage3 + A/B
+fallback into a fully software-only reversible unlock — flagged for
+its own ADR. Q38 leans YES: two software-only shapes, both gated
+only on read-only measurements.
+

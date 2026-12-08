@@ -253,19 +253,27 @@ the door was never locked.)
 
 Two facts, now separated cleanly by the stage3 code:
 
-1. MEDIA write-lock: NONE, or at least none that bites. The bench
-   programmer writes to the same physical chip the phone uses, and
-   once the bytes are there, the phone boots them. There is no
-   hardware-level rejection of stored unsigned boot content.
+1. MEDIA write-lock: originally asserted here as "NONE, or at least
+   none that bites" — CORRECTED below (§6.5) after a dedicated
+   write-protection research pass: an eMMC-level write-protection of
+   the boot area is EXPECTED on this device (standard EXT_CSD
+   BOOT_WP practice), its state on the Passport is UNVERIFIED by any
+   source we have actually retrieved, and the community's
+   chip-off-first choice is equally consistent with a media lock and
+   with a pure path lock. The stage3 evidence alone does not separate
+   the two.
 2. PATH lock: CLOSED. The signed boot chain exposes no legitimate
    write to boot0 from the running OS. That closure IS the security
    model.
 
-Conclusion: all the security is in the PATH, none in the MEDIA.
-Therefore any ONE unchecked software write to the boot partition —
-wherever we can get it — is sufficient to install the stage3-style
-chain and permanently unlock this class of device. Finding that one
-write is lane (a); avoiding the write entirely is lane (c).
+Conclusion (as amended): the security demonstrably includes the
+PATH lock. Whether it also includes a MEDIA lock (EXT_CSD BOOT_WP /
+hardware WP fused or configured by the boot chain, or a QFPROM-fused
+variant) is THE open question of lane (a) — see §6.5. If no media
+lock exists, any ONE unchecked software write to the boot partition
+is sufficient to install the stage3-style chain and permanently
+unlock this class of device. Finding that one write is lane (a);
+avoiding the write entirely is lane (c).
 
 ### 6.2 What we know about OUR chip (the eMMC write-proof dossier)
 
