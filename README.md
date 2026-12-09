@@ -337,7 +337,31 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-08 (session 53b): the scratch-write ADR fails its own
+- **2026-12-08 (session 54): parallel decode P-1+P-2+P-4 complete
+  — second dispatcher mapped, CMD56 grammar + candidate
+  passwords recovered, media-state gate mechanism found (note
+  38).** Offline only, zero device contact. (1) fcn.0000e340: a
+  SECOND devctl dispatcher table decoded — 9 codes mapped incl.
+  RW-all 0x42001a75 routing to a sub-dispatch on ctx[0xC0] ∈
+  {1,2,0x11,0x15,0x45}. (2) fcn.0000d938 proven THE Toshiba
+  CMD56 executor: frame = op byte + 32-bit password word
+  (LE at [+4..7]); success sentinel 0xA0 at resp[3] confirmed
+  at 0xda12 (`cmp r3, 0xa0`), rc=5 otherwise — exactly note
+  26's convention. Candidate passwords from call sites:
+  0x00175063 (op 5), 0xE0662D6E (op 7). (3) d550/d5b4 pair
+  decoded: 4-phase Toshiba secure sequence with command words
+  0x1CCEE/0xCCEE/0x2CCEE/0xDECCEE + fixed secret 0xEFAC62EC;
+  0x200-byte payload exchange inside (prime P-4 read target).
+  (4) P-2 mechanism: unit-activation flag at unit_struct+0x1F8
+  written by EXACTLY ONE store (0xeb12) during disk
+  enumeration from controller ctx+0x10C — boot0 activation is
+  a config/enumeration matter, NOT runtime devctl. (5)
+  `sdmmc verbose=N` option confirmed in the driver's usage
+  blob — unlocks the "%s: switch ext_csd_boot_wp" old/new log
+  line; applying it needs the IFS-injection lane (own ADR).
+  Sub-ops 0x11/0x15/0x45 are all READ-flavored; no block-write
+  path found in this layer. Analysis dumps committed under
+  docs/p2-artifacts/analysis/s54-*.asm.- **2026-12-08 (session 53b): the scratch-write ADR fails its own
   pre-fire audit — BLOCKED before any device contact.** Owner's
   "verify backup first" check surfaced three findings: (1) R6
   (note 46) holds NO boot0 raw bytes — it was redefined to a PPS
