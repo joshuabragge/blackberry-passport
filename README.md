@@ -337,7 +337,21 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-08 (session 54): parallel decode P-1+P-2+P-4 complete
+- **2026-12-08 (session 55): vendor-query probe staged
+  (ADR-0014) + bonus IFS-verbose ADR-0015 (note 39).** Decode
+  upgrade: the WP setter's result-copy tail mapped; free
+  re-inspection of session-51 raws WITH control (rc=5 vs rc=0
+  buffers byte-identical) proved the out-buffer holds only a
+  request echo — false-positive interpretation killed honestly.
+  Vendor query (0x42001a75, 512 B, read-flavored; driver runs
+  its own CMD56 diagnostics, candidate passwords stay inside
+  the driver) compiled and staged; live fire blocked by the
+  standing Wi-Fi flap (SSH lane down, binary never pushed,
+  zero device contact, zero claims). ADR-0015 stages the
+  sdmmc verbose=N unlock via IFS injection: offline compose ->
+  spare-slot flash (proven lane) -> selector flip -> read the
+  WP receipt line. On lane recovery: fire ADR-0014, bank
+  verdict; if inconclusive, advance ADR-0015 phase 1.- **2026-12-08 (session 54): parallel decode P-1+P-2+P-4 complete
   — second dispatcher mapped, CMD56 grammar + candidate
   passwords recovered, media-state gate mechanism found (note
   38).** Offline only, zero device contact. (1) fcn.0000e340: a
