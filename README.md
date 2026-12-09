@@ -337,7 +337,22 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-08 (session 55): vendor-query probe staged
+- **2026-12-08 (session 55b): the READ-ONLY VENDOR QUERY FIRED,
+  rc=0 — the Toshiba CMD56 vendor lane is live from userspace
+  (note 40, ADR-0014 executed).** Via root lane (devuser key had
+  regressed post-toggle; root key auth fine): devctl 0x42001a75
+  returned 512 bytes, sub-op 0x11 ran — the driver executed its
+  own d938 double-CMD56 (op5 + op7) with BOTH exchanges ACCEPTED
+  by the chip; results 01/01/7c/38 recorded. The grammar from
+  note 38 is confirmed live. R16 cross-verified chip identity
+  (byte-swapped "4EG230" = Toshiba 032GE4, fields match DEVINFO
+  baseline). slog2 buffer pre==post: zero errors, silent
+  success. The (a)/(b) WP question REMAINS OPEN: sub-op 0x11's
+  results carry no visible BOOT_WP word, and sub-op selection
+  is driver-chosen (ctx[0xC0]), so the 0x200-payload exchange
+  (sub-ops 0x15/0x45) could not be steered. Next: ADR-0015
+  (verbose-via-IFS) remains the top lever; ctx[0xC0] steering
+  decode queued; outreach on 0x7c/0x38 meanings.- **2026-12-08 (session 55): vendor-query probe staged
   (ADR-0014) + bonus IFS-verbose ADR-0015 (note 39).** Decode
   upgrade: the WP setter's result-copy tail mapped; free
   re-inspection of session-51 raws WITH control (rc=5 vs rc=0

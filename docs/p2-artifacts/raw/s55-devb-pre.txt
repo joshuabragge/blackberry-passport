@@ -1,0 +1,10 @@
+buffer_set_name=devb_sdmmc_rim_msmsdcc, num_buffers=1
+  buffer_name=SLOGGER_LEGACY
+Dec 08 22:00:53.196 devb_sdmmc_rim_msmsdcc.1286148       SLOGGER_LEGACY*  1800  devb-mmcsd-msm8974 1.00A (Apr 16 2015 18:15:41)
+Dec 08 22:00:53.207 devb_sdmmc_rim_msmsdcc.1286148       SLOGGER_LEGACY      0  libcam.so (Oct  8 2014 19:29:11) bver 606010b
+Dec 08 22:00:53.213 devb_sdmmc_rim_msmsdcc.1286148       SLOGGER_LEGACY   1800  mmcsd_bsp_init: SDC BSP initialized for slot ID 2
+
+Dec 08 22:00:53.214 devb_sdmmc_rim_msmsdcc.1286148       SLOGGER_LEGACY   1800  mmcsd_bsp_init: Clock base: fc400000 
+Dec 08 22:00:53.350 devb_sdmmc_rim_msmsdcc.1286148       SLOGGER_LEGACY      0  hwio_msm8974:1286148:[hwio_msm8974_init:207]:opened for devb-sdmmc-rim-msmsdcc
+Dec 08 22:00:53.353 devb_sdmmc_rim_msmsdcc.1286148       SLOGGER_LEGACY      0  hwio_msm8974:1286148:[hwio_msm8974_init:223]:Already initialized - 2
+Dec 08 22:00:53.365 devb_sdmmc_rim_msmsdcc.1286148       SLOGGER_LEGACY      0  devb-sdmmc-rim-msmsdcc[spmi_client.c:190]: Created new channel ID 8 for interrupt 211
