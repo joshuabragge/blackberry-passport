@@ -337,7 +337,23 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-09 (session 56b): LAUNCH CHAIN CLOSED — the boot0
+- **2026-12-09 (session 56c): VERBOSE IFS COMPOSED, VALIDATED,
+  FLASH-READY (note 44).** Official-toolchain rebuild via mkxfs
+  (dumpifs -x -r -> buildfile.bld + 400 raw files; one sed patch
+  on proc/boot/ifs_variables.sh inserting `verbose=5,` into all
+  three DCONF_DEVB_MMC_ARGUMENT board variants, +30 bytes total;
+  mkifs with LZO forced to match stock flags1=0x9). Validation
+  ladder all green: dumpifs parses candidate clean; 400-file MD5
+  sweep shows EXACTLY ONE content diff (the target script);
+  compression framing independently re-derived (BE16-chunked
+  lzo1x, negated-sum trailers) and reproduced byte-exact before
+  switching to official tools; candidate fits the 0xA00000
+  partition padded; sanity-ifs PROCESS rule cannot trip.
+  Candidate sha256 c90d41b3...2185ab6 banked in note 44 (binary
+  stays in downloads/ per convention). ADR-0015 Phase 1
+  COMPLETE; Phase 2 (container wrap + spare-slot flash +
+  selector flip + WP receipt read) staged, owner-gated, nothing
+  flashed. ZERO device contact.- **2026-12-09 (session 56b): LAUNCH CHAIN CLOSED — the boot0
   driver's exact launch line found, and the whole verbose patch
   reduces to ONE STRING EDIT (note 43).** Live pidin capture
   proved the driver runs TWICE: the internal-eMMC instance
