@@ -337,7 +337,74 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-08 (session 55b): the READ-ONLY VENDOR QUERY FIRED,
+- **2026-12-09 (session 56d): BACKUP METHOD AUDITED before the
+  flash gate — three recovery tiers verified, one gap closed
+  (note 50).** Recovery for ADR-0015 Phase 2 rests on: T1 the
+  spare-slot selector flip (one command, zero partition writes,
+  proven sessions 42-43); T2 the stock factory container set
+  via the proven BootROM lane (R5 precedent) — now HASHED for
+  the first time (sha256 of all five images banked in
+  s56-stock-image-hashes.txt; the audit found no prior hash
+  records existed); T3 the R6 PPS state snapshots (confirmed
+  on disk). Residual risks named honestly: single-location
+  restore base (offsite copy recommended), factory-not-user-
+  data restore scope, DEV-train sig2 non-enforcement. Verdict:
+  backup method SOUND; Phase 2 may proceed at owner gate.
+  Also: session-56 notes renumbered 42/43/44 -> 47/48/49
+  (collision with notes 40-46 already on main).- **2026-12-09 (session 56c): VERBOSE IFS COMPOSED, VALIDATED,
+  FLASH-READY (note 44).** Official-toolchain rebuild via mkxfs
+  (dumpifs -x -r -> buildfile.bld + 400 raw files; one sed patch
+  on proc/boot/ifs_variables.sh inserting `verbose=5,` into all
+  three DCONF_DEVB_MMC_ARGUMENT board variants, +30 bytes total;
+  mkifs with LZO forced to match stock flags1=0x9). Validation
+  ladder all green: dumpifs parses candidate clean; 400-file MD5
+  sweep shows EXACTLY ONE content diff (the target script);
+  compression framing independently re-derived (BE16-chunked
+  lzo1x, negated-sum trailers) and reproduced byte-exact before
+  switching to official tools; candidate fits the 0xA00000
+  partition padded; sanity-ifs PROCESS rule cannot trip.
+  Candidate sha256 c90d41b3...2185ab6 banked in note 44 (binary
+  stays in downloads/ per convention). ADR-0015 Phase 1
+  COMPLETE; Phase 2 (container wrap + spare-slot flash +
+  selector flip + WP receipt read) staged, owner-gated, nothing
+  flashed. ZERO device contact.- **2026-12-09 (session 56b): LAUNCH CHAIN CLOSED — the boot0
+  driver's exact launch line found, and the whole verbose patch
+  reduces to ONE STRING EDIT (note 43).** Live pidin capture
+  proved the driver runs TWICE: the internal-eMMC instance
+  (pid 266263, cache=64M, sdio idx=0 — OWNS BOOT0) and the SD
+  reader (pid 1286148 — the DASH sdreader service). The
+  note-42 VAR knob was the SD reader's — wrong instance,
+  bypassed honestly. The internal driver's args live in
+  /proc/boot/ifs_variables.sh INSIDE THE IFS as plain text:
+  DCONF_DEVB_MMC_ARGUMENT="blk vnode=8000,cache=64M,...
+  sdmmc cache=on,bs=dname=compat sdio idx=0 ..." —
+  byte-identical to the live pidin args. Append
+  ',verbose=5' to the sdmmc group, repack with the local
+  dumpifs/mkifs pipeline, and the driver will print its WP
+  receipt line on the next setter fire. No rcfs, no DASH, no
+  compressed-services surgery — the hardest part of the
+  compose route dissolved. Sanity-cfg interaction flagged for
+  the compose phase. Zero device writes; live reads only
+  (pidin, pps listing).- **2026-12-09 (session 56): rcfs CRACKED OPEN — the driver's
+  launch harness found, and the override knob is NAMED
+  (note 42).** Offline, zero device contact. (1) Data-integrity
+  catch: the q41-flash rcfs copy is BLANK FEEDFACE filler — all
+  rcfs work uses the intact r2-rehearsal copy (rimh/fs-os
+  container, payload PLAINTEXT, unencrypted). (2) The eMMC
+  driver is launched by a DASH service definition ("SERVICE:
+  sdreader") whose _HANDLER_start consults
+  VAR_DEVB_SD_ARGUMENT — a NAMED OVERRIDE KNOB for driver
+  args. If that variable is settable live (PPS/efs), verbose
+  could be enabled with NO image modification at all.
+  (3) Stock launch args for MSM8974 recovered (blk
+  cache=10M,commit=none,noatime,hookdll=vfs-m...,ra=128k,
+  pnp,user,qnx6 crypto=enable,mntperms=0660) — no verbose
+  flag, confirming why the WP receipt line never logged.
+  (4) The services file is UCL-compressed INSIDE the rcfs —
+  direct byte-patching unsafe; edit must ride a qnx6-level
+  mount/repack or a fully rebuilt services blob. Next ranked:
+  decode where DASH reads VAR_* live (potential zero-flash
+  win), then qnx6 fs-level edit, then full container repack.- **2026-12-08 (session 55b): the READ-ONLY VENDOR QUERY FIRED,
   rc=0 — the Toshiba CMD56 vendor lane is live from userspace
   (note 40, ADR-0014 executed).** Via root lane (devuser key had
   regressed post-toggle; root key auth fine): devctl 0x42001a75
