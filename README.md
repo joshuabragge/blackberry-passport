@@ -337,7 +337,26 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-08 (session 55b): the READ-ONLY VENDOR QUERY FIRED,
+- **2026-12-09 (session 56): rcfs CRACKED OPEN — the driver's
+  launch harness found, and the override knob is NAMED
+  (note 42).** Offline, zero device contact. (1) Data-integrity
+  catch: the q41-flash rcfs copy is BLANK FEEDFACE filler — all
+  rcfs work uses the intact r2-rehearsal copy (rimh/fs-os
+  container, payload PLAINTEXT, unencrypted). (2) The eMMC
+  driver is launched by a DASH service definition ("SERVICE:
+  sdreader") whose _HANDLER_start consults
+  VAR_DEVB_SD_ARGUMENT — a NAMED OVERRIDE KNOB for driver
+  args. If that variable is settable live (PPS/efs), verbose
+  could be enabled with NO image modification at all.
+  (3) Stock launch args for MSM8974 recovered (blk
+  cache=10M,commit=none,noatime,hookdll=vfs-m...,ra=128k,
+  pnp,user,qnx6 crypto=enable,mntperms=0660) — no verbose
+  flag, confirming why the WP receipt line never logged.
+  (4) The services file is UCL-compressed INSIDE the rcfs —
+  direct byte-patching unsafe; edit must ride a qnx6-level
+  mount/repack or a fully rebuilt services blob. Next ranked:
+  decode where DASH reads VAR_* live (potential zero-flash
+  win), then qnx6 fs-level edit, then full container repack.- **2026-12-08 (session 55b): the READ-ONLY VENDOR QUERY FIRED,
   rc=0 — the Toshiba CMD56 vendor lane is live from userspace
   (note 40, ADR-0014 executed).** Via root lane (devuser key had
   regressed post-toggle; root key auth fine): devctl 0x42001a75
