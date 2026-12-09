@@ -337,7 +337,21 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-09 (session 56c): VERBOSE IFS COMPOSED, VALIDATED,
+- **2026-12-09 (session 56d): BACKUP METHOD AUDITED before the
+  flash gate — three recovery tiers verified, one gap closed
+  (note 50).** Recovery for ADR-0015 Phase 2 rests on: T1 the
+  spare-slot selector flip (one command, zero partition writes,
+  proven sessions 42-43); T2 the stock factory container set
+  via the proven BootROM lane (R5 precedent) — now HASHED for
+  the first time (sha256 of all five images banked in
+  s56-stock-image-hashes.txt; the audit found no prior hash
+  records existed); T3 the R6 PPS state snapshots (confirmed
+  on disk). Residual risks named honestly: single-location
+  restore base (offsite copy recommended), factory-not-user-
+  data restore scope, DEV-train sig2 non-enforcement. Verdict:
+  backup method SOUND; Phase 2 may proceed at owner gate.
+  Also: session-56 notes renumbered 42/43/44 -> 47/48/49
+  (collision with notes 40-46 already on main).- **2026-12-09 (session 56c): VERBOSE IFS COMPOSED, VALIDATED,
   FLASH-READY (note 44).** Official-toolchain rebuild via mkxfs
   (dumpifs -x -r -> buildfile.bld + 400 raw files; one sed patch
   on proc/boot/ifs_variables.sh inserting `verbose=5,` into all
