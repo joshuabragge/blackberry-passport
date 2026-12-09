@@ -1,4 +1,4 @@
-# Research note 44: the verbose IFS composed, validated, and staged — one string, 400 files, exactly one diff
+# Research note 49: the verbose IFS composed, validated, and staged — one string, 400 files, exactly one diff
 
 Date: 2026-12-09 (session 56c, OFFLINE compose — zero device contact)
 Branch: sessions/session-56-rcfs-crack

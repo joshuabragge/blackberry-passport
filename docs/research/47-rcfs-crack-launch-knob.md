@@ -1,4 +1,4 @@
-# Research note 42: rcfs cracked open — the driver's service definition found, launch knob identified (VAR_DEVB_SD_ARGUMENT)
+# Research note 47: rcfs cracked open — the driver's service definition found, launch knob identified (VAR_DEVB_SD_ARGUMENT)
 
 Date: 2026-12-09 (session 56, OFFLINE — zero device contact)
 Branch: sessions/session-56-rcfs-crack

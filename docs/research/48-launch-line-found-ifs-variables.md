@@ -1,4 +1,4 @@
-# Research note 43: the launch line found — DCONF_DEVB_MMC_ARGUMENT in ifs_variables.sh, one string edit in the unpackable IFS
+# Research note 48: the launch line found — DCONF_DEVB_MMC_ARGUMENT in ifs_variables.sh, one string edit in the unpackable IFS
 
 Date: 2026-12-09 (session 56b, live read-only + offline)
 Branch: sessions/session-56-rcfs-crack (amended)
