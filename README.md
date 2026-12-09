@@ -337,7 +337,25 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-09 (session 56): rcfs CRACKED OPEN — the driver's
+- **2026-12-09 (session 56b): LAUNCH CHAIN CLOSED — the boot0
+  driver's exact launch line found, and the whole verbose patch
+  reduces to ONE STRING EDIT (note 43).** Live pidin capture
+  proved the driver runs TWICE: the internal-eMMC instance
+  (pid 266263, cache=64M, sdio idx=0 — OWNS BOOT0) and the SD
+  reader (pid 1286148 — the DASH sdreader service). The
+  note-42 VAR knob was the SD reader's — wrong instance,
+  bypassed honestly. The internal driver's args live in
+  /proc/boot/ifs_variables.sh INSIDE THE IFS as plain text:
+  DCONF_DEVB_MMC_ARGUMENT="blk vnode=8000,cache=64M,...
+  sdmmc cache=on,bs=dname=compat sdio idx=0 ..." —
+  byte-identical to the live pidin args. Append
+  ',verbose=5' to the sdmmc group, repack with the local
+  dumpifs/mkifs pipeline, and the driver will print its WP
+  receipt line on the next setter fire. No rcfs, no DASH, no
+  compressed-services surgery — the hardest part of the
+  compose route dissolved. Sanity-cfg interaction flagged for
+  the compose phase. Zero device writes; live reads only
+  (pidin, pps listing).- **2026-12-09 (session 56): rcfs CRACKED OPEN — the driver's
   launch harness found, and the override knob is NAMED
   (note 42).** Offline, zero device contact. (1) Data-integrity
   catch: the q41-flash rcfs copy is BLANK FEEDFACE filler — all

@@ -1,0 +1,3 @@
+  266263 /proc/boot/devb-sdmmc-rim-msmsdcc blk vnode=8000,cache=64M,commit=none,noatime,hookdll=vfs-hooks-rim.so,ra=1024k:512k,devdir=/dev/emmc cam cache,async,user=132:132:562 qnx6 crypto=enable,trim=discard sdmmc cache=on,bs=dname=compat sdio idx=0 block mntperms=0660,mntuid=0,mntgid=132
+ 1286148 /proc/boot/devb-sdmmc-rim-msmsdcc blk cache=10M,commit=none,noatime,hookdll=vfs-hooks-rim.so,ra=128k:128k,devdir=/dev/emmc cam cache,pnp,user=132:132 qnx6 crypto=enable sdio idx=1 disk name=sd block mntperms=0660,mntuid=0,mntgid=132
+
