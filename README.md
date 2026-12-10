@@ -45,6 +45,7 @@ Progress levels:
 
 ## Milestones
 
+- **2026-12-08 (session 50, DRAFT #2): SIGNAL GATEWAY DESIGN DRAFTED — signal-cli on the Mac mini as a linked secondary device (Axolotl/Whisperfish prior art; Axolotl linking-rot lesson folded in), three staged plan: (1) Mac gateway + Berry Browser LAN UI, (2) on-device BerryPy/Node frontend + BerryCore notify port for Hub/LED alerts (Telegram-port PPS recipe verified), (3) gated native ambitions (qnx65 armv7 Rust/Go toolchain as research appendix only). Security notes recorded: LAN-HTTP pattern, gateway key custody, single-user ToS posture. Issues #61-66; draft PR to follow this commit.**
 <<<<<<< HEAD
 - **2026-12-07 (session 46): R6 EXECUTED — pre-flash backup rung COMPLETE in corrected form: full boot-state capture via the safe PPS interface (selector current/history/radio + full device identity, fresh post-restart, all values matching session 43), raw partition dd correctly VETOED by the note-37 standing rule (blocked by design, and destabilizing), slot-content restore base already secured via the 4-way-attested factory image + our verifiable flashed image.** Slot geometry triple-confirmed across live fdisk, autoloader mbr decode, and the container dossier (os0/os1 exactly 500 MB; radio 2x63 MB). Selector healthy post-restart. The ladder now stands at the OWNER GATE (R7): ADR-0012's go/no-go, with every technical evidence item closed. Analysis: note 46.
 
