@@ -1,0 +1,29 @@
+Connecting to BootROM...
+BlackBerry device found
+BlackBerry Passport SQW100-1 (87002C0A)
+Build User: ec_agent
+Build Date: Apr 10 2014
+Build Time: 16:51:34
+Hardware OS ID: 0x051D0001
+BR ID: FF008974
+Enter password (10/10):
+1234
+loader: LDR_77 
+Loader start address: 0x0DD00000
+Sending loader to device...
+Running loader...
+Switching to Mode(2)...
+Getting Password Info...
+Retrieving Bugdisp log...
+Retrieving Flash region info...
+Flashing 2 files...
+Flashing: r5-os-autoloader-patched.0.signed
+Send signature
+Done
+Flashing: r5-radio-autoloader.exe
+Making QCFM stream
+[0m
+[31mError flashing file: r5-radio-autoloader.exe
+[0mRebooting phone...
+[31mError executing command: Init: LIBUSB_ERROR_OTHER
+[0m[0m
