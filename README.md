@@ -337,7 +337,24 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-09 (session 56d): BACKUP METHOD AUDITED before the
+- **2026-12-09 (session 57): FLASH PLAYBOOK session — verbose
+  flash failed with cause narrowed; session-completeness rule
+  discovered; R5 rooted image restored (note 51).** The verbose-IFS
+  candidate (mkifs rebuild) boot-cycled in a complete flash
+  session — a genuine image rejection. Prime suspect: mkifs's
+  +4KB preboot drift + changed startup checksum (note 49's
+  "boot-relevant fields unchanged" claim RETRACTED). Same-night
+  control: the R5 rooted image (modified content, stock structure)
+  BOOTS — every failure in project history shares structural
+  deviation, every success shares stock structure. NEW RULE: an
+  interrupted flash session leaves the OS uncommitted even after
+  100%/Done on the OS file (R5 cycled on interrupted radio,
+  booted after the radio completed cleanly). Binding FLASHING
+  PLAYBOOK written (docs/runbooks/) — PTY wrapper, comma-list -i,
+  split .signed pairs, structural checklist, known-bootable
+  restore pairs. Device restored to the ROOTED R5 image. Next:
+  chunk-splice verbose candidate (30 bytes, structure
+  byte-identical to stock).- **2026-12-09 (session 56d): BACKUP METHOD AUDITED before the
   flash gate — three recovery tiers verified, one gap closed
   (note 50).** Recovery for ADR-0015 Phase 2 rests on: T1 the
   spare-slot selector flip (one command, zero partition writes,
