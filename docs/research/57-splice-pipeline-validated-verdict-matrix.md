@@ -4,6 +4,78 @@ Date: 2026-12-10/11 (session 57 continued, offline + live)
 Branch: sessions/session-57-chunk-splice
 Tooling: tools/ifs_splice/ (ifs_decomp.c, ifs_splice.py, splice_container.py)
 
+## FINAL UPDATE (2026-12-11): IFS-MODIFICATION LANE CLOSED — boot-time
+## content verification CONFIRMED by the corrected cosmetic-2 control
+
+The corrected cosmetic control (cosmetic-2) was built with the
+defect-free shrink layout (comment block shortened, '#'-padding at
+EOF, stored_size SHRANK to 0x934c3c, trailer at 0x9faa58, all
+trailing structures zero-padded to stock offsets — the exact layout
+handling the booting null-control validated). Its decompressed-body
+delta vs stock was confined to comment text in ifs_variables.sh; zero
+verbose bytes; zero driver-argument changes. Flashed in a clean
+complete session (both files Done) — DEVICE CYCLES.
+
+VERDICT (matrix now closed):
+| image                          | IFS content            | result  |
+|--------------------------------|------------------------|---------|
+| null-control (spliced stock)   | stock                  | BOOTS   |
+| cosmetic-2 (defect-free)      | harmless comments only | CYCLES  |
+| verbose splice (correct layout)| +verbose=5            | CYCLES  |
+| (prev) mkifs verbose           | drift + verbose        | CYCLES  |
+
+=> Theory A CONFIRMED: the boot chain verifies IFS bytes at boot.
+   Harmless comment bytes in a structurally perfect image are
+   rejected. The verification is enforced AFTER the flasher accepts
+   the image (every flash session completes 100%; every modified
+   image dies at boot) — consistent with a hash/signature over the
+   IFS region checked by the boot chain, not the flash protocol.
+=> verbose=5 VINDICATED: never was the problem.
+=> Consequence: IFS modification is a dead lane for this campaign
+   (unless the verification mechanism itself becomes a target).
+   Software-only write avenues reduce to: (1) UFS-side payloads —
+   proven by R5: they boot AND persist; (2) userspace work on the
+   rooted image — the WP campaign's vendor-query/slog2/DEVINFO suite.
+=> Pipeline retained as a validated instrument (bit-exact, controls
+   attached) — see tooling and the four-flash matrix below.
+
+Device end state: R5 ROOTED image restored (clean complete session,
+proper split radio container this time), booted, Wi-Fi + dev mode on.
+Root lane ready for the WP observation suite.
+
+## Decisive observation
+
+Measurement (four flashes, all clean complete sessions, byte-level
+deltas verified offline before each flash):
+
+| # | image | verified delta vs known-bootable stock | device outcome |
+|---|-------|------------------------------------------|----------------|
+| 1 | null-control (full splice pipeline, identity patch) | 0 bytes — container sha256 EQUAL to stock (239b8328...) | BOOTS |
+| 2 | verbose splice | 30x3 'verbose=5,' insertions in script; layout correct (stored region shrank, trailing structures zero-padded to stock offsets) | CYCLES |
+| 3 | cosmetic (first attempt) | 4 comment bytes + PACKAGING DEFECT (+8 stored_size overflow past fixed QNXH-OS-1 label) | CYCLES (confounded) |
+| 4 | cosmetic-2 (corrected) | comment-block rewording only, defect-free shrink layout, zero verbose, zero driver args | CYCLES |
+
+Interpretation vs route-B (alternative explanations considered):
+
+- Route B-1: 'our recompression/pipeline is broken' — REFUTED by row 1
+  (bit-identical output boots) and the null-patch offline regression
+  (Linux liblzo reproduces QNX compressor bytes exactly).
+- Route B-2: 'the packaging/layout defect killed the cosmetics' —
+  REFUTED by row 4 (defect eliminated; still cycles).
+- Route B-3: 'verbose=5 arg breaks the boot chain' — NOT VIABLE as the
+  explanation for rows 3/4 (neither image contains it); row 2 alone
+  cannot discriminate, hence the controls.
+- Remaining consistent explanation for rows 2-4 (content-only
+  variable): the boot chain VERIFIES IFS bytes at boot and rejects
+  any change. Enforcement is post-flash (flash protocol accepts all
+  four; boot rejects the three modified).
+
+Confidence: high on 'IFS byte changes are rejected at boot' as a
+behavioral fact. Lower on the mechanism (hash vs signature, and
+WHERE it is computed — boot ROM vs early startup: unobserved). The
+mechanism question is a new open item if the lane is ever revisited.
+
+
 ## The IFS chunk-splice pipeline (NEW, validated end-to-end)
 
 Full decode of the stock IFS compressed stream, verified against the

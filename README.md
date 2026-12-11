@@ -337,7 +337,22 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-11 (session 57 cont.): IFS chunk-splice pipeline built and
+- **2026-12-11 (session 57 final): IFS-MODIFICATION LANE CLOSED with a
+  controlled experiment — boot chain verifies IFS bytes at boot (note 57).**
+  Four-flash verdict matrix: a null-patch control through the full
+  splice pipeline (bit-identical to known-bootable stock) BOOTS; a
+  defect-free cosmetic-2 control changing only harmless comment bytes
+  CYCLES; the verbose splice CYCLES; the earlier mkifs candidate CYCLES.
+  The only discriminating variable across the matrix is IFS CONTENT:
+  the boot chain verifies it (enforcement happens at boot, after the
+  flasher accepts the image — every modified-IFS flash session completes
+  100%). verbose=5 vindicated. Consequences: (1) custom IFS/boot images
+  are unreachable without attacking the verification itself; (2) the
+  validated bit-exact splice pipeline is retained in tools/ifs_splice/;
+  (3) software-only write avenues consolidate on the PROVEN lanes —
+  UFS-side payloads (R5: boots + persists) and rooted-userspace probes
+  (the WP campaign's vendor-query/slog2/DEVINFO suite). Device ends on
+  the R5 rooted image, stable.- **2026-12-11 (session 57 cont.): IFS chunk-splice pipeline built and
   VALIDATED end-to-end at bit-exact level (note 57).** Full IFS stream
   decode from mkxfs sources (start 0x169f28, 369 chunks, trailer
   semantics); patcher recompresses only affected chunks and reuses

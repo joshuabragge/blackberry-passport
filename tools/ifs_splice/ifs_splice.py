@@ -130,6 +130,28 @@ def patch_script(script):
         print("[!] COSMETIC CONTROL: comment wording changed, same length,"
               " no driver args, no verbose")
         return s
+    if '--cosmetic2' in sys.argv:
+        # COSMETIC-2 CONTROL (defect-free layout): comment-region change
+        # that compresses SMALLER than stock, so the proven shrink-pad
+        # layout (verbose build) keeps ALL trailing structures at stock
+        # offsets. Pure decoration: no driver args, no verbose anywhere.
+        i = s.find(OLD)
+        assert i >= 0, "comment block not found"
+        SHORT = (b'# svc enable/disable flags handled below\n'
+                 b'# defaults: all enabled\n')
+        s = s[:i] + SHORT + s[i+len(OLD):]          # -178 bytes content
+        padn = SCRIPT_LEN - len(s)
+        assert 0 < padn <= 210, padn
+        s = s + b'#' * (padn - 1) + b'\n'           # compressible EOF pad
+        assert len(s) == SCRIPT_LEN
+        assert b'verbose=5' not in s
+        print("[!] COSMETIC-2 CONTROL: comment block shortened + '#' EOF"
+              " padding (shrink layout), no driver args, no verbose")
+        return s
+    if '--verbose' not in sys.argv:
+        raise SystemExit("ERROR: no patch mode given (--null-patch |"
+                         " --cosmetic | --cosmetic2 | --verbose). Refusing"
+                         " to silently default to verbose.")
     # 1. insert verbose=5 at each of the 3 anchors
     n = s.count(TARGET)
     assert n == 3, f"expected 3 anchors, found {n}"
