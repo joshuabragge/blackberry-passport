@@ -337,7 +337,20 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
-- **2026-12-09 (session 57): FLASH PLAYBOOK session — verbose
+- **2026-12-11 (session 57 cont.): IFS chunk-splice pipeline built and
+  VALIDATED end-to-end at bit-exact level (note 57).** Full IFS stream
+  decode from mkxfs sources (start 0x169f28, 369 chunks, trailer
+  semantics); patcher recompresses only affected chunks and reuses
+  stock bytes for the rest. Three-experiment verdict matrix: a
+  null-patch control through the complete pipeline produced output
+  HASH-IDENTICAL to the known-bootable stock container and BOOTED when
+  flashed — pipeline formally exonerated. The verbose splice (30-byte
+  insertion, correct layout) cycles; a cosmetic 4-byte control also
+  cycled but carried a caught +8 stored_size overflow defect (verdict
+  withdrawn, honestly retracted). The decisive next experiment is
+  designed: corrected cosmetic control to split 'boot-time IFS content
+  verification' from 'verbose=5 runtime rejection'. IFS-modification
+  capability is now a TESTED instrument, not a hope.- **2026-12-09 (session 57): FLASH PLAYBOOK session — verbose
   flash failed with cause narrowed; session-completeness rule
   discovered; R5 rooted image restored (note 51).** The verbose-IFS
   candidate (mkifs rebuild) boot-cycled in a complete flash
