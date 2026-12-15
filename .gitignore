@@ -13,7 +13,9 @@ CLAUDE.local.md
 .vscode/
 
 # Local tools and artifacts (kept in repo tree, not tracked)
-tools/
+tools/*
+!tools/device-probes/
+!tools/device-probes/**
 downloads/
 build/
 artifacts/

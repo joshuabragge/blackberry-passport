@@ -1,0 +1,461 @@
+KEX OK; host key: 0d:76:ec:7e:a4:68:6c:4b:ad:2b:69:ed:cd:12:48:fc
+PUBLICKEY AUTH OK (devuser)
+===[0] DEVINFO sweep (264 B, per-partition descriptor)
+=== node /dev/emmc/uda0 ===
+DEVINFO rc=0 errno=0
+DEVINFO: 264 bytes
+  0000  01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00  ................
+  0010  30 33 32 47 45 34 00 00 00 00 00 00 85 06 e9 cb  032GE4..........
+  0020  08 00 00 00 de 07 00 00 00 00 00 00 00 00 00 00  ................
+  0030  01 00 00 00 04 00 00 00 07 00 00 00 00 00 00 00  ................
+  0040  ef c7 00 00 00 00 00 00 00 c2 eb 0b 08 00 00 00  ................
+  0050  08 00 00 00 00 e0 a3 03 00 02 00 00 00 00 01 00  ................
+  0060  00 10 00 00 00 00 80 00 00 00 40 00 00 00 01 00  ..........@.....
+  0070  00 00 01 00 00 00 01 00 00 00 00 00 00 00 00 00  ................
+  0080  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0090  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00a0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00b0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00c0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00d0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00e0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00f0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0100  33 03 00 00 34 03 00 00 00 00 00 00 00 00 00 00  3...4...
+=== node /dev/emmc/boot0 ===
+DEVINFO rc=0 errno=0
+DEVINFO: 264 bytes
+  0000  01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00  ................
+  0010  30 33 32 47 45 34 00 00 00 00 00 00 85 06 e9 cb  032GE4..........
+  0020  08 00 00 00 de 07 00 00 00 00 00 00 00 00 00 00  ................
+  0030  01 00 00 00 04 00 00 00 07 00 00 00 00 00 00 00  ................
+  0040  ef c7 00 00 00 00 00 00 00 c2 eb 0b 08 00 00 00  ................
+  0050  08 00 00 00 00 20 00 00 00 02 00 00 00 00 01 00  ..... ..........
+  0060  00 10 00 00 00 00 80 00 00 00 40 00 00 00 01 00  ..........@.....
+  0070  00 00 01 00 00 00 01 00 00 00 00 00 00 00 00 00  ................
+  0080  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0090  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00a0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00b0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00c0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00d0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00e0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00f0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0100  33 03 00 00 34 03 00 00 00 00 00 00 00 00 00 00  3...4...
+=== node /dev/emmc/boot1 ===
+DEVINFO rc=0 errno=0
+DEVINFO: 264 bytes
+  0000  01 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00  ................
+  0010  30 33 32 47 45 34 00 00 00 00 00 00 85 06 e9 cb  032GE4..........
+  0020  08 00 00 00 de 07 00 00 00 00 00 00 00 00 00 00  ................
+  0030  01 00 00 00 04 00 00 00 07 00 00 00 00 00 00 00  ................
+  0040  ef c7 00 00 00 00 00 00 00 c2 eb 0b 08 00 00 00  ................
+  0050  08 00 00 00 00 20 00 00 00 02 00 00 00 00 01 00  ..... ..........
+  0060  00 10 00 00 00 00 80 00 00 00 40 00 00 00 01 00  ..........@.....
+  0070  00 00 01 00 00 00 01 00 00 00 00 00 00 00 00 00  ................
+  0080  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0090  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00a0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00b0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00c0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00d0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00e0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00f0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0100  33 03 00 00 34 03 00 00 00 00 00 00 00 00 00 00  3...4...
+===[1] HEALTH on boot0 (328 B; watch +0x20 state byte)
+=== node /dev/emmc/boot0 ===
+HEALTH rc=0 errno=0
+HEALTH: 328 bytes
+  0000  00 00 00 00 00 00 00 00 01 00 00 00 02 00 00 00  ................
+  0010  00 00 00 00 00 00 00 00 00 20 00 00 00 00 00 00  ......... ......
+  0020  89 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0030  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0040  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0050  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0060  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0070  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0080  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0090  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00a0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00b0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00c0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00d0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00e0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00f0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0100  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0110  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0120  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0130  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0140  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ........
+===[2] VQUERY on uda0 (512 B; driver-selected sub-op per ctx[0xC0])
+=== node /dev/emmc/uda0 ===
+VQUERY rc=0 errno=0
+VQUERY: 512 bytes
+  0000  11 00 00 00 01 00 00 00 01 00 00 00 01 00 00 00  ................
+  0010  7f 00 00 00 3a 00 00 00 00 00 00 00 00 00 00 00  ....:...........
+  0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0030  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0040  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0050  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0060  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0070  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0080  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0090  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00a0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00b0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00c0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00d0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00e0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00f0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0100  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0110  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0120  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0130  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0140  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0150  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0160  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0170  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0180  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0190  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  01a0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  01b0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  01c0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  01d0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  01e0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  01f0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+===[3] driver-context snapshots (R1_CTXA8, R1_CTXB5, R16)
+=== node /dev/emmc/uda0 ===
+R1_CTXA8 rc=0 errno=0
+R1_CTXA8: 16 bytes
+  0000  20 26 5e 15 a4 27 bb 28 12 00 00 00 00 00 00 00   &^..'.(........
+=== node /dev/emmc/uda0 ===
+R1_CTXB5 rc=25 errno=0
+=== node /dev/emmc/uda0 ===
+R16 rc=0 errno=0
+R16: 16 bytes
+  0000  00 81 85 06 e9 cb 00 34 45 47 32 33 30 00 01 11  .......4EG230...
+===[4] slogger2 private buffer enumeration (paths only)
+ls /dev/shmem/slogger2
+total 29408
+nrw-rw----+  2 android_system android_system     40960 Dec 15 05:45 AndroidPlayer.15253753
+nrw-rw----+  2 100171000 10017         32768 Dec 15 05:44 CCL.10797279
+nrw-rw----+  2 root      nto           57344 Dec 15 05:43 CPU_DLL.98322
+nrw-rw----+  2 100131000 10013         32768 Dec 15 05:44 ContextCollection.12263665
+nrw-rw----+  2 root      nto           36864 Dec 15 05:43 ContextCollection.1482795
+nrw-rw----+  2 devb      Disk_Drivers     36864 Dec 15 05:43 ContextCollection.266272
+nrw-rw----+  2 certmgr   certmgr       36864 Dec 15 05:44 ContextCollection.4894781
+nrw-rw----+  2 pim       pim           36864 Dec 15 05:44 ContextCollection.5185617
+nrw-rw----+  2 root      nto           36864 Dec 15 05:43 ContextCollection.712748
+nrw-rw----+  2 100671000 10067         32768 Dec 15 05:43 ContextCollection.8224918
+nrw-rw----+  2 100541000 10054         32768 Dec 15 05:43 ContextCollection.8241303
+nrw-rw----+  2 100751000 10075         32768 Dec 15 05:43 ContextCollection.8257691
+nrw-rw----+  2 crypto    crypto        36864 Dec 15 05:44 ContextCollection.8958001
+nrw-rw----+  2 media     media         36864 Dec 15 05:50 ContextCollection.9330880
+nrw-rw----+  2 context   context       36864 Dec 15 05:44 ContextCollection.9674955
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 DNSP2P.9195703
+nrw-rw----+  2 100171000 10017        102400 Dec 15 05:44 EBMService.10805475
+nrw-rw----+  2 100171000 10017        102400 Dec 15 05:45 EBMService.17133678
+nrw-rw----+  2 100401000 10040         36864 Dec 15 05:43 InvokeProxy.7893140
+nrw-rw----+  2 root      nto           57344 Dec 15 05:43 PPS.2437161
+nrw-rw----+  2 100401000 10040         36864 Dec 15 05:43 Proxi.7676056
+nrw-rw----+  2 apps      air_services     36864 Dec 15 05:43 Push_AIR_API.8331420
+nrw-rw----+  2 100171000 10017         36864 Dec 15 05:44 Push_API.10797279
+nrw-rw----+  2 apps      air_services     36864 Dec 15 05:43 Push_API.8331420
+nrw-rw----+  2 trustman  bp2p          40960 Dec 15 05:44 Push_API.9187508
+nrw-rw----+  2 dnsp2p    bp2p          40960 Dec 15 05:44 Push_API.9195703
+nrw-rw----+  2 100811000 10081        135168 Dec 15 05:44 SC.12275955
+nrw-rw----+  2 net       nto           40960 Dec 15 05:44 Tetherman.9461955
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 TrustMan.9187508
+nrw-rw----+  2 root      nto           73728 Dec 15 05:44 TunMan.9187513
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 _base_usr_bin_pnsagent.9236668
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 _base_usr_bin_pnsagent.9236669
+nrw-rw----+  2 100111000 10011          8192 Dec 15 05:44 android_core.13037780
+nrw-rw----+  2 100111000 10011         12288 Dec 15 05:44 android_core.13050070
+nrw-rw----+  2 100111000 10011          8192 Dec 15 05:44 android_core.13078756
+nrw-rw----+  2 100111000 10011         12288 Dec 15 05:44 android_core.13099239
+nrw-rw----+  2 100111000 10011          8192 Dec 15 05:44 android_core.13566109
+nrw-rw----+  2 100111000 10011          8192 Dec 15 05:44 android_core.13742292
+nrw-rw----+  2 100111000 10011         12288 Dec 15 05:44 android_core.13754581
+nrw-rw----+  2 100111000 10011          8192 Dec 15 05:44 android_core.13783268
+nrw-rw----+  2 100111000 10011         12288 Dec 15 05:44 android_core.13803751
+nrw-rw----+  2 android_root android_root     24576 Dec 15 05:44 android_klog.13566109
+nrw-rw----+  2 android_shell android_log    266240 Dec 15 05:44 android_logcat.13156597
+nrw-rw----+  2 android_shell android_log    266240 Dec 15 05:44 android_logcat.13840628
+nrw-rw----+  2 100131000 10013         36864 Dec 15 05:44 appworld_service.12275944
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 audio_service.5451871
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 audioman.6430839
+nrw-rw----+  2 net       nto           16384 Dec 15 05:43 autoipd.7442573
+nrw-rw----+  2 100131000 10013         36864 Dec 15 05:44 aw_downloader.12263665
+nrw-rw----+  2 root      nto           69632 Dec 15 05:43 backlight.204829
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 battmgr.512030
+nrw-rw----+  2 bbregistry bbregistry     40960 Dec 15 05:44 bb_a11y_registry.10731746
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 bbauthengine.2609205
+nrw-rw----+  2 100171000 10017         32768 Dec 15 05:44 bbidd_api.10797279
+nrw-rw----+  2 100131000 10013         32768 Dec 15 05:44 bbidd_api.12263665
+nrw-rw----+  2 trustman  bp2p          36864 Dec 15 05:44 bbidd_api.9187508
+nrw-rw----+  2 tunnelman bp2p          36864 Dec 15 05:44 bbidd_api.9187513
+nrw-rw----+  2 dnsp2p    bp2p          36864 Dec 15 05:44 bbidd_api.9195703
+nrw-rw----+  2 101001000 10100         36864 Dec 15 05:44 bbio.10817757
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 bbio.8978532
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 bbio.9011364
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 bbio.9052328
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 bbio.9060522
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 bbio.9740497
+nrw-rw----+  2 100841000 10084         32768 Dec 15 05:44 bf_srv.12259566
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 bide_msm8x60.712748
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 bide_msm8x60.712748..0
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 bluegatt.9162925
+nrw-rw----+  2 blueman   bluetooth     40960 Dec 15 05:44 blueman.9162924
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 bozohttpd.11624684
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 bozohttpd.11628779
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 bozohttpd.16232701
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 bozohttpd.16232702
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 bozohttpd.16249089
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 bozohttpd.16257127
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 bozohttpd.16752750
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 bozohttpd.16756988
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 bozohttpd.16765031
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 bozohttpd.16773218
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19210332
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19222725
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19222734
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19230811
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19566649
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19566683
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19566684
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19570744
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19574841
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 bozohttpd.19578971
+nrw-rw----+  2 root      nto           73728 Dec 15 05:43 bslauncher.5365845
+nrw-rw----+  2 root      nto           73728 Dec 15 05:44 bt.9162924
+nrw-rw----+  2 100811000 10081         36864 Dec 15 05:44 btapi.12275955
+nrw-rw----+  2 io-hid    io-hid        40960 Dec 15 05:43 btapi.3158074
+nrw-rw----+  2 bluegatt  bt_remotedevices     40960 Dec 15 05:44 btapi.9162925
+nrw-rw----+  2 100171000 10017         12288 Dec 15 05:44 camapi.10805475
+nrw-rw----+  2 android_media android_system     16384 Dec 15 05:44 camapi.13836533
+nrw-rw----+  2 100171000 10017         12288 Dec 15 05:45 camapi.17133678
+nrw-rw----+  2 root      nto           16384 Dec 15 05:44 camapi.9846994
+nrw-rw----+  2 100171000 10017         20480 Dec 15 05:44 camapi_mmf.10805475
+nrw-rw----+  2 android_media android_system     24576 Dec 15 05:44 camapi_mmf.13836533
+nrw-rw----+  2 100171000 10017         20480 Dec 15 05:45 camapi_mmf.17133678
+nrw-rw----+  2 ims       radio         24576 Dec 15 05:45 camapi_mmf.6897795
+nrw-rw----+  2 root      nto          139264 Dec 15 05:43 camera2_qcom_QC.7254148
+nrw-rw----+  2 root      nto           16384 Dec 15 05:43 camera_memory_manager.7254148
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 camera_service.7254148
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 carrier_mgr.5578846
+nrw-rw----+  2 apps      cascades      36864 Dec 15 05:43 cascades.8114265
+nrw-rw----+  2 root      nto          139264 Dec 15 05:43 cellular_control.6885502
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 cellular_restarter.6905989
+nrw-rw----+  2 root      nto           77824 Dec 15 05:43 cellular_services.6852738
+nrw-rw----+  2 root      nto           73728 Dec 15 05:43 cellular_voice_service.7803019
+nrw-rw----+  2 chat      pim           12288 Dec 15 05:43 chat.Storage.6471804
+nrw-rw----+  2 chat      pim           12288 Dec 15 05:43 chat.Storage.6471804..0
+nrw-rw----+  2 chat      pim           12288 Dec 15 05:43 chat.Storage.6471804..1
+nrw-rw----+  2 chat      pim           12288 Dec 15 05:43 chat.Storage.6471804..2
+nrw-rw----+  2 chat      pim           12288 Dec 15 05:43 chat.Storage.6471804..3
+nrw-rw----+  2 chat      pim           12288 Dec 15 05:43 chat.Storage.6471804..4
+nrw-rw----+  2 chat      pim           12288 Dec 15 05:43 chat.Storage.6471804..5
+nrw-rw----+  2 chat      pim           12288 Dec 15 05:43 chat.Storage.6471804..6
+nrw-rw----+  2 100401000 10040          8192 Dec 15 05:48 chat.Storage.7676056
+nrw-rw----+  2 chat      pim           40960 Dec 15 05:43 chat_service.6471804
+nrw-rw----+  2 chat      pim           40960 Dec 15 05:43 chat_service.6471804..0
+nrw-rw----+  2 chat      pim           16384 Dec 15 05:44 chat_service.6471804..1
+nrw-rw----+  2 slogger2  logger       266240 Dec 15 05:43 console.16391
+nrw-rw----+  2 100541000 10054         36864 Dec 15 05:43 contacts.8241303
+nrw-rw----+  2 net       nto           24576 Dec 15 05:43 cpdd.7610514
+nrw-rw----+  2 root      nto           16384 Dec 15 05:44 crypto.8958001
+nrw-rw----+  2 bbiocore  bbiocore      16384 Dec 15 05:44 crypto.9740497
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 dashinfod.9846994
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 data_miner.7766161
+nrw-rw----+  2 root      nto          106496 Dec 15 05:43 deva.5615715
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 deva.5615715..0
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 deva_acoustic.6414450
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 devb_sdmmc_rim_msmsdc3.1286155
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 devb_sdmmc_rim_msmsdc3.266272
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 devb_sdmmc_rim_msmsdcc.1286155
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 devb_sdmmc_rim_msmsdcc.266272
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 devc_sermsm8x60.49168
+nrw-rw----+  2 io-hid    io-hid        40960 Dec 15 05:43 devhbt.3158074
+nrw-rw----+  2 io-hid    io-hid        40960 Dec 15 05:43 devhbtle.3158074
+nrw-rw----+  2 root      nto           36864 Dec 15 05:43 dhal.204829
+nrw-rw----+  2 root      nto           36864 Dec 15 05:43 dhal.2551854
+nrw-rw----+  2 net       nto           40960 Dec 15 05:43 dhclient.7442574
+nrw-rw----+  2 root      nto           16384 Dec 15 05:43 dispctrl.204829
+nrw-rw----+  2 root      nto           16384 Dec 15 05:43 dispctrl.2551854
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 display.2551854
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 dsapi.6832239
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 dsapi_v3.6832239
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 dsprofile.6832239
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 dsprofile_v3.6832239
+nrw-rw----+  2 100111000 10011         36864 Dec 15 05:44 epolld.13066457
+nrw-rw----+  2 100111000 10011         36864 Dec 15 05:44 epolld.13770969
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 fsmon.5423192
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 geolocation.6832239
+nrw-rw----+  2 rimlocp   rimlocp       40960 Dec 15 05:43 geolocation.7737487
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 geolocation.7741584
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 geolocation.7762067
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 geomonitor_service.10703073
+nrw-rw----+  2 root      nto           16384 Dec 15 05:43 getBBCameraConfig.7254148
+nrw-rw----+  2 android_system android_system     12288 Dec 15 05:44 graphics.15253753
+nrw-rw----+  2 android_system android_system     16384 Dec 15 05:45 graphics.16883813
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 graphics_kernel.2551854
+nrw-rw----+  2 root      nto           36864 Dec 15 05:43 gtimer.98322
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 i2c_qc.188438
+nrw-rw----+  2 backlight backlight     32768 Dec 15 05:43 illumination.204829
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 imagefs.9294000
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 imfwk.5865578
+nrw-rw----+  2 root      nto           16384 Dec 15 05:43 impostor.5947499
+nrw-rw----+  2 root      nto          131072 Dec 15 05:43 ims_rrm.6897795
+nrw-rw----+  2 rrm       radio         40960 Dec 15 05:43 ims_rrm_if.6832239
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 input_service.5746803
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 io_service.98318
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 ioap.3412035
+nrw-rw----+  2 root      nto           73728 Dec 15 05:44 iobluetooth.9138347
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 iopkt.4255810
+nrw-rw----+  2 root      nto          139264 Dec 15 05:43 jpeghw_dec_core_asic_BF.6586491
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 keyboard_imf.5664877
+nrw-rw----+  2 root      nto           32768 Dec 15 05:43 keypad.5656680
+nrw-rw----+  2 root      nto           16384 Dec 15 05:43 lcdif.2551854
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 ldo.188443
+nrw-rw----+  2 apps      cascades      36864 Dec 15 05:43 libUniversalSearch.so.1.0.0.8257691
+nrw-rw----+  2 100751000 10075         36864 Dec 15 05:43 libUniversalSearch.so.1.0.0.8257691..0
+nrw-rw----+  2 100751000 10075         20480 Dec 15 05:43 libUniversalSearch.so.1.0.0.8257691..1
+nrw-rw----+  2 100751000 10075         36864 Dec 15 05:43 libUniversalSearch.so.1.0.0.8257691..2
+nrw-rw----+  2 android_root android_root    106496 Dec 15 05:44 libchost.13152423
+nrw-rw----+  2 android_system android_system    106496 Dec 15 05:44 libchost.13279484
+nrw-rw----+  2 android_root android_root    106496 Dec 15 05:44 libchost.13836492
+nrw-rw----+  2 android_system android_system    110592 Dec 15 05:44 libchost.15253753
+nrw-rw----+  2 android_system android_system    110592 Dec 15 05:45 libchost.16883813
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 libdlnadaemon.9633993
+nrw-rw----+  2 100401000 10040         36864 Dec 15 05:43 libfilemanager.7676056
+nrw-rw----+  2 apps      cascades      36864 Dec 15 05:43 libphone.so.1.0.0.8241303
+nrw-rw----+  2 100541000 10054         36864 Dec 15 05:43 libphone.so.1.0.0.8241303..0
+nrw-rw----+  2 100541000 10054         20480 Dec 15 05:43 libphone.so.1.0.0.8241303..1
+nrw-rw----+  2 apps      cascades      36864 Dec 15 05:48 libsettings.so.1.0.0.17195047
+nrw-rw----+  2 100771000 10077         36864 Dec 15 05:48 libsettings.so.1.0.0.17195047..0
+nrw-rw----+  2 100771000 10077         20480 Dec 15 05:48 libsettings.so.1.0.0.17195047..1
+nrw-rw----+  2 apps      cascades      36864 Dec 15 05:43 libsys.pim.messages.so.1.0.0.8224918
+nrw-rw----+  2 100671000 10067         36864 Dec 15 05:43 libsys.pim.messages.so.1.0.0.8224918..0
+nrw-rw----+  2 100671000 10067         20480 Dec 15 05:43 libsys.pim.messages.so.1.0.0.8224918..1
+nrw-rw----+  2 100671000 10067         12288 Dec 15 05:43 libsys.pim.messages.so.1.0.0.8224918..2
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 localization_service.9224373
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 mdnsd.9007265
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 mdnsd.9007266
+nrw-rw----+  2 android_media android_system    135168 Dec 15 05:44 mediaserver_QC.13836533
+nrw-rw----+  2 menu_service menu_service     24576 Dec 15 05:44 menu_service.9720015
+nrw-rw----+  2 root      nto          253952 Dec 15 05:43 mis.5451866
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 mm_renderer.6615167
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 mm_renderer.6627457
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 mmsynclite.9330880
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 mode_reset.6291569
+nrw-rw----+  2 root      nto           20480 Dec 15 05:43 modemcond.6602880
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 mtouch.2576432
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 mydp.2539565
+nrw-rw----+  2 root      nto           16384 Dec 15 05:43 mydp_lib.2551854
+nrw-rw----+  2 root      nto          258048 Dec 15 05:43 navigator.7057542
+nrw-rw----+  2 net       nto           40960 Dec 15 05:43 net_pps.4632647
+nrw-rw----+  2 net       nto           36864 Dec 15 05:43 net_pps.6226031
+nrw-rw----+  2 blueman   bluetooth     12288 Dec 15 05:44 nfc.9162924
+nrw-rw----+  2 root      nto          167936 Dec 15 05:44 nfc.9216178
+nrw-rw----+  2 notifications notifications     73728 Dec 15 05:44 notification_service.9199798
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 nowplaying.9167022
+nrw-rw----+  2 root      nto           49152 Dec 15 05:43 npa_drv.98322
+nrw-rw----+  2 nwsd      nws           24576 Dec 15 05:43 nwsd.4268101
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 ocmem_service.167948
+nrw-rw----+  2 root      nto          131072 Dec 15 05:43 omadm.6885502
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 perimeter_mgr.2613302
+nrw-rw----+  2 100541000 10054         36864 Dec 15 05:43 phone.8241303
+nrw-rw----+  2 phone-service phone-service     73728 Dec 15 05:43 phone_service.7831706
+nrw-rw----+  2 pim       pim           36864 Dec 15 05:43 pimcore.5185617
+nrw-rw----+  2 pim       pim          204800 Dec 15 05:43 pimcore.5185617..0
+nrw-rw----+  2 pnsagent  pnsagent      40960 Dec 15 05:44 pnsagent.9236668
+nrw-rw----+  2 pnsagent  pnsagent      40960 Dec 15 05:44 pnsagent.9236669
+nrw-rw----+  2 root      nto           28672 Dec 15 05:43 power_brain.2568239
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 powerauth.786470
+nrw-rw----+  2 root      nto           49152 Dec 15 05:43 powerman.98322
+nrw-rw----+  2 root      nto          266240 Dec 15 05:43 powermgr.98322
+nrw-rw----+  2 root      nto           16384 Dec 15 05:43 powman_log.7057542
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 proxyinfod.4632646
+nrw-rw----+  2 root      nto          253952 Dec 15 05:43 qct_rrm.6832239
+nrw-rw----+  2 root      nto          253952 Dec 15 05:43 qct_rrm.6832239..0
+nrw-rw----+  2 root      nto          253952 Dec 15 05:43 qct_rrm.6832239..1
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 qcthermal.458786
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 qmi_client_lib.5451866
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 qmi_client_lib.6832239
+nrw-rw----+  2 root      nto            8192 Dec 15 05:44 qmi_client_qmux.15503457
+nrw-rw----+  2 root      nto           12288 Dec 15 05:49 qmi_client_qmux.18530462
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 qmi_client_qmux.5451866
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 qmi_client_qmux.5451871
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 qmi_client_qmux.6832239
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 qmi_client_qmux.98318
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 qmux_server.6602880
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 qmux_server_v3.6602880
+nrw-rw----+  2 android_system android_system     40960 Dec 15 05:45 r.15253753
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 reset_cause.446490
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 rim_diag_mux.6283376
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 rim_diag_rm.7385224
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 rimlocp.7737487
+nrw-rw----+  2 rimlocp   rimlocp       40960 Dec 15 05:43 rimlocp.7737487..0
+nrw-rw----+  2 root      nto           90112 Dec 15 05:43 rovemgr.6897795
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 rpmb_msm8x60.729130
+nrw-rw----+  2 net       nto           40960 Dec 15 05:44 rtsold.9568456
+nrw-rw----+  2 rum       rum           90112 Dec 15 05:43 rum.7737431
+nrw-rw----+  2 root      nto           24576 Dec 15 05:44 sanity_monitor.9892056
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 sanity_monitor.9892056..0
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 sbgse_oc_drv.4255810
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 screen.2551854
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 screen_capture.7282828
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 sdiodd.4255810
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 search.7676057
+nrw-rw----+  2 secconfmgr secconfmgr     40960 Dec 15 05:43 secconfmgr.4190272
+nrw-rw----+  2 root      nto           16384 Dec 15 05:44 sensorbot.9420994
+nrw-rw----+  2 sensor-services sensor-services     90112 Dec 15 05:43 sensors.7225449
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 serhci.9089189
+nrw-rw----+  2 100771000 10077         69632 Dec 15 05:48 settings.17195047
+nrw-rw----+  2 100111000 10011         20480 Dec 15 05:44 shrimp.13111536
+nrw-rw----+  2 100111000 10011         20480 Dec 15 05:44 shrimp.13816048
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 smmu_service.163861
+nrw-rw----+  2 root      nto           20480 Dec 15 05:43 smux.5369942
+nrw-rw----+  2 root      soundplayerd     40960 Dec 15 05:44 soundplayerd.9171119
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 spf2.0.466981
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 spmi.98322
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 spmi.98322..0
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 srandom_msm8x60.122897
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 srandom_msm8x60.122897..0
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 ssr_policy_manager.3100727
+nrw-rw----+  2 root      nto           73728 Dec 15 05:44 standbymon.9642183
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 stp_dispatcher.18530462
+nrw-rw----+  2 root      nto           40960 Dec 15 05:49 stp_dispatcher.18923628
+nrw-rw----+  2 apps      air_services     36864 Dec 15 05:43 sys.airservices.8331420
+nrw-rw----+  2 100131000 10013         36864 Dec 15 05:44 sys.appworld.gYABgNSvaLtte_snIx7wjRsOcyM.12263665
+nrw-rw----+  2 100131000 10013         36864 Dec 15 05:44 sys.appworld.gYABgNSvaLtte_snIx7wjRsOcyM.12275944
+nrw-rw----+  2 100281000 10028        167936 Dec 15 05:44 sys.cfs.webdav.todtm.gYABgGnToZvN4bqMB3xslfel.KU.12275951
+nrw-rw----+  2 100281000 10028         36864 Dec 15 05:44 sys.cfs.webdav.todtm.gYABgGnToZvN4bqMB3xslfel.KU.12275951..0
+nrw-rw----+  2 apps      dialog_service     36864 Dec 15 05:43 sys.dialogservice.7979128
+nrw-rw----+  2 apps      dialog_service     36864 Dec 15 05:43 sys.dialogservice.7979128..0
+nrw-rw----+  2 apps      dialog_service     20480 Dec 15 05:43 sys.dialogservice.7979128..1
+nrw-rw----+  2 100401000 10040         36864 Dec 15 05:48 sys.fuse.gYABgOQWagv3fU6DN3PbYTsScIM.7676056
+nrw-rw----+  2 4111000   keyboard      40960 Dec 15 05:43 sys.keyboard.7987338
+nrw-rw----+  2 100841000 10084         36864 Dec 15 05:44 sys.smarttriggers.gYABgGf.nHzTs5OnSghZBhyvA7M.12259566
+nrw-rw----+  2 100891000 10089         36864 Dec 15 05:44 sys.sysmon.gYABgB0kStA2fqDfeIFBK.Bhe34.12259347
+nrw-rw----+  2 root      nto           12288 Dec 15 05:43 tonegen.7041159
+nrw-rw----+  2 root      nto           32768 Dec 15 05:43 tool_policy_manager.3223603
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 touch_display.2576432
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 touch_keypad.2576432
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 trustzone_msm8x60.98319
+nrw-rw----+  2 root      nto           16384 Dec 15 05:44 tsmgrd.9650378
+nrw-rw----+  2 root      nto           40960 Dec 15 05:44 twonkystarter.9633993
+nrw-rw----+  2 root      nto           16384 Dec 15 05:44 uartdm_hci.9089189
+nrw-rw----+  2 root      nto           40960 Dec 15 05:43 usbmgr.548900
+nrw-rw----+  2 usbmgr    usb           36864 Dec 15 05:44 usbmgr.548900..0
+nrw-rw----+  2 root      nto          139264 Dec 15 05:43 videoCore_QC.6566013
+nrw-rw----+  2 vpn       nto           40960 Dec 15 05:43 vpn_pps.5206081
+nrw-rw----+  2 root      nto           24576 Dec 15 05:43 watchdog.57347
+nrw-rw----+  2 root      nto           20480 Dec 15 05:43 watchdog.57347..0
+nrw-rw----+  2 apps      webkit        69632 Dec 15 05:44 webkit_launcher.10661928
+nrw-rw----+  2 root      nto           36864 Dec 15 05:44 wifi_p2p_mgr.9855187
+nrw-rw----+  2 rum       rum           61440 Dec 15 05:43 wireless_manager.7676053
+nrw-rw----+  2 root      nto          266240 Dec 15 05:43 wlan_drv.4255810
+nrw-rw----+  2 wpa       nto          139264 Dec 15 05:43 wlanmgr.5263442
+nrw-rw----+  2 wpa       nto          139264 Dec 15 05:43 wpa_supplicant.5263440
+=== done (read-only WP observation suite; zero writes) ===
+

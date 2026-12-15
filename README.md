@@ -337,6 +337,52 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-15 (session 58b): cold-boot counter test EXECUTED — boot-counter
+  hypothesis REJECTED with controls; flash-event hypothesis replaces it (note 58).**
+  Owner-gated cold boot performed with the full M1/M2 ritual (channel back in
+  9s; ACL re-grant worked first try — the recovery design is proven). M2:
+  VQUERY counters byte-identical across the reboot (0x7f/0x3a) — NOT boot
+  counters; recorded as ending with the truth. The Dec 8→15 +3/+2 movement
+  now attributes to the session-57 FLASH marathon → the counters are a
+  chip-flash/loader-activity instrument (useful, differently aimed). Model
+  confirmations banked: DEVINFO +0x100 pair = per-boot cumulative I/O
+  counters (fresh-boot 819/820 vs old-boot ~391M/84M); 0xb8-0xef tail
+  reboot-zeroed live (note-35 semantics confirmed). R1_CTXA8 trailing
+  bytes downgraded to uninitialized driver memory. Discriminator fork
+  sharpens to: offline decode of the 0x200-payload sub-ops (0x15/0x45,
+  zero device contact) vs driver-args steering (session-56b machinery).
+- **2026-12-15 (session 58 addendum): NODE-ACL ROUTE LANDED — the full WP
+  observation suite FIRED post-flash, and the vendor counters MOVED for
+  the first time (note 58).** The `/dev/emmc` node barrier decoded as a
+  plain POSIX ACL; `setfacl u:devuser:r--` on uda0/boot0/boot1 (devfs-
+  transient, self-reverting at reboot) opened the reads. Every devctl
+  code then returned rc=0 as plain devuser: DEVINFO x3, HEALTH, VQUERY,
+  R1_CTXA8, R16 — the Phase-2 measurement is banked (raw
+  s58-suite-acl-open.txt). NEW SIGNAL: the VQUERY diagnostic counters
+  0x7c→0x7f (+3) and 0x38→0x3a (+2) across the session-57 flash history —
+  note 40 had banked them as unmappable constants; they are DYNAMIC
+  chip-side counters, the only vendor-lane fields ever observed to move.
+  Chip identity (R16) and DEVINFO geometry byte-stable across all the
+  flashing. Cheap decisive follow-up queued: one deliberate cold boot +
+  VQUERY re-fire → monotonic increment = userspace-readable boot
+  counter, a candidate power-on-WP discriminator instrument.
+- **2026-12-15 (session 58): post-flash exec lanes remapped + WP
+  observation suite rebuilt — the probe source debt CLOSED and the
+  chip-state baseline banked (note 58).** qcc pipeline restored;
+  wp_suite.c rebuilt from the committed decode notes and the SOURCE
+  COMMITTED for the first time (sessions 50/51/55 shipped raws but
+  never sources). Exec reality re-measured: root ksh CANNOT exec any
+  newly-placed file (even a copy of stock /bin/cat), devuser SSH CAN
+  (hello control RC=42), launcher-spawn works but unprivileged,
+  setuid ignored for unsigned binaries — the "executed as root"
+  recipe of s50/51 is not reproducible as recorded, honestly booked
+  as a docs-vs-reality discrepancy. The read suite fires cleanly in
+  both devuser/launcher lanes and is blocked at exactly one named
+  barrier: the extended ACL on /dev/emmc nodes (errno 13). Fresh
+  driver slog2 buffer pulled: ONE boot since the session-57 flashes
+  (Dec 11), quiescent chip state confirmed — the cleanest baseline
+  the WP-discriminator campaign has ever had. Raws: s58-suite-*,
+  s58-devb-slog-fresh.
 - **2026-12-11 (session 57 final): IFS-MODIFICATION LANE CLOSED with a
   controlled experiment — boot chain verifies IFS bytes at boot (note 57).**
   Four-flash verdict matrix: a null-patch control through the full
