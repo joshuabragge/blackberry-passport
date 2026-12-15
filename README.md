@@ -337,6 +337,20 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-15 (session 58b): cold-boot counter test EXECUTED — boot-counter
+  hypothesis REJECTED with controls; flash-event hypothesis replaces it (note 58).**
+  Owner-gated cold boot performed with the full M1/M2 ritual (channel back in
+  9s; ACL re-grant worked first try — the recovery design is proven). M2:
+  VQUERY counters byte-identical across the reboot (0x7f/0x3a) — NOT boot
+  counters; recorded as ending with the truth. The Dec 8→15 +3/+2 movement
+  now attributes to the session-57 FLASH marathon → the counters are a
+  chip-flash/loader-activity instrument (useful, differently aimed). Model
+  confirmations banked: DEVINFO +0x100 pair = per-boot cumulative I/O
+  counters (fresh-boot 819/820 vs old-boot ~391M/84M); 0xb8-0xef tail
+  reboot-zeroed live (note-35 semantics confirmed). R1_CTXA8 trailing
+  bytes downgraded to uninitialized driver memory. Discriminator fork
+  sharpens to: offline decode of the 0x200-payload sub-ops (0x15/0x45,
+  zero device contact) vs driver-args steering (session-56b machinery).
 - **2026-12-15 (session 58 addendum): NODE-ACL ROUTE LANDED — the full WP
   observation suite FIRED post-flash, and the vendor counters MOVED for
   the first time (note 58).** The `/dev/emmc` node barrier decoded as a
