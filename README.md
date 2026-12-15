@@ -337,6 +337,21 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-15 (session 58 addendum): NODE-ACL ROUTE LANDED — the full WP
+  observation suite FIRED post-flash, and the vendor counters MOVED for
+  the first time (note 58).** The `/dev/emmc` node barrier decoded as a
+  plain POSIX ACL; `setfacl u:devuser:r--` on uda0/boot0/boot1 (devfs-
+  transient, self-reverting at reboot) opened the reads. Every devctl
+  code then returned rc=0 as plain devuser: DEVINFO x3, HEALTH, VQUERY,
+  R1_CTXA8, R16 — the Phase-2 measurement is banked (raw
+  s58-suite-acl-open.txt). NEW SIGNAL: the VQUERY diagnostic counters
+  0x7c→0x7f (+3) and 0x38→0x3a (+2) across the session-57 flash history —
+  note 40 had banked them as unmappable constants; they are DYNAMIC
+  chip-side counters, the only vendor-lane fields ever observed to move.
+  Chip identity (R16) and DEVINFO geometry byte-stable across all the
+  flashing. Cheap decisive follow-up queued: one deliberate cold boot +
+  VQUERY re-fire → monotonic increment = userspace-readable boot
+  counter, a candidate power-on-WP discriminator instrument.
 - **2026-12-15 (session 58): post-flash exec lanes remapped + WP
   observation suite rebuilt — the probe source debt CLOSED and the
   chip-state baseline banked (note 58).** qcc pipeline restored;

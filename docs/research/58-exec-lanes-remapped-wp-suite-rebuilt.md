@@ -54,7 +54,43 @@ repo's "where did the probe run from" documentation debt.
    fixed LBA class) is itself a candidate weak-signal to decode
    offline.
 
-## Honesty ledger
+## Addendum (same session, ACL route landed — the observation suite FIRED)
+
+The node-ACL barrier fell in three commands: `getfacl` revealed a plain
+POSIX ACL (`user::rw-, user:mis:r--, group::rw-(Disk_Drivers),
+mask, other::---`); `setfacl -m u:devuser:r--` on uda0/boot0/boot1
+granted devuser node reads (devfs-tied: entries vanish at reboot —
+self-reverting, re-grantable per session in one command). The FULL
+suite then ran as devuser with rc=0 on every code (raw:
+s58-suite-acl-open.txt).
+
+Measured deltas vs the Dec 8 baselines (s50/s52/s55):
+
+| Reading | s55 (Dec 8) | s58 (Dec 15) | Interpretation |
+|---|---|---|---|
+| VQUERY result dword 0x10 | 0x7c (124) | **0x7f (127)** | chip-side diagnostic counter MOVED (+3 across the s57 flash sessions' boot history) — first dynamic signal ever seen in this field |
+| VQUERY result dword 0x14 | 0x38 (56) | **0x3a (58)** | second counter moved (+2) — the two counters co-move but not identically |
+| R16 (16 B identity) | `...4EG230...` | identical | chip identity stable |
+| DEVINFO identity/geometry | 032GE4 etc. | identical | geometry/WP-adjacent fields unchanged |
+| DEVINFO uda0 0xb8-0xff tail | zeroed (s52, post-reboot) | populated (runtime counters) | transient stats accumulate since the single Dec 11 boot — consistent, no WP signal |
+| R1_CTXA8 | `20 00 ...` | `20 4c d4 14 a4 67 7d 28 12 00...` | same leading 0x20 caps word; trailing bytes nonzero for the first time (context/timestamp fields?) — decode candidate |
+| R1_CTXB5 | rc=25 | rc=25 | dead on this build (stable negative) |
+
+Honest reading: note 40 banked 0x7c/0x38 as unmappable; we now know
+they are DYNAMIC counters, not constants — the only vendor-lane
+fields that have ever changed between reads. Candidate meaning:
+boot/power-cycle/error counters correlated with the session-57
+flash history (multiple boot attempts observed as red-blink/
+revert cycles). The discriminating follow-up is cheap: ONE
+deliberate cold boot, re-fire VQUERY, and check whether the
+counters increment monotonically. If yes: a userspace-readable
+boot counter — a possible power-on-semantics probe and the best
+new instrument since the vendor lane opened.
+
+Device mutations this addendum: three setfacl entries (devfs,
+reboot-transient, documented); suite re-fire is read-only.
+
+## Honesty ledger (updated)
 
 - Device writes tonight: ZERO write-class devctls, zero raw I/O,
   zero setter code in the probe (session-50 discipline). The only
