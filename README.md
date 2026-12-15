@@ -337,6 +337,23 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-15 (session 58): post-flash exec lanes remapped + WP
+  observation suite rebuilt — the probe source debt CLOSED and the
+  chip-state baseline banked (note 58).** qcc pipeline restored;
+  wp_suite.c rebuilt from the committed decode notes and the SOURCE
+  COMMITTED for the first time (sessions 50/51/55 shipped raws but
+  never sources). Exec reality re-measured: root ksh CANNOT exec any
+  newly-placed file (even a copy of stock /bin/cat), devuser SSH CAN
+  (hello control RC=42), launcher-spawn works but unprivileged,
+  setuid ignored for unsigned binaries — the "executed as root"
+  recipe of s50/51 is not reproducible as recorded, honestly booked
+  as a docs-vs-reality discrepancy. The read suite fires cleanly in
+  both devuser/launcher lanes and is blocked at exactly one named
+  barrier: the extended ACL on /dev/emmc nodes (errno 13). Fresh
+  driver slog2 buffer pulled: ONE boot since the session-57 flashes
+  (Dec 11), quiescent chip state confirmed — the cleanest baseline
+  the WP-discriminator campaign has ever had. Raws: s58-suite-*,
+  s58-devb-slog-fresh.
 - **2026-12-11 (session 57 final): IFS-MODIFICATION LANE CLOSED with a
   controlled experiment — boot chain verifies IFS bytes at boot (note 57).**
   Four-flash verdict matrix: a null-patch control through the full
