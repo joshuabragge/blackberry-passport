@@ -337,6 +337,20 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-15 (session 59): vendor-query sub-dispatch DECODED — sub-op selection
+  is attach-time LOCKED, callers cannot steer it (note 59).** Pure offline
+  disassembly, zero device contact. The note-38/39 contradiction resolved at
+  instruction level: the 0x42001a75 handler reads unit ctx[0xC0] only, echoes it
+  to the caller (the live `11` header), and never consults request bytes —
+  every "craft a request to select 0x15/0x45" plan is dead. The four live
+  "counter" dwords are assembled CMD56 response bytes (note-40's unmappable
+  fields explained). Sub-ops 0x15/0x45 (the 0x200-payload secure sequences) are
+  confirmed present with copy-outs but unreachable on our chip — the selector
+  is built at attach from EXT_CSD vendor fields, and the read-the-answer route
+  now collides with WP itself. Honest impasse flagged: the only found store to
+  +0xC0 computes a power of two, yet the live unit holds 0x11 — the unit+0xC0
+  writer (addressing-mode-hidden) is the missing link; candidate pattern
+  located for the next decode pass.
 - **2026-12-15 (session 58b): cold-boot counter test EXECUTED — boot-counter
   hypothesis REJECTED with controls; flash-event hypothesis replaces it (note 58).**
   Owner-gated cold boot performed with the full M1/M2 ritual (channel back in
