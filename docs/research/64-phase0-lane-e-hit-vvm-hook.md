@@ -543,6 +543,72 @@ now fully specified).
   copies since deleted, marks themselves die at reboot);
   /tmp scratch from finale cleaned.
 
+## ADDENDUM 7 (2026-12-16): CONTENT SWAP EXECUTED (owner-gated) — **PASSED, RC=42** — whitelisted path executed OUR CODE at uid 0; marks are PATH-KEYED (settles addendum-5 ambiguity); persistence primitive PROVEN
+
+Owner go received ("Accept please proceed"). Reviewer's
+discipline protocol executed exactly:
+
+### Sequence (every step cksum'd)
+
+1. Backup: stock sysmond → shared/downloads/sysmond.stock.bak;
+   baseline cksum 3352101418/310712 (identical, verified).
+2. Direct `cp hello_bb → sysmond`: **"Resource busy"** — QNX
+   image-locks running executables; SIGSTOP alone does NOT
+   release it (tested; cp still refused).
+3. **Rename trick**: `mv sysmond → sysmond.stash` (directory
+   op — permitted even while the original is mapped; the
+   held process keeps its original inode mapping), then
+   `cp hello_bb → sysmond` at the exact whitelisted path.
+   PLACED; cksum 835470191/8557 confirmed our content.
+4. **The test**: `pathtrust -t` → "trusted" (the whitelist
+   honored the PATH — the swap lane's premise), then
+   `exec sysmond` at uid 0 → **RC=42**. hello_bb's signature
+   control code. OUR CODE, uid 0, whitelisted path, zero
+   chain interaction (rcfs/sig2/IFS/WP all untouched).
+5. Restore (inverse order): rm our copy → mv stash back →
+   cksum 3352101418/310712 (exact stock baseline re-verified)
+   → SIGCONT sysmond → process alive and resumed.
+6. Directory clean (no stash/hello residue in native/).
+
+### What this settles
+
+- **Marks are PATH-KEYED, not inode-anchored.** The swapped
+  content at the whitelisted path queried "trusted" and
+  EXECUTED. This resolves the addendum-5 ambiguity (why my
+  runtime-minted marks on new files didn't transfer: the
+  runtime mint wrote a mark for a path in a namespace the
+  exec gate doesn't honor — the boot-minted whitelist is
+  what exec consults).
+- **The persistence primitive is PROVEN end-to-end minus
+  the boot itself**: whitelisted path + attacker content +
+  uid 0 = executed. Remaining work for boot-time persistence:
+  place payload at the path, reboot, sysmond's runlevel-0
+  launch executes it (benign-marker boot test — SEPARATELY
+  owner-gated per reviewer).
+- ADR-0016's blocker chain: PL0-root-exec is now SOLVED at
+  the whitelist path. The remaining ADR-0016 question is
+  PL1 entry (abilities audit) — this primitive stages the
+  loader cleanly.
+
+### Honesty ledger (addendum 7)
+
+- Write-class actions under explicit owner gate: backup cp,
+  stash mv, payload cp, restore rm+mv, SIGSTOP/SIGCONT on
+  pid 12259347. All reversible, all restored+verified.
+- sysmond was SIGSTOP'd for ~2 minutes during the swap;
+  resumed; process confirmed alive post-CONT. No service
+  restart was needed (rename preserved its mapping).
+- The "Resource busy" discovery is banked as an execution-
+  environment constraint (QNX image-lock): direct overwrite
+  of any RUNNING whitelisted binary requires the rename
+  pattern or a service stop.
+- The machine state at close: sysmond stock (hash-verified),
+  running, resumed. Backup retained at shared/downloads/
+  sysmond.stock.bak (single copy, 310,712 B — flag: keep
+  until the boot test is run, then delete).
+- addendum-5 marks (3 files) still await a reboot to clear.
+- No loop artifacts this pass — every command distinct.
+
 
 ## Honesty ledger (addendum 2)
 
