@@ -51,7 +51,139 @@ Interpretation chain:
    on OUR device? which carrier profile is active on a DEV
    train?).
 
-## ADDENDUM (same session): live-truth check — Lane E hit OVERTURNED for this device; Qnet CLOSED
+## ADDENDUM 1 (same session): live-truth check — Lane E hit OVERTURNED for this device; Qnet CLOSED
+
+The one-command live check (root lane):
+- `pidin ar` shows vvm_service RUNNING with args
+  `-c/-C/-D /base/etc/carrier/branding/vvm/...` — **BASEFS
+  resolves to /base on THIS build**, the verified read-only
+  rcfs, NOT /data as the 10.3.2.159-era bar layout implied.
+- Therefore the vvm hook consumes from the VERIFIED mount:
+  unwritable (rcfs RO) and hash-checked at mount (fsf-
+  verifier). The chain-blind persistence primitive does NOT
+  exist on this device in this form. Lane E's single hit is
+  priced honestly: consumer yes, attacker-controllable NO.
+- /data/etc/carrier does not exist on our device (no /data
+  carrier branding provisioned — DEV train, no active carrier
+  bar).
+- **Qnet: CLOSED.** `/dev/qnet` absent; no qnet process in
+  `pidin ar`. CVE-2017-3891 has no attack surface here — open
+  since 2026-11-30, closed with one command (Q46 resolved).
+- vvm_service process details banked (pid 6451322, uid family
+  377:377,1001,1005,1008,1205 per startup.sh CMN_ON) — the
+  service is alive and hooked, but out of reach.
+
+Net Phase-0 status after the live check:
+- Lane E: consumer found, path lands on verified mount →
+  persistence angle closed for vvm; lane closes per its own
+  kill criterion unless a NEW consumer with an unverified
+  path surfaces (none found in the full sweep).
+- Qnet: closed (negative).
+- Lane B (procnto decode): anchors mapped, decode queued.
+- Lane A (sshd restart): package staged, unexecuted, gated.
+
+## ADDENDUM 2 (same session): reviewer checklist executed; live argv SOLVES the session-63 root-auth mystery; experiment redesign (dual-port); exec-gate bonus data point
+
+Reviewer checklist (7 items) executed live:
+
+1. **Absolute paths**: all v3 script paths absolute. ✔
+2. **Content verification**: `cmp` absent on device; `cksum`
+   used instead. Both backups byte-verified against live
+   (sshd_config 1703034934/231; authorized_keys2
+   2387795005/1458). Script compares sum+size fields only
+   (filenames differ by path, first draft falsely FAILED).
+3. **Live argv captured** (the big one — see below).
+   `slay` semantics decoded from on-box binary strings:
+   default signal is TERM; `-f` forces multiple-match; name-
+   match kills ALL sshd instances → the v3 script slays by
+   PID from a pidfile only, NEVER by name.
+4. **Timer survival**: v3 invoked via `ksh -c 'cat script |
+   ksh -s arm'` from the qconn root lane; the qconn channel
+   dropping does not affect the running pipeline. Timer
+   process confirmable via `pidin ar | grep ksh`.
+5. **Dry-run**: PASSED (verify-only mode; no changes).
+6. **Launch channel**: qconn root lane only. ✔
+7. **Owner gate**: STANDS. Experiment remains unexecuted.
+
+### The session-63 mystery is SOLVED
+
+`pidin ar` captured the live port-22 sshd argv:
+
+    /usr/sbin/sshd -D -f /dev/null
+      -o permitopen="127.0.0.1:8000"
+      -o PasswordAuthentication=no -o Protocol=2
+      -o HostKey=/etc/ssh/ssh_host_rsa_key
+      -o AuthorizedKeysFile=/accounts/devuser/.ssh/authorized_keys2
+      -o AllowUsers=devuser -o DenyUsers=root ...
+
+This is the DEV-MODE sshd (permitopen ties it to the qconn
+IDE tunnel; startup.sh's stock `tools` service launches a
+bare `/usr/sbin/sshd` that reads the config we modified).
+Therefore:
+- `-f /dev/null`: our modified /etc/ssh/sshd_config was NEVER
+  READ. A decoy.
+- `-o AllowUsers=devuser -o DenyUsers=root`: root auth was
+  refused by ARGV POLICY, not by any cache or hidden layer.
+- Our session-63 key append went into an ignored file
+  (AuthorizedKeysFile points at devuser's key file).
+
+The restart-cache hypothesis is dead; the "policy layer
+above sshd" hypothesis is dead; the config file is a decoy.
+No restart of port-22 sshd is required AT ALL.
+
+### Redesigned experiment (dual-port, zero-risk-to-devuser)
+
+From qconn root lane, launch a SECOND sshd instance:
+
+    /usr/sbin/sshd -D -p 2222 -o PasswordAuthentication=no \
+      -o AuthorizedKeysFile=/etc/ssh/authorized_keys2 \
+      -o AllowUsers=root -o HostKey=/etc/ssh/ssh_host_rsa_key
+
+Port 22 is untouched throughout; the revert (v3) kills only
+the pidfile'd experimental instance; dead-man window 120 s.
+Expected outcomes, both informative:
+- root auth ACCEPTED → root shell via sshd spawn context →
+  tests whether the note-63 exec gate applies to sshd-root
+  children (the ADR-0016-relevant prize).
+- root auth REFUSED → the refusal is inside sshd itself
+  (root account absent/disabled in the account database) —
+  decoded next from the account machinery, offline.
+
+STILL OWNER-GATED. Nothing fired this session.
+
+### Bonus note-63 data point (exec gate granularity)
+
+`ksh /accounts/.../sshd_exp_revert.v3.ksh dry` from the root
+lane → **"Operation not permitted"** (the gate denies ksh
+reading a newly-placed script file as a fork-exec target?).
+But `cat script | ksh -s dry` works perfectly. So the gate
+blocks even script-file invocation of new files, while stdin-
+fed script content passes. Another input for the procnto
+decode: the check appears to act at open/exec of the new
+file, not on content.
+
+## Honesty ledger (addendum 2)
+
+- Device writes this pass (addendum-2 checklist execution):
+  backups sshd_config.stock + ak2_twokey_backup; the v3
+  revert script; REMOVED all v1/v2 deadman drafts, the
+  printf-mangled true_factory attempt, and the ak2_* working
+  copies (verified by ls). Final device footprint of this
+  lane: 3 files (sshd_config.stock, ak2_twokey_backup,
+  sshd_exp_revert.v3.ksh) + the probe set. .v1/.v2 are GONE;
+  v3 is canonical. The restore path for the factory key file
+  is: our key is line 2 of /etc/ssh/authorized_keys2 (a file
+  the live daemon IGNORES anyway); deleting line 2 restores
+  factory state, and ak2_twokey_backup preserves the exact
+  current bytes for cmp/cksum purposes.
+- The printf key-writing attempt failed messily (slow-lane
+  mangling of a long base64 line — known artifact class,
+  session 63). Aborted cleanly; verified cleanup with ls.
+- No experiment executed. Owner gate intact. Backups made
+  BEFORE any planned experiment, not after the fact.
+- The .v1/v2 deadman scripts on device predate the checklist
+  fixes and must NOT be used; v3 supersedes them.
+
 
 The one-command live check (root lane):
 - `pidin ar` shows vvm_service RUNNING with args
