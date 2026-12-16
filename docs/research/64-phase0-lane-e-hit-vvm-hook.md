@@ -468,7 +468,80 @@ more gate exists beyond pathtrust.
   (different probe content each fire, or explicit hard cap).
 - The /apps write/rename tests DID modify a production app
   directory (transient probe files only, verified removed);
-  no whitelist binary was touched, moved, or modified.
+  no whitelist binary was touched, or modified.
+
+## ADDENDUM 6 (2026-12-16): reviewer control-exec RUN — **POSITIVE** — swap lane LIVE; live whitelist verified; session closed awaiting owner gate for content swap
+
+Reviewer's corrected priority order executed (items 1 + 3;
+item 2 is owner-gated, not run).
+
+### Item 3 — live whitelist verification (matches carve exactly)
+
+`/base/etc/rootfs.trusted` on-device: **301 lines, 297
+sys.android, sysmond entry present** — byte-pattern identical
+to the 10.3.2.159 carve (this unit upgraded, not re-carved).
+Installed whitelist families on-device: sysmon +
+smartcard-nfc dirs present; **Android runtime NOT installed**
+(no sys.android.* dirs — its 297 whitelist entries are dead
+paths on this unit); /apps-enterprise absent; smartcard
+libscs.so.1 NOT PRESENT (dirs exist, no .so files). =>
+**sysmond is the only live whitelisted executable** on this
+device. (sysmond uid from startup: not in extracted scripts —
+bar-launched via its own service manifest; uid check queued
+device-side. Directory owner: apps:10089, but root writes.)
+
+### Item 1 — THE POSITIVE CONTROL (branch decider): PASSED
+
+Stock sysmond at uid 0, two contexts:
+
+- ksh root lane: `sysmond --help` → **"Usage: sysmond [-d]"**
+  (real exec; RC=1 is sysmond's own bad-arg exit, NOT EPERM;
+  no "Operation not permitted" line; no stray process left).
+- root@2222 sshd: same — RC=1 via the binary's own error
+  path, exec reached the binary.
+
+**VERDICT: the exec gate is SELECTIVE, not global.** Stock
+whitelisted binaries exec at uid 0 fine; my runtime-minted
+marks do not transfer. Gate 2 distinguishes boot-minted trust
+from runtime-minted trust (candidates: mark mint-time
+constraint — lockdown may gate NEW per-file marks into a
+separate namespace; inode-anchored marks — a copied file is a
+new inode; or a second enforcement layer keyed on something
+the boot marks carry that runtime ones don't).
+
+### Consequence — reviewer's own words, now live
+
+"If the content swap passes, the remaining work to persistent,
+boot-time, uid-0 (or sysmond-uid) code execution is: pick the
+target entry, build the payload, one reboot, verify." The
+positive control makes that worth testing. NEXT STEP
+(reviewer item 2, OWNER-GATED, NOT RUN): content swap —
+backup sysmond (sha256+copy), write hello_bb over it, exec
+as uid 0, record RC, restore immediately, re-verify hash, no
+reboot until restore verified. If it passes: benign-marker
+boot-persistence test (separately gated). If it fails: gate-2
+decode at procnto's mark-channel handler (Lane B endgame,
+now fully specified).
+
+### Honesty ledger (addendum 6)
+
+- Device contact this pass: all read-only (ls/find/grep/path-
+  trust -t queries, sysmond --help exec × 2 contexts). No
+  writes, no marks minted, no whitelist files touched.
+- Loop artifact #5 this pass (duplicate find/ls pair, caught
+  at 2 repeats). Session-set total: 5. Command-card workflow
+  queued as standing rule next session.
+- Reviewer's own prediction ("mint green → unblocks
+  ADR-0016") was falsified by their own test design and they
+  owned it — recorded as the model for how this repo treats
+  predictions. Mine ("ancestry") is the same entry two rows
+  above.
+- Session 64 state at close: root-2222 sshd (pid 24834287)
+  still running, owner-controlled, on kill-list; all marks
+  from addendum 5 reboot-scoped and still pending the next
+  reboot to clear (3 files: hello_bb, pathtrust_new* —
+  copies since deleted, marks themselves die at reboot);
+  /tmp scratch from finale cleaned.
 
 
 ## Honesty ledger (addendum 2)
