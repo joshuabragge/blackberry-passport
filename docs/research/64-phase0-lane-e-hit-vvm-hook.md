@@ -256,6 +256,132 @@ is exec-denied, every boot-system-descendant is exec-ok.
   empty for the deadman job — the timer was consumed/expired
   by that point; harmless, recorded.
 
+## ADDENDUM 4 (2026-12-16): REVIEWER CONFOUND VALID — ancestry hypothesis RETIRED; mechanism = QNX PATHTHUST (high confidence); qconn devuser exec test ALLOWED
+
+The reviewer's critique (PR #83 review comment) was correct on
+every point: addendum 3's "launch ancestry" conclusion was
+confounded — uid and parentage were never varied independently.
+Every denied observation was uid 0; every allowed one uid 1000.
+
+### Hypothesis table (reviewer's framing, extended)
+
+| # | Hypothesis | Status |
+|---|---|---|
+| H1 | exec gate = launch ancestry | **DEAD** — discriminating test below |
+| H2 | gate = uid-0 denial (any path) | alive but weak (root ksh runs stock /base binaries fine) |
+| H3 | gate = uid-0 + unverified-mount | subsumed by H4 |
+| H4 | gate = QNX pathtrust: uid-0 exec from non-trusted path | **SURVIVES ALL DATA; mechanism found** |
+
+### The discriminating test (reviewer's step 1) — RUN
+
+qconn launcher exec of hello_bb (uid-1000 child of the qconn
+lane): **SPAWNED AND RAN** (pid 25522390, RC=0, no EPERM).
+The qconn lane's children CAN exec at uid 1000 — ancestry is
+irrelevant. H1 dead.
+
+Process honesty: a repeated-probe loop artifact recurred during
+output-file verification (six identical `cat /tmp/e1_dec16.txt`
+calls — the file never existed; the initial exec-redirect arg
+was garbled). Caught and stopped; recorded. Same artifact class
+as session 63.
+
+### The mechanism (H4) — found in the banked IFS within minutes
+
+`downloads/ifs_unpacked/proc/boot/pathtrust.sh` (verbatim):
+
+```
+pathtrust.sh IFS)    → pathtrust /proc/boot; /base; /radio; /dmi
+pathtrust.sh ROOTFS)  → whitelist each line of /base/etc/rootfs.trusted
+                          (prefixed "!": NEGATIVE-trust exemptions)
+pathtrust.sh LOCKDOWN) → pathtrust lockdown
+```
+
+`/base/etc/rootfs.trusted` = 301 lines, ALL under /apps (Android
+runtime libs/xbins; smartcard libscs.so.1; sysmond; EBMService)
+plus the exfat JI:564213 special case. NOTHING on /accounts,
+/data, or /tmp.
+
+Predicted enforcement: **after LOCKDOWN, uid-0 processes get
+EPERM exec'ing from any path NOT in the trusted set** (RO mounts
+/proc/boot, /base, /radio, /dmi + the 301 /apps whitelist);
+unprivileged users unrestricted. This matches EVERY observation
+across sessions 58/63/64, including ones outside the reviewer's
+table:
+
+- root ksh runs `cksum`, `pidin`, `cp` at ORIGINAL /base paths
+  (trusted → allowed) but a stock-cat COPY placed at a new path
+  EPERMs (untrusted path, uid 0). (session 58)
+- `ksh script.ksh` EPERMs but `cat script | ksh -s` works —
+  pathtrust keys on the file's PATH at exec/open, never on
+  content. (session 64)
+- devuser execs from shared/downloads fine — uid 1000 is
+  exempt from pathtrust policy. (sessions 58/63/64)
+- root@2222 exec denied — uid 0, untrusted path. (addendum 3)
+
+The `startup.sh` service `pathtrust` (runlevel 0, all profiles)
+runs `/proc/boot/pathtrust.sh ROOTFS` then `LOCKDOWN` every
+normal boot — and critically, `pathtrust.sh` itself EXITS EARLY
+(disabling everything) if:
+
+```
+persist-tool -b -sIsInsecureDevice → IsInsecureDevice: true
+   OR
+persist-tool -dispathtrustenabled  (debug persist flag)
+```
+
+### Consequences, lane by lane
+
+- **Lane B re-targets**: decode `pathtrust` (binary banked at
+  ifs_unpacked/proc/boot/pathtrust — tiny) for: syscall/kernel
+  interface, the trust-mask representation, whether lockdown is
+  one-way per boot, and whether any unprivileged operation can
+  query the live trust state (informative for everything else).
+- **NEW cheapest-target candidate: the persist knobs.**
+  `IsInsecureDevice` and `-dispathtrustenabled` are NAMED,
+  queryable switches that disable the whole mechanism at next
+  boot. They are persist-domain values (likely in the same store
+  as dev-mode flags). Whether they are settable on a retail
+  unit — one persist-tool probe away, owner-gated.
+- **Lane E reopens, narrowed**: any NON-ROOT boot daemon
+  consuming an unverified path is a foothold regardless of
+  pathtrust (uid exemption). Re-filter the extracted rcfs for
+  boot-time non-root dlopen/exec consumers. ALTERNATIVELY: the
+  301-file trusted whitelist names exact /apps binaries whose
+  REPLACEMENT (bar-installed, on /apps — an unverified mount!)
+  would yield TRUSTED-PATH execution even at uid 0 — a new,
+  sharper persistence primitive hiding in the whitelist's
+  own logic. (sysmond, EBMService, smartcard, libscs are all
+  bar-installable namespaces.)
+- **Lane C unchanged** (abilities audit); the PL1 prize now has
+  a concrete unlock: trusted-path root execution via a
+  whitelist/bar swap, or persist-knob pathtrust disable.
+
+### README/journal wording corrected
+
+Both previously stated "exec gate keys on launch ancestry" as
+flat fact — reworded to the pathtrust mechanism with the
+ancestry hypothesis explicitly retired (history appended, not
+rewritten: original addendum 3 retained above).
+
+## Honesty ledger (addendum 4)
+
+- Reviewer caught a genuine confound; I had published ancestry
+  as fact after a single-confound experiment. Recorded here as
+  process lesson #2 (after session 63's): publish hypothesis
+  with discriminating-test plan, not conclusion.
+- Loop artifact #2 (six identical cat probes) during this
+  addendum's test — caught and stopped.
+- Device writes this pass: none beyond /tmp scratch attempts
+  (garbage marker file cleaned; hb_qconn_out.txt never created
+  — the qconn exec's stderr arg garbling meant no file was
+  written; pid 25522390 evidence is the pidin/spawn record).
+- One assumption stated as fact in the mechanism section that
+  is actually still inference: that enforcement is uid-0-only.
+  pathtrust docs say "restricts privileged contexts"; we have
+  no uid-1000-with-extra-privileges datapoint to pin whether
+  the trigger is uid==0 specifically or a privilege class.
+  Lane B decode settles it; wording above kept at "predicts".
+
 ## Honesty ledger (addendum 2)
 
 - Device writes this pass (addendum-2 checklist execution):
