@@ -1,0 +1,164 @@
+# Research note 64: Phase 0 execution — Lane E POSITIVE hit (`carriervvm.so` dlopen-from-/data, startup.sh-consumed, zero chain interaction); procnto decode anchors; Lane A package
+
+Date: 2026-12-16 (session 64 — Phase 0 of the critical attack plan, PR-82)
+Branch: sessions/session-64-phase0 (stacked on docs/critical-attack-plan-2026-12)
+Plan: docs/proposals/critical-attack-plan-2026-12-15.md (PR-82, owner review pending)
+Serves: plan Phase 0 items 1–4; Q43 answered (Lane E).
+
+## Lane E — unverified-mount persistence: POSITIVE HIT
+
+Method: full-text sweep of the extracted /base
+(downloads/q34-unpack/rcfs-out, the 10.3.2.159 train's /base
+volume; the 3216 split's rcfs is equivalent-generation) for
+executable-content references (.sh/.so/exec/source) resolving
+into unverified mounts (/, /data, /accounts — note 60: no
+fsf-verifier there).
+
+Result — exactly ONE direct hit:
+
+    SERVICE_vvm_HANDLER_start (scripts/startup.sh:7676):
+      CMN_ON ... ${BASEFS}/usr/bin/vvm_service
+        -c ${vvmBrandingPath}/set.xml
+        -C ${vvmBrandingPath}/provisioning.xml
+        -D ${vvmBrandingPath}/carriervvm.so
+
+with vvmBrandingPath = ${BASEFS}/etc/carrier/branding/vvm.
+BASEFS resolves onto the user0 qnx6 (per IFS board.tdf, note 38:
+the rcfs mounts base at hd1t179/hd2t179 = user0) — i.e. the path
+lands on the UNVERIFIED user partition, not on the verified
+rcfs volume itself. The .so ships inside
+sys.data.ecid538.vvm.bar (seed carrier payload, 271,690 B) and
+is EXTRACTED TO DISK at that path by the carrier-branding
+machinery.
+
+Interpretation chain:
+1. vvm_service dlopens carriervvm.so as its carrier-plugin
+   interface (strings confirm VVMCarrierManager machinery).
+2. The file lives on an unverified mount, writable from our
+   root (user0, note 24/60).
+3. Therefore: replacing carriervvm.so with our payload gives
+   CODE EXECUTION at every vvm-service start (a runlevel-0
+   service in the default profile — starts every boot), with
+   ZERO interaction with the verified chain (rcfs intact,
+   sig2 intact, IFS intact, WP untouched).
+4. Limitations (honest): (a) runs as uid 377 (vvm), not root —
+   but with groups 1001,1005,1008,1205 and a foot in the boot
+   sequence; (b) requires the VVM service to actually start —
+   must be confirmed live (service may gate on SIM/carrier
+   state); (c) ldqnx/ELF-format constraints unknown (the .so
+   is a QNX shared object; ours must match); (d) test must be
+   read-only first (does /data/etc/carrier/branding/vvm exist
+   on OUR device? which carrier profile is active on a DEV
+   train?).
+
+## ADDENDUM (same session): live-truth check — Lane E hit OVERTURNED for this device; Qnet CLOSED
+
+The one-command live check (root lane):
+- `pidin ar` shows vvm_service RUNNING with args
+  `-c/-C/-D /base/etc/carrier/branding/vvm/...` — **BASEFS
+  resolves to /base on THIS build**, the verified read-only
+  rcfs, NOT /data as the 10.3.2.159-era bar layout implied.
+- Therefore the vvm hook consumes from the VERIFIED mount:
+  unwritable (rcfs RO) and hash-checked at mount (fsf-
+  verifier). The chain-blind persistence primitive does NOT
+  exist on this device in this form. Lane E's single hit is
+  priced honestly: consumer yes, attacker-controllable NO.
+- /data/etc/carrier does not exist on our device (no /data
+  carrier branding provisioned — DEV train, no active carrier
+  bar).
+- **Qnet: CLOSED.** `/dev/qnet` absent; no qnet process in
+  `pidin ar`. CVE-2017-3891 has no attack surface here — open
+  since 2026-11-30, closed with one command (Q46 resolved).
+- vvm_service process details banked (pid 6451322, uid family
+  377:377,1001,1005,1008,1205 per startup.sh CMN_ON) — the
+  service is alive and hooked, but out of reach.
+
+Net Phase-0 status after the live check:
+- Lane E: consumer found, path lands on verified mount →
+  persistence angle closed for vvm; lane closes per its own
+  kill criterion unless a NEW consumer with an unverified
+  path surfaces (none found in the full sweep).
+- Qnet: closed (negative).
+- Lane B (procnto decode): anchors mapped, decode queued.
+- Lane A (sshd restart): package staged, unexecuted, gated.
+
+
+Also swept: 1,064 total /accounts references — all data-plane
+(db/pim/shared), zero executable-content; /data .sh refs: zero;
+Linux-.so-in-/accounts: one false positive (a .pyc string
+table). Lane E's kill criterion ("zero consumers → close")
+resolves the other way: one consumer, priced.
+
+## Lane E interpretation section (SUPERSEDED — see ADDENDUM below)
+
+[The original inference that BASEFS lands on unverified user0
+was WRONG for this build: live `pidin ar` shows vvm_service
+consuming from /base (verified rcfs). The paragraphs below
+describe the 10.3.2.159-era layout, not our live 10.3.3.3216
+device. Retained for the record; the ADDENDUM is the verdict.]
+
+## Lane B — procnto exec-policy decode: started, anchors mapped
+
+Target: downloads/ifs_unpacked/proc/boot/procnto-smp-instr
+(696,320 B ELF32 ARM, stripped, static — the KERNEL).
+Strings inventory: `procmgr_spawn`, `iofunc/exec` (x2),
+`as_stats.flt_exec`, memmgr/vm_shmem tables, mi_prot/ri_prot/
+ri_maxprot field-dump table. NO policy-ish strings ("pinned",
+"label", "allowlist") surfaced — consistent with the policy
+being numeric/structural, not string-keyed.
+
+Decode plan (next session): radare2 on procnto; find
+`iofunc/exec` default handler and the spawn path from
+`procmgr_spawn`; locate the EPERM-returning check near the
+exec path; identify the discriminating input (spawn flags?
+path prefix table? credential label?). ADR: the check lives
+in the kernel binary we possess — the answer is decodeable
+offline with certainty given time; the only variable is how
+long.
+
+## Lane A — sshd restart package: staged (NOT executed)
+
+Per plan item 4 (stage only):
+- Backups required before any restart: /etc/ssh/sshd_config,
+  /etc/ssh/authorized_keys2 (stock = 1 key lc@t560), to
+  /accounts/1000/shared/downloads/sshd-backup/.
+- Dead-man revert script (DRAFT, untested, must be dry-run
+  checked before execution):
+    (sleep 60; cp backup/authorized_keys2.stock /etc/ssh/;
+     cp backup/sshd_config.stock /etc/ssh/;
+     kill -TERM sshd_pid; slay -f sshd; sshd)&
+  armed before the restart; disarmed by `kill %1` after a
+  verified fresh root-or-devuser login.
+- Restart path: from qconn root-ksh (`slay sshd; /usr/sbin/sshd`),
+  NOT via sshd itself.
+- Abort criteria: sshd fails to bind twice → revert, defer to
+  Lane B verdict.
+
+## Qnet discriminator (plan item 5 → Phase 1)
+
+Queued into the next device window (one command each):
+`pidin ar | grep -i qnet`, `ls /dev/qnet`. Ledger row Q46.
+
+## Honesty ledger
+
+- Device contact this session: ONE read-only live check
+  (`pidin ar` via root lane) for the Lane E verdict; zero
+  writes, zero config changes. Everything else offline.
+- The Lane E hit is a CHAIN OF INFERENCE, not a demonstrated
+  exec: verified (startup.sh passes -D path to vvm_service;
+  path resolves to unverified user0) vs unverified (actual
+  dlopen call site, live service start on our DEV device,
+  uid/privilege of the hook). Next device window tests all
+  three read-only.
+- The Lane A package is staged but NOT run; the dead-man
+  script is a draft and needs a syntax/dry-run pass.
+- procnto decode: anchors only; no policy conclusion yet.
+- No device writes occurred; no gates fired.
+
+## Sources
+
+- downloads/q34-unpack/rcfs-out (scripts/startup.sh:7676-7679;
+  seed/bars/sys.data.ecid538.vvm.bar; usr/bin/vvm_service)
+- downloads/ifs_unpacked/proc/boot/procnto-smp-instr
+- Plan: docs/proposals/critical-attack-plan-2026-12-15.md
+- notes 60 (verifier stratigraphy), 63 (exec gate), 38 (mounts)
