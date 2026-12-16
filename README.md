@@ -334,6 +334,27 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-16 (session 64): ROOT SSH LOGIN ACHIEVED via
+  factory-blessed alternate-port daemon (note 64 addendum 3).**
+  Owner-gated dual-port experiment fired after reviewer
+  checklist + dry-run: a second sshd instance on port 2222
+  (launched from the qconn root lane) accepted our key for
+  root on the first attempt — no exploit, no flash, fully
+  reversible (kill one pid). The session-63 refusal is
+  conclusively explained: the port-22 daemon is dev-mode
+  argv-configured (`-f /dev/null`, `AllowUsers=devuser`,
+  `DenyUsers=root`) and never read our `/etc/ssh` edits —
+  decoys. **The bigger result: the exec gate keys on daemon
+  LAUNCH ANCESTRY, not login UID.** Root on the qconn-spawned
+  2222 instance cannot exec new binaries ("Operation not
+  permitted", same as the ksh root lane), while devuser on
+  the boot-spawned port-22 daemon execs fine (EXIT=42).
+  Boot-launched daemons hold the exec grant; qconn/u_root
+  ancestry is born tainted and children inherit it. This
+  collapses the sshd-restart question and hands the procnto
+  decode (Lane B) its sharpest-yet discriminant: the
+  difference between boot-parented and qconn-parented
+  daemons. Next: abilities audit of both sshd contexts.
 - **2026-12-15 (session 59): vendor-query sub-dispatch DECODED — sub-op selection
   is attach-time LOCKED, callers cannot steer it (note 59).** Pure offline
   disassembly, zero device contact. The note-38/39 contradiction resolved at

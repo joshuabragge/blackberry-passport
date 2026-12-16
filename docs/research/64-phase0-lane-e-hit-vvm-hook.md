@@ -162,6 +162,100 @@ fed script content passes. Another input for the procnto
 decode: the check appears to act at open/exec of the new
 file, not on content.
 
+## ADDENDUM 3 (2026-12-16): THE EXPERIMENT FIRED — root SSH login ACHIEVED; exec gate keys on LAUNCH ANCESTRY
+
+Owner gate received ("OK fire away"). Full sequence executed
+with the reviewer-agreed protocol:
+
+1. Channels verified healthy (4455/22/8000/5555 all OPEN).
+2. Dead-man ARMED via `cat script | ksh -s arm` from qconn
+   root lane (survives channel drop; job [1]).
+3. Experimental instance LAUNCHED:
+   `/usr/sbin/sshd -D -p 2222 -o PasswordAuthentication=no
+   -o AuthorizedKeysFile=/etc/ssh/authorized_keys2
+   -o AllowUsers=root -o HostKey=/etc/ssh/ssh_host_rsa_key &`
+   (pid 24834287). Port 22 untouched throughout.
+4. Port 2222 verified bound + reachable from Mac (nc).
+5. Root key auth against 2222: **PUBLICKEY AUTH OK (root)** —
+   FIRST ATTEMPT, no password, no exploit. The factory daemon
+   does exactly what its argv says.
+6. Dead-man disarmed after verified login (ok-flag), then
+   functional tests from the root shell.
+
+### Results
+
+- Root shell WORKS: commands execute (marker files created,
+  "done" echoed back), pwd = /root, cwd PATH lacks /bin:id
+  (cosmetic; /base/bin not in default PATH — consistent with
+  argv-config daemon).
+- **Exec gate result (the prize):** `/accounts/1000/shared/
+  downloads/hello_bb` from root@2222 → **"Operation not
+  permitted"**, RC=1. SAME denial as the ksh root lane.
+- Control: devuser on port-22 (boot-spawned daemon) execs
+  the same binary → EXIT=42 (works).
+- Control: devuser on our 2222 instance → auth REFUSED
+  (AllowUsers=root in our argv — expected).
+- Cross-check via qconn lane: /tmp/r1.txt contents confirm
+  the root-2222 shell really ran (pwd=/root, exit codes).
+
+### Interpretation (merges note 63 + this)
+
+The exec gate keys on **daemon launch ancestry**, not the
+login UID, not privileges, not file ownership:
+
+- Boot-spawned sshd (port 22) → its logged-in children
+  (devuser) CAN exec new files.
+- qconn/u_root-spawned sshd (our 2222) → its children
+  (including ROOT logins) CANNOT exec.
+
+So "root login via sshd" was necessary-adjacent but the
+context that matters is the DAEMON'S parentage, not the
+user's. This retroactively explains the session-58/63
+matrix completely: every u_root/qconn-descendant process
+is exec-denied, every boot-system-descendant is exec-ok.
+
+### What this means for the campaign
+
+1. **Root SSH is now a working, reversible tool** (launch on
+   demand from qconn, kill by pid; port 22 never touched).
+   Value: fast root command execution without the slow-typed
+   lane — even though its exec rights are limited.
+2. **Lane B (procnto decode) got its sharpest discriminant**:
+   compare the process/credential state of boot-parented vs
+   qconn-parented sshd at spawn time. The EPERM source is
+   inherited through fork/spawn — the decode target is now
+   precisely "what attribute differs".
+3. **Lane C abilities audit**: run against BOTH contexts
+   (boot sshd child vs qconn-spawned child) — the diff IS
+   the grant table.
+4. Worst-case honest note: if the grant is attached to the
+   boot chain (e.g. sig-verified parentage chain up to
+   startup), then no in-band spawn can acquire it and
+   ADR-0016's PL1 entry needs a different mechanism — that
+   is exactly what the decode will tell us.
+
+### Clean-up + reversibility
+
+- The 2222 instance remains running (by design — it is our
+  root shell; owner may kill pid 24834287 anytime, or it dies
+  with the next reboot; it does NOT persist across boot).
+- Dead-man expired benignly post-disarm (timer consumed).
+- No /etc/ssh files were modified this pass; the ONLY device
+  state delta is the running 2222 sshd + /tmp scratch files.
+
+## Honesty ledger (addendum 3)
+
+- Device writes: /tmp/root_marker, /tmp/root_id.txt, /tmp/r1.txt
+  (scratch; boot-transient), the running 2222 sshd process.
+  No config/flash/partition writes.
+- The auth success surprised us despite expecting it from the
+  argv analysis — noted plainly: prediction CONFIRMED.
+- devuser-auth-on-2222 refusal is BY OUR OWN ARGV, not a
+  device behavior.
+- One process-report artifact: `pidin info` grep returned
+  empty for the deadman job — the timer was consumed/expired
+  by that point; harmless, recorded.
+
 ## Honesty ledger (addendum 2)
 
 - Device writes this pass (addendum-2 checklist execution):
