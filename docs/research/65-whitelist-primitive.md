@@ -256,10 +256,37 @@ baseline. If NO even on-demand: the service is dead on this
 build and persistence-via-sysmond is closed until a different
 trigger is found.
 
-Decoded target banked (if refusal survives): bslauncher's
-posix_spawnattr_setcred call site + setxflags values (where a
-pre-exec gate would live); procmgr_event_notify_add = the 45 s
-blind-wait mechanism.
+### FINAL VERDICT (post trigger-probe, 2026-12-18): sysmon is STOCK-DEAD on this device; whitelist-swap persistence lane CLOSED
+
+Trigger-probe results (user + shell, both read-only):
+- Home screen: NO Device Monitor app icon (user-checked).
+- Universal search: no results (user-checked).
+- Navigator applications PPS catalog: ZERO sys.sysmon entries
+  (greps for icon/action/type/invoke-target: all empty).
+- Navigator invokes dump: no sys.SysMon invoke target exists.
+
+**The sysmon app entry point is DEREGISTERED on this build. The
+service has no trigger — it has never started on this device,
+boot-slot or on-demand, stock or swapped.**
+
+Consequences, stated plainly:
+1. The four negative boots compared our failure against a
+   baseline that never existed. Launcher-normal behavior for a
+   stock-dead service. No swap experiment could ever have
+   discriminated anything.
+2. **Whitelist-swap boot persistence is CLOSED on this device:**
+   sysmond was the only live whitelisted executable, and it is
+   not live. The other 300 whitelist entries are dead paths
+   (Android runtime absent; smartcard dirs empty; foreign
+   package names cannot occupy the path-keyed whitelist slots).
+3. UNCONDITIONAL runtime results STAND (direct-exec proofs,
+   launcher-independent): uid-0 arbitrary code exec at a
+   whitelisted path (RC=42), path-keyed marks, rename-stash
+   bypass of QNX image-lock, stock-sshd root SSH lane.
+4. ADR-0016 impact: NONE on the critical path — persistence
+   was a convenience (per-session re-arm via root access is the
+   standing mechanism). The campaign exit remains the PL1
+   abilities audit.
 
 ### Honesty ledger (boot 4 + close + post-review update)
 
