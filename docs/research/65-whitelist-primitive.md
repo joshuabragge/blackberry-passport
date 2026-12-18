@@ -258,35 +258,84 @@ trigger is found.
 
 ### FINAL VERDICT (post trigger-probe, 2026-12-18): sysmon is STOCK-DEAD on this device; whitelist-swap persistence lane CLOSED
 
-Trigger-probe results (user + shell, both read-only):
-- Home screen: NO Device Monitor app icon (user-checked).
-- Universal search: no results (user-checked).
-- Navigator applications PPS catalog: ZERO sys.sysmon entries
-  (greps for icon/action/type/invoke-target: all empty).
-- Navigator invokes dump: no sys.SysMon invoke target exists.
+**SUPERSEDED IN PART — see REVIEWER ROUND 2 below.** The
+navigator-catalog argument was a category error (a headless
+service would have zero navigator entries by design); "never
+started" is UNPROVEN pending the stock-argv baseline. The
+lane-closure claim is WITHDRAWN pending candidate re-selection.
 
-**The sysmon app entry point is DEREGISTERED on this build. The
-service has no trigger — it has never started on this device,
-boot-slot or on-demand, stock or swapped.**
+## REVIEWER ROUND 2 (2026-12-18): category error acknowledged; corrections + measurements banked
 
-Consequences, stated plainly:
-1. The four negative boots compared our failure against a
-   baseline that never existed. Launcher-normal behavior for a
-   stock-dead service. No swap experiment could ever have
-   discriminated anything.
-2. **Whitelist-swap boot persistence is CLOSED on this device:**
-   sysmond was the only live whitelisted executable, and it is
-   not live. The other 300 whitelist entries are dead paths
-   (Android runtime absent; smartcard dirs empty; foreign
-   package names cannot occupy the path-keyed whitelist slots).
-3. UNCONDITIONAL runtime results STAND (direct-exec proofs,
-   launcher-independent): uid-0 arbitrary code exec at a
-   whitelisted path (RC=42), path-keyed marks, rename-stash
-   bypass of QNX image-lock, stock-sshd root SSH lane.
-4. ADR-0016 impact: NONE on the critical path — persistence
-   was a convenience (per-session re-arm via root access is the
-   standing mechanism). The campaign exit remains the PL1
-   abilities audit.
+Reviewer corrections accepted:
+
+1. **Navigator probe answered the wrong question.** Navigator
+   catalogs index user-visible apps (icon/invoke target). A
+   headless service would have zero navigator entries by design,
+   stock or swapped. "No navigator registrations ⇒ never
+   started" does NOT follow. The trigger is the launcher.
+2. **The launcher log is the real evidence.** /var/log/
+   bslauncher/log.txt: 455 lines, mtime = this boot's launcher
+   start (per-boot log; no multi-boot history). grep sysmon →
+   **3 lines only, all catalog-dump content** (runmask,
+   sysmon_service object, entry). **Zero attach/register/start
+   lines in this boot's log.**
+   ⚠ The log does NOT persist across boots — so the "grep it
+   across the entire history, including factory boots" the
+   reviewer asked for is NOT POSSIBLE from this file. The
+   "ever attached?" question remains open; only current-boot
+   evidence exists.
+3. **pidin (stock boot)**: no sysmond process (grep matched
+   only itself). Same as before.
+4. **`on -u 10089 /apps/.../native/sysmond`** → **Operation not
+   permitted**. `on` credential path refused. (Not a binary
+   verdict.)
+5. **Direct exec of stock sysmond as root** → **Operation not
+   permitted** — NOT because the binary is bad: pathtrust -t
+   now reports the stock path **untrusted**, while
+   /base/etc/rootfs.trusted line 300 still lists it and other
+   entries (dexdump, /base/bin/cat) still report trusted.
+
+### NEW ANOMALY: boot-time trust is (probably) INODE-BOUND, not path-bound
+
+The untrusted state appeared THIS boot — and this is the boot
+that happened to start with our payload at the sysmond path
+(boot 4). Boot-time pathtrust.sh ROOTFS walks rootfs.trusted
+and mints a per-file mark on whatever inode is at that path at
+boot. The mark therefore went to the PAYLOAD's inode. After the
+post-boot restore (rm payload; mv stash → sysmond), the stock
+inode at the same path has NO mark → untrusted until next boot.
+
+**This contradicts addendum 7's "marks are path-keyed" claim**
+(made from a mid-boot swap where the query said trusted and
+exec returned RC=42). One of the two readings is wrong; a clean
+stock reboot re-mints the stock inode's mark and settles it.
+FLAGGED for re-test on the next clean boot.
+
+### Dead-path count (reviewer's correction — my claim was WRONG)
+
+- rootfs.trusted: 301 entries. **Exist on disk: 273. Missing:
+  28.**
+- **Android runtime IS installed** (sys.android.gYABgKAOw1czN6nei
+  AT72SGO.ns, sys.android.shell.gYABgCWpLq...), contrary to the
+  earlier note's assertion. Correction recorded.
+- /apps total: 239 entries.
+
+### Where this leaves the lane
+
+- "sysmon has never started" → **UNPROVEN** (demoted from fact).
+- "whitelist-swap persistence lane CLOSED" → **WITHDRAWN**;
+  candidate selection was premature (sysmond was one candidate
+  among 273 extant whitelist entries).
+- Next (reviewer's Phase 1 order): (1) launcher-log archaeology
+  — but note the log is per-boot, so build the "ever registers"
+  table from live observation instead; (2) catalog ∩ whitelist
+  ∩ exists intersection → ranked swap candidates; (3) top
+  candidate: minimal registration-satisfying payload (create
+  the two PPS objects `(pg660)devmon/status` + `query`, then
+  logic); (4) PL1 abilities audit — ordering flip noted.
+- Outstanding: a clean stock reboot to re-mint the stock inode's
+  trust (and capture stock argv if it starts), then
+  `on -u`-equivalent baseline.
 
 ### Honesty ledger (boot 4 + close + post-review update)
 
