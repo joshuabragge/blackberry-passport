@@ -632,3 +632,67 @@ Reviewer protocol: one file, no branches. On launch:
 Pre-boot state checked: payload at whitelisted path apps:10089 555
 cksum 701257328/13702; stash = stock 3352101418/310712; backup =
 stock; boot_report.txt 0666 empty; sync done.
+
+## ROUND 7 (2026-12-19): BOOT LEG with ownership preserved — FAILED; boot-time launch diverges from on-demand launch
+
+Single-variable boot test (owner-gated), everything validated on-demand
+first (Round 5 lane + payload v2 + chain-exec fix):
+
+Pre-boot state (all verified): payload v2 (701257328/13702) at the
+whitelisted path, apps:10089 555; stock in stash AND in
+downloads/sysmond.stock.bak (both 3352101418/310712); boot_report.txt
+pre-created 0666 empty; sync.
+
+RESULT: **FAILED.** Report file still empty post-boot (mtime
+pre-reboot); no sysmon process at any check; slog signature:
+
+    05:28:55.744  PKG UNATTACHED RM=0x80 FL=A- T=30s sys.sysmon..sysmon_service
+    05:29:49.920  [BSL start mask 0x80] RUN LEVEL final - DONE
+    05:29:50.003  Error response from launcher (errno=10), skipping
+                  sys.sysmon..sysmon_service   (×2)
+    [no "Autostarting service sys.sysmon" line, no "sending launch
+     request to navigator sys.sysmon" line — both PRESENT in the
+     clean stock boot at 03:57]
+
+Abort criterion met → restored immediately (restore verified stock,
+3352101418/310712). Post-restore state this boot: pathtrust says the
+stock inode is UNTRUSTED (this boot minted the mark on our payload's
+inode — inode-binding re-confirmed) and bslauncher has dropped the
+service ("skipping"), so on-demand won't relaunch it this boot;
+a clean reboot restores both (proven at 03:57).
+
+### The divergence that matters
+
+SAME payload file, SAME path, SAME owner/mode:
+- ON-DEMAND (Round 5/6): navigator launchService → launcher →
+  "has started with pid" → payload runs (uid 100891000).
+- BOOT-TIME (this round): bslauncher autostart request →
+  "Error response from launcher (errno=10), skipping" — the error
+  arrives ~80 ms after "RUN LEVEL final", BEFORE any
+  "sending launch request to navigator sys.sysmon" line.
+
+So the boot-time launch path applies a check the on-demand path
+does not. Prime candidate (from Round 4): the launcher's
+verify_manifest subsystem — the installed package carries
+META-INF/MANIFEST.MF with a per-asset SHA-512 for native/sysmond
+(verified byte-identical to stock). Our payload mismatches that
+digest → boot-time launch refused. errno=10 (ECHILD) is
+consistent with a spawn that the launcher-side validation
+refused before fork.
+
+NOT excluded: a boot-phase-only credential/context check
+(navigator not yet ready for app launches at that instant — but
+the clean boot launched sysmond fine at the same instant, so the
+difference is the file, not the timing).
+
+### Next-step candidates (ranked)
+
+1. Offline: decode the launcher's verify_manifest call order —
+   does the boot path hash the on-disk file against MANIFEST.MF?
+2. If yes and the digest (not the RDK signature) is what's
+   checked: root-writable MANIFEST.MF update test (update the
+   native/sysmond SHA-512 to the payload's; one reboot). If the
+   RDK.SF/RDK.EC signature is verified too, this dies here.
+3. Alternative: pick a swap candidate whose package manifest we
+   can also update, or an executor outside navigator's launch
+   path (reviewer's bypass lane).
