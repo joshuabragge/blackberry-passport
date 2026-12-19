@@ -533,3 +533,61 @@ errors.
 
 **Scratch files to clean (device):** /accounts/1000/shared/
 downloads/{sha.py, sha_out.txt, sysmond_hashme.bin}.
+
+## ROUND 5 (2026-12-19): THE GATE IS OWNERSHIP/MODE — ownership-preserved swap + on-demand trigger LAUNCHED OUR PAYLOAD (uid 100891000); no reboot needed
+
+Live test, no reboot, owner-gated ("Go"):
+
+1. Pre-state: sysmond running (pid 11968733), path trusted,
+   file apps:10089 555.
+2. SWAP with ownership/mode PRESERVED: state-machine swap, then
+   chown apps:10089 + chmod 555 on the payload.
+   (previous boot-test swaps were root:root 755.)
+3. slay 11968733 → sysmond dead.
+4. Trigger: `cat /pps/services/devmon/status > /dev/null` →
+   bslauncher (pid 5382229) sent launchService to navigator:
+   `received from [5382229] msg:launchService ... entry=sysmon_service`
+   → core_start_app → core_run_app → send msg:start →
+   **"app sys.sysmon...Bhe34 has started with pid: 23449707,
+   dev_mode: no"** [core.cpp:2584].
+5. **THE PAYLOAD RAN.** Report (both files):
+   `BOOT_REPORT ts=1797655245 pid=23449707 uid=100891000
+   euid=100891000 ppid=6905976` — ppid 6905976 = /base/sbin/launcher
+   (the sys.navigator launcher). → uid = the APP UID, euid =
+   the APP UID, parent = launcher.
+6. pathtrust -t on the swapped path: UNTRUSTED (new inode, no
+   boot mark) — **and the launcher launched it anyway.** The
+   launcher does NOT consult pathtrust. The refusal gate was
+   never pathtrust.
+7. After ~30 s: bslauncher "Timeout waiting for ... to attach
+   to its service paths (Failed to launch? Crashed? Timeout too
+   short?)" + "Missing path=/pps/services/devmon/status" — the
+   payload doesn't register the PPS objects (expected).
+8. RESTORE: slay 23449707; rm payload; mv stash → sysmond;
+   chown apps:10089; chmod 555; cksum 3352101418/310712 =
+   stock. pathtrust → trusted again (the stash inode was the
+   boot-marked one). Triggered on-demand again → stock sysmond
+   back (pid 23924843). Device healthy, stock, same state.
+9. Cleanup: markers removed (/tmp/marker_boot.txt,
+   /accounts/.../marker.txt).
+
+### This closes the gate question
+
+The gate that refused all four boot-test swaps was **ownership/
+mode**: the boot-test swaps had root:root 755 (created by root
+via cp) whereas stock is apps:10089 555. With ownership
+preserved, the launcher launches our payload: uid 100891000,
+euid 100891000, parent = launcher — **a real, launcher-spawned,
+app-uid process from the whitelisted path.**
+
+Honest caveats:
+- One success. The meta-variable (ownership/mode) is inferred
+  from the only changed parameter (the payload content and the
+  trigger were identical to the boot failures except ownership/
+  mode; the boot trigger vs on-demand trigger differ too — see
+  next).
+- The BOOT leg (re-mint at boot with ownership-preserved swap)
+  is UNTESTED. It's the natural next step: boot persistence
+  with the fixed ownership/mode.
+- The app-uid = 100891000; the payload runs with the app's
+  capabilities (from the launcher's spawn).
