@@ -1,9 +1,18 @@
 # Note 65: The whitelist primitive — swap, control, boot campaign (standalone)
 
-**Status:** EXPERIMENT SERIES CLOSED — runtime legs PROVEN, boot leg
-NEGATIVE with three-instrument evidence; launcher pre-exec refusal
-identified as the surviving hypothesis. Device restored to
-hash-verified stock.
+> **SUPERSEDED VERDICTS — read ROUND 5 (authored 2026-12-19) first.**
+> Rounds 1–4 below are kept as history only. The following claims are RETRACTED:
+> - "boot leg NEGATIVE / launcher pre-exec refusal confirmed" (b517022) — RETRACTED. The refusal was **ownership/mode of the payload file**: the four boot-test swaps placed a root:root 755 file; stock is `apps:10089 555`. With owner/mode preserved the launcher spawns the payload (Round 5, uid 100891000, ppid=/base/sbin/launcher).
+> - "sysmon is STOCK-DEAD / the service has never started / lane CLOSED" (c470495) — RETRACTED (Round 3: sysmond runs on a clean stock boot, pid 11968733, uid 100891000).
+> - "PATH-PINNING RULE would have caught this" — WRONG: the path was always correct (`native/sysmond`); the gate was ownership, not path.
+> - The three-layer pathtrust framing — REPLACED by the two-gate model: (1) uid-0 exec gate (pathtrust, path-keyed, boot-frozen) and (2) launcher spawn gate (owner/mode only; the launcher never consults pathtrust — Round 5 launched an untrusted-inode payload).
+> - The boot leg is NOT closed: an ownership-preserved swap + reboot is UNTESTED (the natural next experiment).
+
+**Status (post-Round 5):** the launcher spawn gate is **ownership/mode** —
+an ownership-preserved swap (`chown apps:10089; chmod 555`) is launched
+by the launcher as uid 100891000 (Round 5, proven on-demand). The boot
+leg (same swap + reboot) is UNTESTED. Device restored to hash-verified
+stock.
 **Lineage:** note 64 addenda 4–7 (history); this note is the clean
 statement.
 **Branch:** sessions/session-64-phase0 (PR #83)
@@ -591,3 +600,35 @@ Honest caveats:
   with the fixed ownership/mode.
 - The app-uid = 100891000; the payload runs with the app's
   capabilities (from the launcher's spawn).
+
+## ROUND 6 — note-65 retraction pass + boot-leg payload v2 staged (2026-12-19)
+
+Reviewer-ordered retractions installed as a banner on this note:
+- "pre-exec refusal confirmed" (b517022) — RETRACTED (gate = ownership/mode).
+- "sysmon STOCK-DEAD / lane CLOSED" (c470495) — RETRACTED (Round 3).
+- "PATH-PINNING RULE would have caught this" — WRONG (path was right;
+  gate was ownership).
+- Three-layer pathtrust framing → two-gate model: uid-0 exec gate
+  (pathtrust) + launcher spawn gate (owner/mode only).
+- Boot leg NOT closed — ownership-preserved swap + reboot = UNTESTED.
+
+### Boot-leg payload v2 (tools/device-probes/bootleg_payload.c)
+
+Reviewer protocol: one file, no branches. On launch:
+1. append BOOT_REPORT (uid/euid/gid/ppid/cwd) to the PRE-CREATED 0666
+   /apps/.../native/boot_report.txt (fallback /tmp/marker_boot.txt), fsync;
+2. ability probes (errno only): open /dev/mem, /dev/kmem,
+   procmgr_ability(INTERRUPT / MEM_PHYS / SPAWN_SETUID) → all EPERM or
+   EINVAL (rc=22) from the app-uid context — **measured from inside a
+   launcher-spawned boot-slot context** (Round 5 context; E1 from a
+   boot-slot payload still SIGILL: e1_probe signaled sig=4);
+3. chain-exec the stock stash via execve(STASH, argv, environ) so
+   sysmond keeps running. (First attempt with envp={NULL} failed: stock
+   sysmond SIGSEGVs without the launcher env — environ fix verified
+   on-demand: post-chain stock sysmond alive, pid 26185835.)
+4. On-demand validation passed end-to-end before the reboot (payload
+   ran, probes recorded, chain-exec brought stock sysmond back).
+
+Pre-boot state checked: payload at whitelisted path apps:10089 555
+cksum 701257328/13702; stash = stock 3352101418/310712; backup =
+stock; boot_report.txt 0666 empty; sync done.
