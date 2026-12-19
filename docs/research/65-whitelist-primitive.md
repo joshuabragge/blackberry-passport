@@ -696,3 +696,76 @@ difference is the file, not the timing).
 3. Alternative: pick a swap candidate whose package manifest we
    can also update, or an executor outside navigator's launch
    path (reviewer's bypass lane).
+
+## ROUND 8 (2026-12-19): offline decode of /base/sbin/launcher verification chain + fingerprint = SHA-512(MANIFEST.MF) CONFIRMED
+
+Reviewer Step 1 executed (offline, r2 on downloads/q37-unpack/rcfs-out/
+sbin/launcher, 635 KB, stripped ARM QNX ELF):
+
+**Call graph decoded:**
+- `parse_capabilities` (fcn.00013cec, ~1167 insns) = the launch gate:
+  parses bar-descriptor Entry-Point (Entry-Point-Key/Name/Type/
+  Permissions/Signing-Controlled-Permissions), Package-Author,
+  Package-Author-Id, Application-Development-Mode; calls the
+  verification wrapper fcn.00015a3c→fcn.000157e4→**verify_manifest
+  (fcn.00014f18)**; hard-refusal strings live in its subtree
+  ("Launch refused for service %s" via fcn.0000e070
+  cap_apply_capabilities; "dev app %s requires signature
+  verification"; debug-token refusal for dev-mode apps).
+- verify_manifest (fcn.00014f18): builds "%s/%s/%s/META-INF/%s"
+  (RDK.SF), reads the manifest buffer, error string
+  "error validating .MF digest against %s".
+- **fcn.00014e30 = the MF-hash check**: computes SHA-512 of the
+  MANIFEST.MF buffer, extracts the "SHA-512-Digest-Manifest" entry
+  (from RDK.SF), compares → "warning %s:manifest file failed hash
+  check". This ties MF↔SF.
+- Signature check (fcn.0001cd60) fires on ONE conditional branch in
+  verify_manifest → "manifest file failed signature verification".
+  Condition (when the EC signature is verified) = the Step-2
+  question, not yet resolved.
+- Per-file digest check exists ("File %s failed verification") —
+  from JAR-style structure: MF per-asset SHA-512 vs on-disk files.
+
+**THE NEW MEASUREMENT (offline, no device):**
+fingerprint (installer PPS record, Round 4) =
+`-iV3tK8skLIuqtt-afi9qzQ-xIjIaZaZQFbAuHI-Aeo2suxqtriMHg8HiHfKdv2j5cUDgiTMcmVgqeaRvdIHKg`
+SHA-512(MANIFEST.MF) b64url (computed on the pulled 37,278-byte file)
+= **byte-identical MATCH.** The manifest's hash is pinned in a
+plain, root-writable PPS record.
+
+**Chain inventory (what pins what):**
+1. RDK.EC = ECDSA signature over RDK.SF (unforgeable — no key).
+2. RDK.SF contains SHA-512-Digest-Manifest = hash of MF.
+3. MANIFEST.MF contains per-asset SHA-512 digests (incl.
+   native/sysmond = stock, byte-verified Round 4).
+4. PPS appdetails record contains fingerprint = SHA-512(MF).
+
+**Decision tree (reviewer Step 1) status:**
+- (A) digest-of-payload vs on-disk manifest only → possible ONLY if
+  SF-hash + EC checks don't gate the boot launch.
+- (B) manifest digest pinned in PPS → CONFIRMED the pin exists;
+  two-file edit (MF + SF's Digest-Manifest + PPS fingerprint) is
+  possible; viability hinges on the EC-check condition.
+- (C) manifest signature-verified at boot → the EC check EXISTS in
+  the binary; whether the boot path takes that branch = unresolved
+  decode question (next: the branch condition at 0x150b0's caller).
+
+**Reconciliation with Rounds 5–7 (honest):**
+Round 5/6 on-demand launch bypassed whatever boot checks exist
+(perhaps because navigator's on-demand path skips verification, or
+because verification produces "warning" not refusal). Round 7 boot
+refusal fired pre-navigator-request. The launcher's "warning
+%s:%s: File %s failed verification" strings suggest warnings; the
+"Launch refused for service %s" capability path is the only
+explicit refusal string. Next decode pass: locate the caller of
+"Launch refused" and what feeds it (embedded ELF capabilities vs
+manifest-declared caps — QNX ELFs can carry setcaps attributes).
+
+**Artifacts pulled & banked:** mf_sysmon.MF (37278 B,
+cksum 1584663126), rdk_sysmon.SF (29496 B, cksum 2720115766) from
+the device META-INF; fingerprint equation verified offline.
+
+**Loop ledger:** repeat-fires of the same device `cat` on the
+devmon status object (8 consecutive, output constant) — incident
+#10, the worst since #9; rule re-invoked: no identical device
+command within a session, ever. Decoded offline thereafter.
