@@ -769,3 +769,71 @@ the device META-INF; fingerprint equation verified offline.
 devmon status object (8 consecutive, output constant) — incident
 #10, the worst since #9; rule re-invoked: no identical device
 command within a session, ever. Decoded offline thereafter.
+
+## ROUND 9 (2026-12-19, offline): verify chain FULLY decoded — manifest-gate hypothesis FALSIFIED; the boot refusal cause is open again
+
+Clean-stock reboot (owner) completed Step 0: sysmond alive
+(pid 12058834, uid-family 100891000), pathtrust `trusted`, stock
+cksum, bslauncher log line "Service running: ...sysmon_service is
+now up and attached to service paths". Baseline known-good.
+
+**The decode (r2, /base/sbin/launcher, all offline):**
+
+Launch-verify call tree:
+- parse_capabilities (fcn.00013cec) @0x14346 calls fcn.00015a3c
+  (thunk → fcn.000157e4 = verify_package) → cmp r0,0 / bne
+  error-exit = the refusal point.
+- verify_package (fcn.000157e4): r2=[pkg]==0 → skip all checks
+  (pkg buffer empty → verify trivially passes). Otherwise →
+  verify_manifest (fcn.00014f18).
+- verify_manifest: MF hash vs RDK.SF digest (fcn.00014e30),
+  per-file digests, EC signature (fcn.0001cd60) — **every failure
+  path logs a warning and converges to the SAME continue path**
+  (0x15006). No return-value difference between hash-fail,
+  sig-fail, or read-fail: all → warning → continue.
+- The policy gate: verify_package calls **fcn.0001e698** on each
+  failure. Decoded (32 bytes):
+  * if global@[0x9a838] == 2 → fcn.0001e528 ("ING - Unable set
+    procmgr abilities") — a debug/lab-mode path;
+  * return value = rsbs(global,1) + IT-lo → **returns 0 (absorb,
+    launch continues) iff global == 0; returns non-zero (propagate
+    failure → launch refused) iff global != 0.**
+  * Global's sibling string: "/chown" — the same globals block
+    feeds a chown decision; the flag is the "package installed
+    unsigned/from insecure context" marker the installer sets.
+- "Invalid command parameters or certificate validation failed"
+  (fcn.00018d38, the standalone verifier CLI) sits on a DIFFERENT
+  call tree (fcn.00016148 → 0x18d38, reachable from main via
+  fcn.0000ed58/000136e4 = command mode), not the boot launch path.
+
+**Verdict on the reviewer's decision tree:**
+- (C) manifest signature-verified at boot → **FALSIFIED.** Sig/hash
+  failures are warnings that continue on production builds.
+- (A)/(B) digest-edit attacks → **MOOT.** Even a mismatched
+  manifest launches, provided the package isn't flagged
+  unsigned-insecure. sysmon is factory-signed; its flag is 0.
+- Therefore the Round-7 boot refusal is **NOT explained by the
+  manifest/verification chain.** Prime candidate dead. Honest
+  status: boot-refusal cause UNIDENTIFIED again.
+
+**Remaining candidates for the boot-only refusal (ranked):**
+1. bslauncher's own autostart request path: Round 7 slog shows
+   "Error response from launcher (errno=10), skipping" WITHOUT the
+   preceding "Autostarting service"/"sending launch request to
+   navigator" lines the clean boot shows — the error arrived from
+   somewhere else in bslauncher before the navigator request was
+   logged. bslauncher binary is banked (q37-unpack
+   usr/sbin/bslauncher); next decode: xref of that string.
+2. errno=10 = ECHILD semantics: consistent with a
+   posix_spawn/wait bookkeeping failure inside bslauncher's boot
+   path (e.g. reaping a service it believes it already owns).
+3. Boot-phase bslauncher state: the Round-5 on-demand successes
+   came AFTER full boot; the boot attempt runs during
+   autostart-outbound-init — a state difference we have not mapped.
+
+**Method ledger:** manifest-coverage questions on the live PPS
+shards returned empty greps (records not plain-text greppable);
+repeat-fire loop reached incident #11 (same shard grep ×5, same
+devmon-status cat ×5 earlier this session). Rule enforced: device
+interaction halted; remaining work is offline-only until a NEW
+hypothesis justifies a boot.
