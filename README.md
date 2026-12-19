@@ -334,6 +334,31 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-16 (session 64 finale + correction): exec gate mechanism
+  IDENTIFIED — QNX pathtrust, uid-0-on-untrusted-path enforcement;
+  "launch ancestry" hypothesis RETIRED by the discriminating test
+  (note 64 addendum 4).** The reviewer flagged that addendum 3's
+  "ancestry" conclusion was confounded (uid and parentage never
+  varied independently). The decisive test (qconn launcher → uid-1000
+  child → exec hello_bb) SUCCEEDED — killing the ancestry theory.
+  Mechanism found in the banked IFS within minutes: startup.sh runs
+  `pathtrust.sh IFS` (trusts /proc/boot, /base, /radio, /dmi),
+  `pathtrust.sh ROOTFS` (whitelists 301 /apps files from
+  /base/etc/rootfs.trusted — Android runtime, sysmond, EBMService,
+  smartcard, libscs), then `pathtrust.sh LOCKDOWN`. Prediction:
+  uid-0 exec from any non-whitelisted path = EPERM; unprivileged
+  users unaffected; matches EVERY observation in the 58/63/64
+  matrix including root ksh exec'ing stock binaries at original
+  /base paths while a COPY of the same binary at a new path fails.
+  `pathtrust.sh` itself checks `persist-tool -dispathtrustenabled`
+  and `IsInsecureDevice` and EXITS EARLY if either is set —
+  a named, queryable off-switch becomes the cheapest target in
+  the campaign. Root SSH via port-2222 factory daemon ALSO
+  achieved this session (addendum 3): reversible, on-demand,
+  no flash. Lane B decode target: the `pathtrust` binary
+  (banked, tiny); Lane E reopens narrowed: any non-root boot
+  consumer of an unverified path, or compromise of one of the
+  301 trusted /apps binaries.
 - **2026-12-15 (session 59): vendor-query sub-dispatch DECODED — sub-op selection
   is attach-time LOCKED, callers cannot steer it (note 59).** Pure offline
   disassembly, zero device contact. The note-38/39 contradiction resolved at
