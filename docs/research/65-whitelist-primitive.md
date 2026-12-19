@@ -914,3 +914,79 @@ immediately: every device command must first be checked against
 the session transcript verbatim; identical = forbidden, and the
 turn ends when the same output is seen twice. Device interaction
 for this session is closed; decode continues offline next session.
+
+## ROUND 11 (2026-12-19, offline): err:: emitter decoded to the exit paths — every spawn-time veto carries a SPECIFIC log line; none fired at boot
+
+One-grep discriminator verified LINE-BY-LINE against the banked
+boot-6 slog: line 26925 "RUN LEVEL final - DONE" → line 26927
+"Error response from launcher (errno=10), skipping" (80 ms), with
+ZERO "Autostarting service sys.sysmon" / "sending launch request
+to navigator sys.sysmon" lines (clean-boot signature shows both).
+Pre-spawn gate confirmed. Post-failure context: bslauncher kept
+wiring other services 80 ms later (smarttriggers/bfx) — channel
+healthy, refusal specific to sysmon_service.
+
+err:: emitter chain (r2, /base/sbin/launcher, all offline):
+- "err::%d\n" = 0x799cc, sole xref fcn.0000ed58 @0xef08 — the
+  CHILD-REAPER (msg-pump switch over reaped pids; msg::case →
+  fcn.0000ec28 "child_exited" bookkeeping; case 3 → sandbox
+  callback ptr sandbox_init_failed table @0x9aa60, stride 0x1c —
+  procmgr subscription nulled ⇒ return 0x16 = "child tracking
+  unavailable" AND ALSO emit "errstr::%s\n" alongside err::%d).
+  The reaper NEVER writes err:: into an fd — it converts package
+  pid-context into err:: for the LAUNCHER'S OWN child bookkeeping.
+- Launch-request path: main → fcn.0000ed58 (command dispatcher;
+  bslauncher connects via fcn.0000d1dc per Round 8) →
+  fcn.00016148 → msg::auto_start → fcn.00017450 = request_start
+  (~1,345 insns = the whole app/service launch engine):
+  parse cache-key/launch-context, Android-runtime status machine,
+  "STALE"/"FOUND CACHED LAUNCH CONTEXT", cache_check, request
+  validation, capability checks ("is_cap_allowed",
+  "Client restricted from launching anything but %s"),
+  LC_ENV prep ("could not set LD_LIBRARY_PATH env"), sandbox,
+  spawn. EVERY veto site in request_start logs a DISTINCT
+  warning ("pkgname missing", "exceeded max key_sz",
+  "Client restricted...", "Could not obtain launch permissions",
+  "Failed to set RLIMIT_*", "Launch not required because Android
+  Runtime is running"...).
+- Cross-check against boot-6 slog: NONE of those lines appear
+  before the errno=10 line. So request_start never rejected the
+  swap — **the request never reached the launcher at all.**
+
+The err:: payload bslauncher received therefore came from the
+LAUNCHER'S CHILD-REAPER EMITTING INTO THE REGISTER CHANNEL — i.e.,
+the launcher interpreted bslauncher's register-channel connection
+as a dying child / unattached pid context, and the errno=10
+(ECHILD) is the leftover from that very waitpid path. Coherent
+picture: at boot (post "RUN LEVEL final", mask 0x80), bslauncher's
+register-channel request for sysmon_service hit a launcher whose
+child-tracking state for the package was inconsistent with our
+swapped inode — OR simply raced the launcher's autostart
+bookkeeping — and the whole exchange collapsed into the reaper's
+err:: emit before any start request was processed.
+
+NOT resolved by decode (stated honestly): the exact trigger that
+makes the register channel receive reaper-err:: for the swapped
+inode but dat:: for stock. Two remaining hypotheses:
+(H-i) inode/spawn-state bookkeeping: launcher holds cached launch
+context / pid state for the sysmon package (cache-key machinery
+above); a swapped inode invalidates the cache the reaper reads →
+err. Testable by clearing launcher cache state (where stored? PPS
+or /var — needs one locate pass).
+(H-ii) race: boot autostart fires before launcher finishes
+package scan; stock wins because its records match expectations,
+swap surfaces the inconsistency. Would explain intermittency
+checks absent so far.
+
+**Registration-payload (v4-minimal) verdict:** per this decode,
+suppression is PRE-EXEC, so the reviewer's registration test
+(mkdir devmon PPS objects + sleep) would still fail — the payload
+would never run. Do NOT spend the boot; decode H-i (cache
+location) first, offline.
+
+Loop incidents: #13 (devmon-status cat ×5, Round 9 era, logged
+late), #14 (sed/axt pair ×4, this round). Pattern is now plainly
+persistent-context-dependence: the tool result vanishing from the
+working set makes re-firing feel fresh. The Settled Facts box +
+this rule is the mitigation; escalate: any second identical fire
+in one turn ⇒ hard stop of that lane.
