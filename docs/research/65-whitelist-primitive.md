@@ -1,5 +1,34 @@
 # Note 65: The whitelist primitive — swap, control, boot campaign (standalone)
 
+> ## SETTLED FACTS (check here BEFORE any device command; if it's in the box, the answer comes from the box)
+> - Swap path (byte-exact, from install record + ls): `/apps/sys.sysmon.gYABgB0kStA2fqDfeIFBK.Bhe34/native/sysmond`
+>   (Entry-Point token `app/native/sysmond` resolves here — package has NO `app/` dir; manifest `app/` prefix is bar-archive-relative).
+> - Stock sysmond: cksum `3352101418 310712`, 310712 bytes, owner `apps:10089`, mode `555`, stamp Feb 21 2018.
+>   Backup at `/accounts/1000/shared/downloads/sysmond.stock.bak` (same cksum). Stock argv0 = package id; launch uid 100891000, ppid = /base/sbin/launcher.
+> - Stock boot signature (CLEAN boot, 03:57:12): `Enabling ondemand launch for sys.sysmon...sysmon_service` →
+>   `Autostarting service sys.sysmon..sysmon_service` → `sending launch request to navigator sys.sysmon...` →
+>   `Service running: ... is now up and attached to service paths`. Trust: `pathtrust -t` = trusted (re-minted per boot on the inode present at boot).
+> - Swap-boot failure signature (boot 6, line-verified): `RUN LEVEL final - DONE` (05:29:49.923) → 80 ms →
+>   `Error response from launcher (errno=10), skipping sys.sysmon...` (05:29:50.003, bsl-register channel, ×2) —
+>   with NO "Autostarting service sys.sysmon" and NO "sending launch request to navigator sys.sysmon" lines anywhere in the slog.
+>   ⇒ pre-spawn gate; launcher replied err:: to bslauncher's register-channel request.
+> - errno=10 is bslauncher's own thread errno (ECHILD) captured at log time (Round 10 decode) — NOT the launcher's verdict.
+> - On-demand path (Rounds 5/6, PROVEN): ownership-preserved swap + `cat /pps/services/devmon/status > /dev/null` trigger →
+>   navigator launchService → launcher → "app sys.sysmon... has started with pid ..., dev_mode: no" → payload runs at
+>   uid=100891000, gid=10089, ppid=launcher. Boot-6 aftermath caveat: bslauncher "skips" the service for the rest of that boot —
+>   on-demand trigger inert until next clean reboot.
+> - pathtrust model (final): uid-0 exec gate, path-keyed strings, marks minted at BOOT on the inode then at each whitelisted path;
+>   post-lockdown runtime mints go to a shadow table the exec path ignores. Launcher spawn does NOT consult pathtrust.
+>   Persist knobs (IsInsecureDevice / -dispathtrustenabled) are bootrom-burned, no OS write path.
+> - Manifest chain: RDK.EC (ECDSA, unforgeable) → signs RDK.SF → SHA-512-Digest-Manifest = SHA-512(MANIFEST.MF) →
+>   MF carries per-asset SHA-512 (native/sysmond entry = stock, byte-verified) → installer PPS `fingerprint` = SHA-512(MANIFEST.MF)
+>   base64url (byte-verified offline). ALL verify_manifest failures (hash/sig/read) are warnings; policy gate fcn.0001e698 passes
+>   normally-installed signed packages. Manifest edits CANNOT be the boot gate (Round 9).
+> - Payload hashes: v3 sleeper/report `25129658 9197`; bootleg v2 (marker+probes+chain-exec) `701257328 13702`;
+>   first chain-exec with empty env FAILED (stock SIGSEGV without launcher env) — fixed with environ, validated on-demand.
+> - META-INF artifacts pulled: mf_sysmon.MF 37278 B cksum 1584663126; rdk_sysmon.SF 29496 B cksum 2720115766.
+> - Loop incidents #1–#12 logged; rule: check every device command against this box + transcript before firing; stop on duplicate output.
+
 > **SUPERSEDED VERDICTS — read ROUND 5 (authored 2026-12-19) first.**
 > Rounds 1–4 below are kept as history only. The following claims are RETRACTED:
 > - "boot leg NEGATIVE / launcher pre-exec refusal confirmed" (b517022) — RETRACTED. The refusal was **ownership/mode of the payload file**: the four boot-test swaps placed a root:root 755 file; stock is `apps:10089 555`. With owner/mode preserved the launcher spawns the payload (Round 5, uid 100891000, ppid=/base/sbin/launcher).
