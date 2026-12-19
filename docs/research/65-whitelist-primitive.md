@@ -320,22 +320,63 @@ FLAGGED for re-test on the next clean boot.
   earlier note's assertion. Correction recorded.
 - /apps total: 239 entries.
 
-### Where this leaves the lane
+### ROUND 3 (2026-12-19): clean stock boot — sysmond RUNS; "stock-dead" is DEAD; trust re-minted (inode-bound CONFIRMED)
 
-- "sysmon has never started" → **UNPROVEN** (demoted from fact).
-- "whitelist-swap persistence lane CLOSED" → **WITHDRAWN**;
-  candidate selection was premature (sysmond was one candidate
-  among 273 extant whitelist entries).
-- Next (reviewer's Phase 1 order): (1) launcher-log archaeology
-  — but note the log is per-boot, so build the "ever registers"
-  table from live observation instead; (2) catalog ∩ whitelist
-  ∩ exists intersection → ranked swap candidates; (3) top
-  candidate: minimal registration-satisfying payload (create
-  the two PPS objects `(pg660)devmon/status` + `query`, then
-  logic); (4) PL1 abilities audit — ordering flip noted.
-- Outstanding: a clean stock reboot to re-mint the stock inode's
-  trust (and capture stock argv if it starts), then
-  `on -u`-equivalent baseline.
+Clean stock reboot, then:
+
+**1. Trust re-minted.** `pathtrust -t` on the sysmond path says
+**trusted** again (after the previous boot's untrusted state).
+Boot-time trust binds the inode present at boot: our payload's
+inode was marked during boot 4; after the restore, the stock
+inode was unmarked until this clean boot re-ran rootfs.trusted.
+**Addendum-7's "path-keyed" claim is superseded: boot-time
+marks follow the INODE at the whitelisted path.**
+
+**2. sysmond RUNS on a clean stock boot.**
+- `pidin ar`: pid 11968733, name `sys.sysmon.gYABgB0kStA2fqDfe
+  IFBK.Bhe34`; `/proc/11968733/exefile` owner = uid **100891000**
+  (app uid); cmdline argv[0] = the package name.
+- bslauncher slog sequence (03:57:11–13):
+  `Enabling ondemand launch for sys.sysmon...sysmon_service` →
+  `Autostarting service ...` → `sending launch request to
+  navigator ...` → `Service running: ... is now up and attached
+  to service paths`.
+- sysmond's own slog: "Starting sysmond service (FIB=15)",
+  "DataRecorder: current db version 5", "27 categories",
+  "DisplayMonitor: display count 2", etc. — a healthy run.
+
+**3. Direct exec (root) diagnostics — the binary's own error
+line:**
+- plain: SIGSEGV (timing/moment of exec).
+- with the launcher's env (LD_LIBRARY_PATH=.../native/lib:...,
+  SOCK_SO_SETFIB=15): RC=1, slog: "Starting sysmond service
+  (FIB=15)", "Failed to open database with flags (32774):
+  _startup_data/sysmon2.db", "Failed to open sysmond
+  database." → the service needs the app's startup-data domain
+  (cwd/_startup_data), which a root exec does not provide.
+
+**4. What the four negative swap boots meant (re-read):**
+the same PKG UNATTACHED line appears on a clean boot — followed
+~49 s later by "Enabling ondemand launch" → autostart →
+attached. On the swap boots the sequence ended with
+"Error response from launcher (errno=10), skipping": a launch
+request went out and came back an ERROR. The launch goes
+through NAVIGATOR (not bslauncher's own exec) — so the gate
+that refused our payload sits in the navigator-side app launch,
+not in bslauncher.
+
+### Consequences
+
+- "sysmon has never started" / "stock-dead" / lane CLOSED:
+  ALL WITHDRAWN (they were wrong).
+- We NOW HAVE the pinned baseline the path-pinning rule
+  demanded: stock sysmond runs on clean boot, uid 100891000,
+  launched via navigator from the whitelisted path.
+- The remaining puzzle for swap #2: what makes navigator's
+  launch return an error for a replaced binary — and the
+  reviewer's registration-satisfying payload (create
+  (pg660)devmon/status + query, then logic) is now testable
+  against a WORKING baseline.
 
 ### Honesty ledger (boot 4 + close + post-review update)
 
