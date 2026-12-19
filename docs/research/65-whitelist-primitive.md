@@ -460,3 +460,76 @@ Restores a root-capable SFTP channel without the 2222 daemon.
   note is merged (device back to stock, verified).
 - Boot signature for any future re-test: the errno=10 pair in
   bslauncher's slog is the fingerprint of the launcher refusal.
+
+## ROUND 4 (2026-12-19): the launcher's verification subsystem FOUND; manifest SHA-512 digest VERIFIED against stock; launch path decoded to navigator→launcher
+
+The clean-boot success sequence (bslauncher → navigator
+launchService → core queue → launcher spawns → "app ... has
+started with pid ... dev_mode: no" → attached) mapped the live
+launch path. The binaries are banked offline:
+
+**sbin/launcher (635 KB) strings — a verification subsystem:**
+- verify_manifest, verify_manifest_digest, parse_manifest,
+  "%s/%s/%s/META-INF/MANIFEST.MF", MANIFEST_%c%c.bbr
+- "warning %s:%s: File %s failed verification: %s."
+- "warning %s:%s: Manifest failed verification."
+- "warning %s:signature failed verification"
+- "warning %s:manifest file failed hash check"
+- "warning %s:manifest file failed signature verification"
+- "dev app %s requires signature verification"
+- "Application-Development-Mode", "a valid debug token is
+  required to launch development mode application"
+- "capability %s was denied. Launch refused for this
+  application"
+- "Launch refused for service %s"
+- batch verification ("performing batch verification",
+  "starting background verification") — install-time checks.
+- SHA-512-Digest-Manifest, hu_* crypto (RSA/ECDSA/CMS) symbols.
+
+**The package's META-INF on device:**
+- MANIFEST.MF (37,278 B) — per-asset entries:
+  `Archive-Asset-Name: native/sysmond`
+  `Archive-Asset-SHA-512-Digest: 2AeNHj0WyPNjdk1SlujgL-eVcA
+  cOf3A7Av-7AvQfDpxPCiu6F3-ZkrdapnoB3otQg7XJkz8ogwGYCnumfxcTGg`
+  `Archive-Asset-Type: Qnx/Elf`
+- RDK.SF (29,496 B) + RDK.EC (675 B) — signature block files
+- MANIFEST_*.bbr (localized manifests, one per locale)
+- No MANIFEST.RDK.
+
+**DIGEST VERIFIED (the important measurement):** computed
+SHA-512 of the stock native/sysmond on-device via python3.2:
+`2AeNHj0WyPNjdk1SlujgL-eVcAcOf3A7Av-7AvQfDpxPCiu6F3-ZkrdapnoB3
+otQg7XJkz8ogwGYCnumfxcTGg` — **byte-identical to the manifest
+record.** So the launcher has a per-file digest to check
+against, and we verified it matches stock.
+
+**The signature chain is signed:** RDK.SF/RDK.EC cover the
+manifest (CMS/ECDSA symbols exist in the launcher). Editing the
+digest in MANIFEST.MF would break the signature → the digest
+cannot be trivially patched.
+
+**QNX errno 10 = ECHILD** ("Error response from launcher
+(errno=10)") — the launcher returned "no child": consistent
+with a spawn that died pre-main or a launch the launcher
+refused after spawning. Still ambiguous which.
+
+**Open candidates for the swap refusal (to test next):**
+1. The launcher verifies the on-disk file against the manifest
+   digest at launch (→ a digest mismatch is the refusal).
+2. OWNERSHIP/MODE: our swap made the file root:root 755; the
+   stock file is apps:10089 555. The launcher may check the
+   package file's owner/mode (a cheap retest: swap with owner/
+   mode preserved).
+3. A permission/capability check ("Launch refused for service
+   %s") — the manifest's caps vs the running context.
+
+**Next cheap live test (no reboot needed):** sysmond is running
+now, the service file can be swapped, killed (slay), and the
+on-demand path triggered (bslauncher intercepts PPS path
+access and sends launchService to navigator) — same trigger,
+full log visibility. Candidates tested in one session: owner/
+mode-preserved swap; a benign executable (hello_bb) to compare
+errors.
+
+**Scratch files to clean (device):** /accounts/1000/shared/
+downloads/{sha.py, sha_out.txt, sysmond_hashme.bin}.
