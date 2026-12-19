@@ -990,3 +990,33 @@ persistent-context-dependence: the tool result vanishing from the
 working set makes re-firing feel fresh. The Settled Facts box +
 this rule is the mitigation; escalate: any second identical fire
 in one turn ⇒ hard stop of that lane.
+
+---
+
+## FINAL VERDICT (2026-12-19) — LANE CLOSED per ADR-0017
+
+The whitelist-swap boot-persistence lane is closed under the
+three-step cap. Terminal states reached:
+
+- Runtime legs: PROVEN and retained as the campaign's code-execution
+  mechanism (on-demand, per-session re-arm via root; uid 100891000,
+  launcher-spawned; arbitrary content).
+- Boot leg: CLOSED-NEGATIVE for this build. The boot-time refusal is
+  pre-spawn, in the launcher's child-tracking/reaper path; every
+  named, editable guard (MF/SF/EC/PPS fingerprint/cache-key) passes
+  identically for stock and swapped boots, so no satisfy-the-guard
+  write exists at our current resolution. Re-openable only on new
+  evidence (community RE, another train's build).
+
+Decode assets banked for future work: full verify-chain call graph
+(Rounds 8–9), err:: emitter anatomy (Rounds 10–11), cache-key
+machinery (Round 11), MANIFEST.MF/RDK.SF artifacts, Settled Facts box.
+
+Campaign pointer: ADR-0016's PL1 abilities audit is the only
+remaining gate. First data already exists from the Round-6 in-payload
+probes (SIGILL persists in launcher context; /dev/mem EPERM;
+procmgr_ability EINVAL-form). Next session opens there.
+
+Stopping condition was declared before the final decode step and
+held: "locate the guard's data source; satisfyable → present option,
+default close; not → close." It resolved to close.

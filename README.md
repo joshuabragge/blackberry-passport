@@ -334,6 +334,8 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-19 (sessions 64–65): whitelist primitive FULLY MAPPED and boot-persistence lane CLOSED (note 65, ADR-0017).** Proven: arbitrary code exec at a whitelisted path (RC=42 control); launcher-spawned app-uid execution with owner/mode preserved (uid 100891000, ppid=launcher); rename-stash technique for image-locked binaries; runtime re-arm via root on demand. Falsified with evidence: manifest/EC gate (all verify failures are warnings for signed packages), errno=10 as launcher verdict (it's bslauncher's own ECHILD), fingerprint-vs-MF as discriminator (passes in both boots). Closed-negative: boot-time swap persistence — refusal is pre-spawn in the launcher's child-tracking path with no named, editable guard; re-openable only on new external evidence. Decode assets banked: full launcher verify-chain call graph, err:: emitter anatomy, cache-key machinery, MANIFEST.MF/RDK.SF artifacts, Settled Facts box. Campaign exits to the PL1 abilities audit (ADR-0016) — the last gate before kernel-takeover handoff.
+
 - **2026-12-16 (session 64 finale + correction): exec gate mechanism
   IDENTIFIED — QNX pathtrust, uid-0-on-untrusted-path enforcement;
   "launch ancestry" hypothesis RETIRED by the discriminating test
