@@ -34,15 +34,16 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <sys/neutrino.h>
+#include <sys/sysmgr.h>
 #include <unistd.h>
 
 #define MAGIC 0x4C4E5558ULL /* "LNUX" little-endian */
 
-static uint32_t rd_cycles(void)
+static uint32_t rd_ticks(void)
 {
-    uint32_t v;
-    __asm__ volatile("mrc p15, 0, %0, c9, c13, 0" : "=r"(v));
-    return v;
+    /* ClockCycles (CLOCKTHREAD_LAST_SPONENTOP tick counter) — a memory
+       read in QNX's syspage page, no PMU/CP15 trap risk. */
+    return (uint32_t)ClockCycles();
 }
 
 int main(int argc, char **argv)
@@ -59,28 +60,44 @@ int main(int argc, char **argv)
         printf("TCTL_IO rc=%d errno=%d\n", rc, errno);
         fflush(stdout);
 
+        /* MAP_PHYS offsets must also be page-aligned; round down and index */
+        unsigned long long pbase = page & ~(unsigned long long)0xFFFULL;
         volatile uint32_t *p = mmap(0, 0x1000,
                                     PROT_READ | PROT_WRITE | PROT_NOCACHE,
-                                    MAP_PHYS | MAP_PRIVATE, NOFD, page);
+                                    MAP_PHYS | MAP_PRIVATE, NOFD, pbase);
         if (p == MAP_FAILED) {
             printf("mmap failed errno=%d\n", errno);
             return 1;
         }
-        printf("mapped phys %llx -> %p\n", page, (void *)p);
+        unsigned widx = (unsigned)((page & 0xFFFULL) / 4);
+        printf("mapped phys %llx -> %p (word idx %u)\n",
+               pbase, (void *)p, widx);
         fflush(stdout);
 
-        p[0] = (uint32_t)MAGIC;
-        p[1] = rd_cycles();
-        p[2] = 0xDEADBEEF;      /* secondary marker, write ordering check */
+        p[widx] = (uint32_t)MAGIC;
+        p[widx + 1] = rd_ticks();
+        p[widx + 2] = 0xDEADBEEF;      /* secondary marker, write ordering check */
         __asm__ volatile("dsb" ::: "memory");
 
-        printf("MAGIC written; entering masked spin\n");
+        printf("MAGIC written; readback w0=%08x w1=%08x w2=%08x\n",
+               p[widx], p[widx + 1], p[widx + 2]);
         fflush(stdout);
+        sleep(1);
 
+        /* Deterministic warm reset via QNX's own reboot path (DRAM stays
+           powered — the property E4.2 depends on). The masked-spin +
+           watchdog design was dropped: the petter runs on another CPU,
+           so the watchdog likely never fires and a hang forces a cold
+           power-cycle, which makes DRAM retention untestable. */
+        printf("rebooting (warm)\n");
+        fflush(stdout);
+        sleep(1);
+        sysmgr_reboot();
+
+        /* not reached; fallback: masked spin */
         __asm__ volatile("cpsid if");
         for (;;)
             __asm__ volatile("nop");
-        /* not reached */
     }
 
     if (strcmp(phase, "phase2") == 0) {
@@ -89,8 +106,11 @@ int main(int argc, char **argv)
             printf("open /dev/mem failed errno=%d\n", errno);
             return 1;
         }
-        /* mmap the phys page read-only via /dev/mem */
-        off_t base = (off_t)page;
+        /* mmap the phys page read-only via /dev/mem. MUST be page-aligned:
+           mmap offsets must be multiples of the page size, so round the
+           physical address DOWN to its 4 KiB boundary and index back in. */
+        off_t base = (off_t)(page & ~(unsigned long long)0xFFFULL);
+        unsigned idx = (unsigned)((page & 0xFFFULL) / 4);
         volatile uint32_t *p = mmap(0, 0x1000, PROT_READ,
                                     MAP_SHARED, fd, base);
         if (p == MAP_FAILED) {
@@ -99,13 +119,13 @@ int main(int argc, char **argv)
             return 1;
         }
         printf("PHASE2 phys=%llx w0=%08x w1=%08x w2=%08x\n",
-               page, p[0], p[1], p[2]);
-        printf(p[0] == (uint32_t)MAGIC ? "RESULT: MAGIC FOUND\n"
-                                        : "RESULT: MAGIC ABSENT\n");
+               page, p[idx], p[idx + 1], p[idx + 2]);
+        printf(p[idx] == (uint32_t)MAGIC ? "RESULT: MAGIC FOUND\n"
+                                          : "RESULT: MAGIC ABSENT\n");
         fflush(stdout);
         munmap((void *)p, 0x1000);
         close(fd);
-        return p[0] == (uint32_t)MAGIC ? 0 : 3;
+        return p[idx] == (uint32_t)MAGIC ? 0 : 3;
     }
 
     fprintf(stderr, "unknown phase\n");

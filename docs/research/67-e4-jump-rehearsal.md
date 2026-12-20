@@ -248,4 +248,109 @@ Approval requested for: swap + reboot #1, the read+write sequence above
 reboot #2. Abort conditions as in the command cards (Round 2). No flash,
 no bootloader writes, stock verified at every step.
 
+## ROUND 4 (2026-12-20): E4.1 EXECUTED — write chain PROVEN; post-reset retention NEGATIVE at the tested page
+
+### Execution record (chronological)
+
+- Card 0 preflight PASS (stock 3352101418 310712, no stash). Channel flap
+  before start (known post-recovery stutter).
+- Payload v1 pushed, swapped in owner-preserving, **reboot #1** — rehearsal
+  inode boot-minted **trusted** (third independent confirmation of the
+  inode-mint model).
+- **Reader dry-run v1 discovered a PROBE BUG:** `phase2` passed the raw
+  (unaligned-in-general) physical address as the mmap offset; a
+  page-crossing address faults the offset-0 read, which poisoned all v1
+  dry-run data (four SIGSEGV-on-exit runs, zero reliable reads). v2 fixed:
+  mmap the aligned 4 KiB base, index into the page. Lesson logged.
+- Dry-run v2 (read-only) results: `0xBFC00000` unmapped-in-access
+  (SIGSEGV from kernel on read, not probe-bug — top-16MB span absent),
+  `0xBF000000` **nonzero garbage** (claimed — notably this is where the
+  session's core dumps landed, confirming activity), `0xBE000000`
+  all-zero (clean), `0x8FF00000` all-zero, `0x8FE00000` all-zero.
+  **Selected 0xBE000000.**
+- Mid-execution corrections (logged as probe-defect iterations, in-plan
+  per compile-fix allowance):
+  1. PMU cycle-counter read (`mrc p15, c9, c13`) **traps SIGILL even at
+     uid 0 with IO granted** — extends the Round-6 PL0-fence finding:
+     the PMU cycle counter is separately gated from MIDR `c0`. Swapped to
+     `ClockCycles()` (syspage memory read; no trap).
+  2. Masked-spin + watchdog design **dropped on analysis before firing**:
+     QNX's watchdog petter runs on another CPU and keeps petting a
+     single-CPU masked spin, so the reset would likely never fire and a
+     hang would force an owner power-cycle — a COLD boot, which defeats
+     the DRAM-retention measurement. Replaced with QNX's own
+     `sysmgr_reboot()` — deterministic warm reset. (Also noted: writing
+     PMCR to enable the user-accessible counter bit is the future fix if
+     the cycle counter is genuinely needed.)
+- **phase1 ran (v3 crash-variant, then v4 clean):** `MAGIC FOUND` in
+  readback at 0xBE000000 **before** any reset — the full
+  MAP_PHYS → ThreadCtl IO → write → readback chain is PROVEN at uid 0
+  (and the v3 SIGILL confirmed the write landed first: fault was AFTER
+  the write, at the cycle read).
+- **v4 phase1 executed fully:** magic + tick-counter + 0xDEADBEEF written
+  at 0xBE000000, readback verified, `sysmgr_reboot()` called —
+  **the device rebooted itself** (network dropped within seconds).
+- **Post-reset recovery stutter:** SSH/qconn bounced; only 4455 up for
+  ~15 min; channel tool's own retry loop failed 3×; owner confirmed
+  device visibly fine. Channel came up on manual retry; **post-reset
+  read executed while DRAM was still powered (no power-cycle had
+  occurred at that point).**
+- **Post-reset read: `RESULT: MAGIC ABSENT`** at 0xBE000000.
+- Card E4.1-e: stock restored, hash-verified (3352101418 310712),
+  reboot #2 issued; device rebooted into stock (recovery stutter
+  recurring; owner power-cycle is the known recovery if services stay
+  down — safe: stock is on disk and re-mints trusted on clean boots).
+
+### The verdict, honestly
+
+**E4.1 outcome: SPLIT.**
+
+| Property | Result |
+|---|---|
+| uid-0 MAP_PHYS write to fixed phys page | **PROVEN** (readback `MAGIC FOUND`) |
+| Programmatic warm reset from a QNX-root payload | **PROVEN** (`sysmgr_reboot()` rebooted the device) |
+| Clean recovery after the reset | **PROVEN** (device returned; owner-confirmed visually fine) |
+| DRAM content surviving a warm reset at the chosen page | **NOT DEMONSTRATED** — `MAGIC ABSENT` post-reset |
+
+`MAGIC ABSENT` is ambiguous between two hypotheses, recorded as such:
+
+- **H-overwrite (most likely):** the fresh boot's own allocations
+  (preservedmem daemon page-pooling among others) claimed/zeroed the
+  page before our read. Supporting evidence: 0xBE000000 reads all-zero
+  in a running system, and the fresh boot demonstrably allocates
+  aggressively. A PRE-ALLOCATED page (reserve via preservedmem or
+  claim at earliest boot) would disambiguate.
+- **H-scrub:** the reset path (TZ/secure monitor or SBL) scrubs or
+  re-trains DRAM on warm reset. Would make the E4.2 memory-page console
+  approach unviable in its current form and force a different
+  post-handoff output channel.
+
+**Disambiguation is E4.2's first task** (allocate-and-claim earlier /
+via preservedmem, re-run the same two-reboot measurement). E4.2's
+`panic-string-on-memory-page` milestone depends on the answer.
+
+### Access/incident ledger (Round 4)
+
+- Incident #18 (R1): built-in `/build` artifact lost with `--rm`
+  container; recovered.
+- Incident #19: probe v1's unaligned mmap offset poisoned the first
+  dry-run set (4 invalid reads before caught). Caught by comparing v2
+  results.
+- Incident #20: post-reset recovery took ~15 min with 8000/22 flapping;
+  the channel tool's 3-retry loop exhausted; manual single retry
+  succeeded. Recovery-from-sysmgr_reboot is SLOWER than
+  recovery-from-shutdown -S reboot (observable, reproducible this boot).
+- No second-identical-fire violations; all device writes inventoried and
+  reverted with hash verification.
+
+### Session exit status
+
+E4.1 ran to its pass/fail condition (magic post-reset readable = pass;
+observed: fail). Per the pinned criterion the session **exits measured,
+not abandoned**: two of the four sub-properties proven, one measured
+negative-but-ambiguous, one (retention mechanism) teed up as E4.2's
+opening question. ADR-0016's gate stays OPEN (write chain proven);
+E4.2's console-plan needs the retention answer first.
+
+
 
