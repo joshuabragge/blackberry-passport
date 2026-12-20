@@ -2,6 +2,12 @@
 
 **Session:** 66 · **Branch:** `sessions/session-66-pl1-abilities-audit` · **Base:** main @ `74bd086` (full #80–#84 stack landed)
 
+**EXIT CRITERION (one line, written before scope grows):** the uid-0
+Q1–Q9 census table is MEASURED — "PL1 allowed or fenced, with the errno
+evidence." Nothing else in this session counts as progress. (Reviewer
+course correction, 2026-12-20: the campaign's exit condition was always
+ADR-0016's gate; scope stops at the measurement.)
+
 ## Goal
 
 Answer ADR-0016's gate question with measurements, not inference: **what can a
@@ -125,19 +131,52 @@ damage was already the important measurement:
 
 No post-boot software route exists to uid-0 exec of new content — this
 STRENGTHENS ADR-0017's closure. The PL1 census cannot ride the whitelisted
-path post-boot. Options for the next session (not this one):
+path post-boot.
 
-- (a) app-uid census via the on-demand launcher path (partial value —
-  Round 6 already measured this context; adds Q7/Q8 correct-form data only);
-- (b) boot-window census: place the census binary at the path, THEN reboot
-  (boot mints its mark) — the census runs at uid 0 immediately post-boot.
-  RISK: the boot-leg refusal may also apply to a fast-exiting binary, and a
-  binary that exits immediately at boot leaves NO sysmond at all for that
-  boot unless it chain-execs stock (the v2 pattern). This is a REAL boot
-  mutation and needs the owner-gate + full backup ritual — it is exactly the
-  class of thing ADR-0017 closed, so it requires an explicit argument that
-  the census (measurement, not persistence) justifies one boot. That
-  argument is for the owner, not the agent.
+**Options as originally framed were both census options; the reviewer's
+course correction (2026-12-20) re-ranked them and one of them is dropped:**
+
+- (a) app-uid census via the on-demand launcher path — **SKIPPED.** It
+  re-measures the context Round 6 already mapped and cannot answer Q1–Q5
+  (IO privilege, MAP_PHYS, interrupt attach, setuid are uid-0 questions;
+  app-uid answers are foregone EPERM). A table that cannot change any
+  decision is not worth device time.
+- (b) **boot-window census — THE PLAN.** Two-reboot protocol:
+
+  1. Swap the census binary into the whitelisted path (stock-preserving
+     per the proven recipe: rename-stash, cp, chown apps:10089, chmod 555,
+     cksum-verify). Verify pathtrust state and stash/backup hashes.
+  2. **Reboot #1.** pathtrust mints the census inode at boot. The launcher
+     also fires it at RUN LEVEL final as app-uid — both contexts from one
+     boot for free (the app-uid console output, if any, is captured via
+     the payload's own report file).
+  3. Root SSH / root channel in, exec the census at the whitelisted path
+     (now boot-minted → legal) → **uid-0 truth table.**
+  4. Restore stock, verify hash, **Reboot #2** → stock sysmond re-minted,
+     device back to pristine.
+
+  **Honest risk statement carried into the census:** if the uid-0 table
+  comes back all-EPERM (Q1–Q4 fenced), ADR-0016's runtime path is dead on
+  this build, and the right moves are: (i) declare it, (ii) revert to the
+  reflash lane for boot-time kernel injection (the lane already proven by
+  R5), or (iii) formalize the L2-atop-QNX fallback as the final
+  deliverable. All three are wins of information; none is a failure — but
+  only if the census actually runs.
+
+  **ADR-0017 amendment** (folded into the same PR, per the no-silent-
+  drift rule): ADR-0017 closed the boot-PERSISTENCE lane to stop the
+  swap-boot campaign; the PL1 census consumes two measurement reboots,
+  stock verified before and after, hashes recorded. That amendment text
+  is in the ADR file.
+
+### Sequencing after the census
+
+Verdict → ADR update in the same PR → if PL1 is viable, the next session
+is the kernel build + load harness (E4), not another recon pass. The
+windermere DTB exists, the toolchain exists, the device is flash-stable.
+The only missing piece between here and a screen that says "Linux" is the
+census answering yes. No further launcher-internals work this campaign
+(Lane B is consumed).
 
 ### Honest detection correction
 
@@ -176,6 +215,10 @@ blocked item, not the app-uid one.
 Per note 66's stopping-condition #4: outcome (c) variant — census NOT
 obtained, blocked by a newly-clarified gate (inode binding), device returned
 to verified-stock state. The session's product is the MODEL CORRECTION +
-corrected campaign map, not census data. Next session decides between
-option (a) (cheap, partial) and option (b) (owner-gated boot-window census).
+corrected campaign map, not census data. **Decision requested from the
+owner:** approve option (b), the two-reboot boot-window census, with the
+ADR-0017 amendment folded into this PR. Fallback (a) is explicitly
+deprioritized: a table that changes nothing. Recommendation: approve (b) —
+whatever the table says, the campaign either builds a kernel or writes the
+verdict.
 
