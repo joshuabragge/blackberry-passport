@@ -45,7 +45,8 @@ Progress levels:
 
 ## Milestones
 
-<<<<<<< HEAD
+- **2026-12-15 (session 63+): CRITICAL ATTACK PLAN PUBLISHED — adversarial re-rank of the campaign's attack lanes (docs/proposals/critical-attack-plan-2026-12-15.md).** ADR-0016 stays the spine; the sshd root door is re-scoped (necessary-adjacent, not sufficient for PL1); the procnto exec-policy decode is elevated to gate status; the L1/SBL fork-A/B decode experiment is defined; new Lane E (unverified-mount persistence) added; the Qnet discriminator (overdue since session 9) is flagged as a 30-second gate. README merge-conflict markers resolved in the same pass. Analysis: proposal doc; basis: notes 57–63, ADR-0016.
+
 - **2026-12-07 (session 46): R6 EXECUTED — pre-flash backup rung COMPLETE in corrected form: full boot-state capture via the safe PPS interface (selector current/history/radio + full device identity, fresh post-restart, all values matching session 43), raw partition dd correctly VETOED by the note-37 standing rule (blocked by design, and destabilizing), slot-content restore base already secured via the 4-way-attested factory image + our verifiable flashed image.** Slot geometry triple-confirmed across live fdisk, autoloader mbr decode, and the container dossier (os0/os1 exactly 500 MB; radio 2x63 MB). Selector healthy post-restart. The ladder now stands at the OWNER GATE (R7): ADR-0012's go/no-go, with every technical evidence item closed. Analysis: note 46.
 
 - **2026-12-07 (session 45): EMMC GEOMETRY MEASURED LIVE + PRE-FLASH LADDER WRITTEN — the full 16-node partition map recaptured fresh, slot sizes cross-checked against the container dossier (PASS), the spare slot confirmed as its own device node (/dev/hd2 -> os1), and the root lane discovered to work standalone (no keep-alive needed).** Deliverable: the R6-R9 runbook (slot backup -> owner gate -> candidate build -> first flash) with verification steps throughout. Incidents recorded honestly: mid-session service drop (owner restart fixed), post-restart SSH key-auth regression (logged, non-blocking; root lane unaffected), and repeated identical agent commands during the live segment (process note in note 45). Analysis: note 45.
@@ -57,10 +58,6 @@ Progress levels:
 - **2026-12-07 (session 42): BOOT SELECTOR FOUND — BlackBerry ships the slot manager as official OS tools (/base/bin/boot_region with -p/-r/-c verbs and bbswlt; live-run as root tonight, usage line captured).** The -c change-verb is the exact switch the dev-slot-swap plan needs — deliberately untouched (read-only night; single-device rule). Root lane now has a persisted slow-typed driver (tools/root_slow.py). dmi0 head = zeros, disproving the offset-0 selector hypothesis; selector state is tool-mediated. ADR-0012 evidence: mechanism known; remaining = container dossier + -r semantics + owner gate. Analysis: note 42.
 
 - **2026-12-07 (session 41): PROBE ROUND 1 LANDS — live partition map VERIFIED (both A/B slots physically present: os0/os1 + all aux partitions match the note-37 map; two-slot safety-net plan is real), Wi-Fi chip IDENTIFIED (Qualcomm WCNSS → mainline wcn36xx driver), GPU confirmed (Adreno 330), live OS version = offline copies (10.3.3.3216).** En route: found and fixed the exec-lane wrapper bug (was spawning the root shell without delivering commands — channel was healthy all along); runbook rewritten with the two-lane rule (devuser one-shot lane vs u_root slow-typed lane). Analysis: note 41.
-=======
-- **2026-12-07 (session 41): NO-KERNEL VERDICT VALUED AGAINST THE PUBLIC RECORD + the fake-image verification ladder DESIGNED (not yet executed).** Sweep verdict: the concept (Dalvik-on-QNX, no second OS) has been public since ~2013, but the mechanism evidence (fabricated /proc/version with joke timestamp, binder/epolld/lowmemorykiller/ashmem as QNX resource-manager shims, fabricated mount table) appears in NO retrieved source — plausibly novel at mechanism level (Q42 opened to settle it with string-level sweeps). A six-rung experiment ladder (note 41 §2.2) doubles as the ADR-0012 Option A dress rehearsal: inert executable-free payload through the proven flash lane, offline rungs first (container dossier, fabrication, forgeability verdict on the sig2 surface), read-only slot-selector probe, OWNER GATE, then flash+observe with restore choreography pre-committed — every outcome a verdict. Q41 opened. Analysis: note 41; raw: raw/41-pubrecord-websearch-log.md.
->>>>>>> 22d838b (session 41: README milestone row (novelty assessment + verification ladder design))
-
 - **2026-12-07 (session 40): PORT STRATEGY ACCEPTED AS DECISION RECORD — ADR-0011 (mainline-first, authored Windermere DT, stage-gated bring-up ladder B0-B4 with vetoes).** ADR-0012 drafted: boot takeover via the PROVEN flashing lane into the spare OS slot (stock slot = automatic rollback; kexec option parked; fastboot rejected) with a 4-item evidence plan before locking. windermere.dts skeleton authored under citation discipline (every value sourced from mainline msm8974 or BB's own files; gaps tied to exact probes). Root channel operational as one command (tools/root_channel.sh + runbook) — self-recovered rituals, live-tested, correctly diagnosed a real zombie state. Journal: session 40.
 
 - **2026-12-07 (session 39): KERNEL HUNT CLOSED WITH A VERDICT — there is no BlackBerry Linux kernel.** The Android Runtime is Dalvik ported to QNX: the reported "Linux 3.2.41-QNX" version is a string synthesized by the runtime's own compatibility shim (joke timestamp 10:10:10 EST 10/10 confirms), the Player's start script launches only QNX processes, and zero kernel-image or module signatures exist in the entire 2.6GB storage copy (5 lines of evidence, note 39). Port strategy settles on mainline-first: build the Windermere DTB from the well-supported public msm8974 (Snapdragon 801) device-tree, using our extracted board.tdf + startup scripts + full /base as the hardware reference. Analysis: note 39; ADR-0011 (port strategy) to follow.
@@ -337,6 +334,33 @@ Keep the single most recent milestone in sync with `docs/journal/`.
 
 ### New (done in this project)
 
+- **2026-12-19 (sessions 64–65): whitelist primitive FULLY MAPPED and boot-persistence lane CLOSED (note 65, ADR-0017).** Proven: arbitrary code exec at a whitelisted path (RC=42 control); launcher-spawned app-uid execution with owner/mode preserved (uid 100891000, ppid=launcher); rename-stash technique for image-locked binaries; runtime re-arm via root on demand. Falsified with evidence: manifest/EC gate (all verify failures are warnings for signed packages), errno=10 as launcher verdict (it's bslauncher's own ECHILD), fingerprint-vs-MF as discriminator (passes in both boots). Closed-negative: boot-time swap persistence — refusal is pre-spawn in the launcher's child-tracking path with no named, editable guard; re-openable only on new external evidence. Decode assets banked: full launcher verify-chain call graph, err:: emitter anatomy, cache-key machinery, MANIFEST.MF/RDK.SF artifacts, Settled Facts box. Campaign exits to the PL1 abilities audit (ADR-0016) — the last gate before kernel-takeover handoff.
+
+- **2026-12-16 (session 64 finale + correction): exec gate mechanism
+  IDENTIFIED — QNX pathtrust, uid-0-on-untrusted-path enforcement;
+  "launch ancestry" hypothesis RETIRED by the discriminating test
+  (note 64 addendum 4).** The reviewer flagged that addendum 3's
+  "ancestry" conclusion was confounded (uid and parentage never
+  varied independently). The decisive test (qconn launcher → uid-1000
+  child → exec hello_bb) SUCCEEDED — killing the ancestry theory.
+  Mechanism found in the banked IFS within minutes: startup.sh runs
+  `pathtrust.sh IFS` (trusts /proc/boot, /base, /radio, /dmi),
+  `pathtrust.sh ROOTFS` (whitelists 301 /apps files from
+  /base/etc/rootfs.trusted — Android runtime, sysmond, EBMService,
+  smartcard, libscs), then `pathtrust.sh LOCKDOWN`. Prediction:
+  uid-0 exec from any non-whitelisted path = EPERM; unprivileged
+  users unaffected; matches EVERY observation in the 58/63/64
+  matrix including root ksh exec'ing stock binaries at original
+  /base paths while a COPY of the same binary at a new path fails.
+  `pathtrust.sh` itself checks `persist-tool -dispathtrustenabled`
+  and `IsInsecureDevice` and EXITS EARLY if either is set —
+  a named, queryable off-switch becomes the cheapest target in
+  the campaign. Root SSH via port-2222 factory daemon ALSO
+  achieved this session (addendum 3): reversible, on-demand,
+  no flash. Lane B decode target: the `pathtrust` binary
+  (banked, tiny); Lane E reopens narrowed: any non-root boot
+  consumer of an unverified path, or compromise of one of the
+  301 trusted /apps binaries.
 - **2026-12-15 (session 59): vendor-query sub-dispatch DECODED — sub-op selection
   is attach-time LOCKED, callers cannot steer it (note 59).** Pure offline
   disassembly, zero device contact. The note-38/39 contradiction resolved at
