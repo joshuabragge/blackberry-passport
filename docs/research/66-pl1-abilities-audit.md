@@ -210,7 +210,68 @@ blocked item, not the app-uid one.
   check ×3 before the pattern was recognized as the Round-7 known behavior);
   recognized, logged, device lane closed.
 
-### Session outcome
+## ROUND 2 (2026-12-20): BOOT-WINDOW CENSUS — approved by owner ("Approved"); command cards
+
+### Command cards — written BEFORE first device touch
+
+Sentinel-echo convention for every root-lane command (the lane returns empty
+on sleep-bearing commands; sentinels confirm execution without sleeps):
+
+**CARD 0 — preflight (read-only):**
+```
+cksum SYSPATH
+ls -la SYSPATH
+ls -la BACKUP (sysmond.stock.bak)
+ls SYSPATH.stash (expect: no such file)
+cat /pps/services/devmon/status | cut -c1-40   (status object alive)
+echo PF_OK
+```
+Abort if: SYSPATH ≠ 3352101418 310712, or stash exists.
+
+**CARD 1 — place census (stock-preserving swap; reuse the script):**
+```
+cp /accounts/1000/shared/downloads/abilities_census /accounts/1000/shared/downloads/ac_xfer
+cat whitelist_swap.sh | ksh -s swap   # NB: must be SCRIPT-STREAMED via cat|ksh -s,
+                                      # NOT executed as a file (file exec = EPERM);
+                                      # and NEVER with a second cp in the same stream
+                                      # (Round-1 desync bug, tagged incident)
+```
+Expected: STASHED 3352101418 310712 → PAYLOAD_AT 3294612454 13699 → cksum SYSPATH = 3294612454 13699.
+Then: chown apps:10089 SYSPATH; chmod 555 SYSPATH; cksum SYSPATH again; echo CARD1_OK.
+
+**CARD 2 — reboot #1 (owner-gated; owner confirms device state after):**
+- Reboot via root lane: `reboot` (QNX reboot command; confirm form from the
+  session ledger — the campaign used "single reboot, channel restored" and
+  "clean stock reboot, owner").
+- Wait: device offline → port 22/8000 back → devuser shell reachable.
+- After boot: verify census ran at boot (its report/log; boot_report path
+  conventions from payload v2), and pathtrust -t SYSPATH = trusted (minted
+  on the census inode).
+
+**CARD 3 — uid-0 census run (the measurement):**
+```
+SYSPATH root > /accounts/1000/shared/downloads/census_out.txt; echo CARD3_RC=$?
+cat census_out.txt
+```
+(If direct exec still EPERM → the boot-mint hypothesis is false → abort to
+CARD 4 restore; verdict: no uid-0 census reachable at all.)
+
+**CARD 4 — restore + reboot #2:**
+```
+cat whitelist_swap.sh | ksh -s restore    # expect: RESTORED 3352101418 310712, SYSMOND_STOCK_VERIFIED
+cksum SYSPATH
+reboot                                    # reboot #2: stock re-minted, pristine device
+```
+After boot: sysmond alive (stock signature), pathtrust -t SYSPATH = trusted,
+cksum stock. Device pristine.
+
+**ABORT CONDITIONS (any → stop, restore, report):**
+- SYSPATH cksum ≠ expected after any step.
+- Boot #1 lands but census never ran AND exec EPERM (both contexts lost).
+- Device not reachable 10 min after a reboot.
+- Any step produces unexpected sentinel output twice (loop rule).
+
+### Session outcome (Round 1)
 
 Per note 66's stopping-condition #4: outcome (c) variant — census NOT
 obtained, blocked by a newly-clarified gate (inode binding), device returned
