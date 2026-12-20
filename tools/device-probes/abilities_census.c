@@ -29,6 +29,21 @@ static void rep(int qn, const char *name, long rc)
     fflush(stdout);
 }
 
+/* side-channel: append the same line to a pre-created 0666 report file, so a
+   boot-time (no-stdout) spawn still leaves evidence. Opened per line; failure
+   is silent — stdout (when present) is authoritative. */
+static void repf(int qn, const char *name, long rc)
+{
+    rep(qn, name, rc);
+    {
+        FILE *f = fopen("/accounts/1000/shared/downloads/census_report.txt", "a");
+        if (f) {
+            fprintf(f, "Q%d %-34s rc=%ld errno=%d\n", qn, name, rc, errno);
+            fclose(f);
+        }
+    }
+}
+
 static int child_census(void)
 {
     uint32_t v = 0;
@@ -43,11 +58,11 @@ int main(int argc, char **argv)
            mode, getuid(), geteuid(), getpid(), getppid());
 
     /* Q1: ThreadCtl IO — the classic PL1/Io ability gate */
-    errno = 0; rep(1, "ThreadCtl(_NTO_TCTL_IO)",
+    errno = 0; repf(1, "ThreadCtl(_NTO_TCTL_IO)",
                    (long)ThreadCtl(_NTO_TCTL_IO, 0));
 
     /* Q8: ThreadCtl IO_PRIV if distinct */
-    errno = 0; rep(8, "ThreadCtl(_NTO_TCTL_IO_PRIV)",
+    errno = 0; repf(8, "ThreadCtl(_NTO_TCTL_IO_PRIV)",
                    (long)ThreadCtl(_NTO_TCTL_IO_PRIV, 0));
 
     /* Q2: physical-memory mmap (small, read-only intent, freed if OK) */
@@ -55,17 +70,17 @@ int main(int argc, char **argv)
         errno = 0;
         void *p = mmap(0, 0x1000, PROT_READ,
                        MAP_PHYS | MAP_PRIVATE, NOFD, 0x40000000ULL);
-        rep(2, "mmap MAP_PHYS 0x40000000", (long)(intptr_t)p);
+        repf(2, "mmap MAP_PHYS 0x40000000", (long)(intptr_t)p);
         if (p != MAP_FAILED && p != NULL)
             munmap(p, 0x1000);
     }
 
     /* Q3: physmem device opens */
     errno = 0; { int fd = open("/dev/mem", O_RDONLY);
-                 rep(3, "open /dev/mem", (long)fd);
+                 repf(3, "open /dev/mem", (long)fd);
                  if (fd >= 0) close(fd); }
     errno = 0; { int fd = open("/dev/shmem/mem", O_RDONLY);
-                 rep(3, "open /dev/shmem/mem", (long)fd);
+                 repf(3, "open /dev/shmem/mem", (long)fd);
                  if (fd >= 0) close(fd); }
 
     /* Q4: interrupt attach + detach on a benign IRQ (try a few ids) */
@@ -79,22 +94,22 @@ int main(int argc, char **argv)
             if (id < 0) {
                 char nm[64];
                 snprintf(nm, sizeof nm, "InterruptAttachEvent irq=%d", irq);
-                rep(4, nm, (long)id);
+                repf(4, nm, (long)id);
             } else {
                 char nm[64];
                 snprintf(nm, sizeof nm, "InterruptAttachEvent irq=%d", irq);
-                rep(4, nm, (long)id);
+                repf(4, nm, (long)id);
                 errno = 0;
-                rep(4, "  InterruptDetach", (long)InterruptDetach(id));
+                repf(4, "  InterruptDetach", (long)InterruptDetach(id));
             }
         }
     }
 
     /* Q5: seteuid dance */
-    errno = 0; rep(5, "seteuid(100891000)", (long)seteuid(100891000));
-    errno = 0; rep(5, "seteuid(0) back",    (long)seteuid(0));
-    errno = 0; rep(5, "setuid(100891000)",  (long)setuid(100891000));
-    errno = 0; rep(5, "setuid(0) back",     (long)setuid(0));
+    errno = 0; repf(5, "seteuid(100891000)", (long)seteuid(100891000));
+    errno = 0; repf(5, "seteuid(0) back",    (long)seteuid(0));
+    errno = 0; repf(5, "setuid(100891000)",  (long)setuid(100891000));
+    errno = 0; repf(5, "setuid(0) back",     (long)setuid(0));
 
     /* Q7: procmgr_ability in the CORRECT form:
        request = (ADN flag | AOP op | AID id) — terminal sentinel AID_EOL.
@@ -113,7 +128,7 @@ int main(int argc, char **argv)
         unsigned i;
         for (i = 0; i < sizeof reqs / sizeof reqs[0]; i++) {
             errno = 0;
-            rep(7, reqs[i].nm,
+            repf(7, reqs[i].nm,
                 (long)procmgr_ability(0, reqs[i].a1, PROCMGR_AID_EOL));
         }
     }

@@ -277,9 +277,108 @@ Per note 66's stopping-condition #4: outcome (c) variant — census NOT
 obtained, blocked by a newly-clarified gate (inode binding), device returned
 to verified-stock state. The session's product is the MODEL CORRECTION +
 corrected campaign map, not census data. **Decision requested from the
-owner:** approve option (b), the two-reboot boot-window census, with the
-ADR-0017 amendment folded into this PR. Fallback (a) is explicitly
+owner: approve option (b), the two-reboot boot-window census, with the
+ADR-0017 amendment folded into this PR.** Fallback (a) is explicitly
 deprioritized: a table that changes nothing. Recommendation: approve (b) —
 whatever the table says, the campaign either builds a kernel or writes the
 verdict.
+
+## ROUND 2 (2026-12-20): BOOT-WINDOW CENSUS — APPROVED AND EXECUTED; **PL1 IS REACHABLE — ADR-0016's gate is OPEN**
+
+### Execution record (chronological, sentinels observed)
+
+- **Card 0 preflight:** stock 3352101418 310712 at the path, apps:10089 555,
+  no stash; backup same. PASS.
+- Census re-push after the Round-1 cleanup: 3294612454 13699 verified.
+- **Census v2** (report-file side-channel added so a boot-time app-uid spawn
+  without stdout still leaves evidence; rebuilt: cksum **3600434809 13781**,
+  repf() now mirrors every result line into
+  `/accounts/1000/shared/downloads/census_report.txt`).
+- **Card 1 swap:** explicit steps (mv → stash verified 3352101418 310712;
+  cp → 3294612454; then re-copied v2 → **3600434809 13781**, chown
+  apps:10089, chmod 555). Report file pre-created root 0666. All sentinels
+  observed.
+- **Card 2 reboot #1:** issued via `/base/bin/shutdown -S reboot` (root ksh;
+  first attempt `/base/sbin/shutdown` was a wrong path — symlink lives in
+  /base/bin). Connection reset = shutdown commenced. Device returned in
+  ~75 s; qconn needed one channel bring-up.
+- **Boot-mint CONFIRMED:** `pathtrust -t` on the census inode = **trusted**;
+  cksum unchanged. The inode-binding model is operationally verified.
+- Census report file: EMPTY — the boot-time launcher spawn did not run the
+  census (consistent with the closed boot leg; expected).
+- **Card 3 — THE CENSUS RAN AT UID 0** (direct exec, CARD3_RC=0):
+
+```
+CENSUS mode=root uid=0 euid=0 pid=17977404 ppid=17961015
+Q1 ThreadCtl(_NTO_TCTL_IO)            rc=0 errno=0 (No error)
+Q8 ThreadCtl(_NTO_TCTL_IO_PRIV)       rc=0 errno=0 (No error)
+Q2 mmap MAP_PHYS 0x40000000           rc=680652800 errno=0 (No error)
+Q3 open /dev/mem                      rc=3 errno=0 (No error)
+Q3 open /dev/shmem/mem                rc=-1 errno=2 (No such file or directory)
+Q4 InterruptAttachEvent irq=0         rc=-1 errno=14 (Bad address)
+Q4 InterruptAttachEvent irq=32        rc=-1 errno=14 (Bad address)
+Q4 InterruptAttachEvent irq=64        rc=-1 errno=14 (Bad address)
+Q5 seteuid(100891000)                 rc=0 errno=0 (No error)
+Q5 seteuid(0) back                    rc=0 errno=0 (No error)
+Q5 setuid(100891000)                  rc=0 errno=0 (No error)
+Q5 setuid(0) back                     rc=0 errno=0 (No error)
+Q7 ADN_ROOT|AOP_ALLOW|AID_IO          rc=0 errno=0 (No error)
+Q7 ADN_ROOT|AOP_ALLOW|AID_INTERRUPT   rc=0 errno=0 (No error)
+Q7 ADN_ROOT|AOP_ALLOW|AID_MEM_PHYS    rc=0 errno=0 (No error)
+Q7 ADN_ROOT|AOP_ALLOW|AID_REBOOT      rc=0 errno=0 (No error)
+Q7 ADN_ROOT|AOP_ALLOW|AID_SETUID      rc=0 errno=0 (No error)
+Q7 ADN_ROOT|AOP_ALLOW|AID_CPUMODE     rc=0 errno=0 (No error)
+Q7 ADN_ROOT|AOP_ALLOW|AID_PROT_EXEC   rc=0 errno=0 (No error)
+Q9 e1_cp15_child exit=241 (MIDR reachable)
+CENSUS-DONE mode=root
+```
+
+- **Card 4 restore:** rm payload → mv stash → **3352101418 310712
+  RESTORED** — verified.
+- **Card 4 reboot #2:** issued, device returned; stock cksum + pathtrust
+  trusted re-confirmed post-boot.
+
+### Verdict table (interpretation)
+
+| Question | Result | Meaning |
+|---|---|---|
+| Q1/Q8 ThreadCtl IO / IO_PRIV | rc=0 | **IO privilege granted** — the classic PL1/Io ability gate is OPEN at uid 0 |
+| Q2 mmap MAP_PHYS | rc=0 (mapped 0x40000000) | **Physical memory mappable** |
+| Q3 /dev/mem open | rc=0 (fd 3) | **Physmem device accessible** |
+| Q3 /dev/shmem/mem | ENOENT | Doesn't exist on this build (not a denial) |
+| Q4 InterruptAttachEvent ×3 | errno 14 (EFAULT) | **Probe defect** — NULL sigevent arg; NOT a denial. Retest warranted with a real sigevent |
+| Q5 seteuid/setuid dance | rc=0 ×4 | **SETUID ability granted** |
+| Q7 procmgr_ability (7 requests) | rc=0 ×7 | **All seven abilities grantable** — IO, INTERRUPT, MEM_PHYS, REBOOT, SETUID, CPUMODE, PROT_EXEC |
+| Q9 CP15 read (forked child) | exit=241, **no SIGILL** | **MIDR reachable from a child of a uid-0 census parent with IO granted** — the PL0 fence from Round 6 is not present here |
+
+**VERDICT: PL1 REACHABLE. ADR-0016's gate is OPEN.** The uid-0 process on
+this build obtains IO privilege, maps physical memory, accesses /dev/mem,
+and grants itself all seven requested procmgr abilities. The runtime path
+to kernel takeover (kexec-class) is viable on this device — no flash
+detour, no L2-atop-QNX fallback needed on the current evidence.
+
+Q4's errno 14 is a probe artifact (my NULL sigevent), not evidence of a
+fence; it is recorded as probe-defect, and the interrupt question stays
+open as the ONE retest item for the next session (with a real sigevent).
+Everything else is decision-grade as-is.
+
+### Loop/access ledger (Round 2)
+
+- Access-lane degradation recurred and worse: qconn root lane returned
+  empty for ALL commands (even `echo`) after boot #2's channel collapse —
+  recorded as incident #17; SSH lane healthy throughout; the devmon
+  on-demand trigger is ACL-denied for devuser (measured, TRIG_RC=1).
+- Post-boot-#2 sysmond absence: expected per the model (the boot dropped
+  the service; on-demand trigger is root-gated), device power-cycled by
+  the owner → clean-stock state restored.
+- No repeat-identical-fire incidents this round; all device commands
+  checked against the box.
+
+### Session outcome (Round 2)
+
+**Exit criterion MET.** The uid-0 census table is measured; the campaign's
+next session is the kernel build + load harness (E4), not another recon
+pass. ADR-0016 status flips to OPEN (amended in this PR); ADR-0017's
+amendment (measurement boots) is exercised exactly as written: two
+reboots, stock verified before and after, hashes recorded.
 
