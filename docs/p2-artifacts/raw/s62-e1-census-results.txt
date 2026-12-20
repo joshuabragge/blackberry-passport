@@ -1,0 +1,6 @@
+s62-E1 raw results
+e1_census (PL1 reads attempted from PL0): RC=132 SIGILL
+e1_pl0 (PL0-legal subset only): RC=132 SIGILL
+one-register isolation: interrupted by stale-push RC=126 artifacts; refreshed e1_pl0 still SIGILL
+e1_hello control (no asm): RC=42
+interpretation: QNX traps CP15 system-register reads from user processes — hardened fence at PL0; definitive census requires PL1 (root-exec gate, note-58 open item)
