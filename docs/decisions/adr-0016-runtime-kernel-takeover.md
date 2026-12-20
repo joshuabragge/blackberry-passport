@@ -1,6 +1,8 @@
 # ADR-0016: un-park the runtime kernel-takeover lane (kexec-class) as a parallel campaign
 
-Status: ACCEPTED (owner-approved re-ranking, 2026-12-15)
+Status: ACCEPTED (owner-approved re-ranking, 2026-12-15); **gate question
+ANSWERED 2026-12-20 (session 66, note 66 Round 2): PL1 REACHABLE — the
+gate is OPEN. See the addendum at the end of this file.**
 Context: notes 60/57/44; ADR-0011 (port strategy), ADR-0012
 (slot boot takeover — deferred); the campaign's three-lane
 portfolio per the owner's step-back review.
@@ -80,3 +82,39 @@ E4. Loader prototype: load zImage+dtb into RAM from QNX,
   blocker 3; power-off loses state until lanes 1/2 answer).
 - Neutral: WP research continues in background; required only
   when/if boot-time lanes win.
+
+## ADDENDUM (2026-12-20, session 66) — the PL1 gate is ANSWERED: OPEN
+
+The abilities audit (note 66, Round 2) executed the boot-window
+census per ADR-0017's measurement-boot amendment (two reboots,
+stock verified before and after). The uid-0 truth table:
+
+| Probe | Result |
+|---|---|
+| ThreadCtl(_NTO_TCTL_IO) / _IO_PRIV | rc=0 — **IO privilege granted** |
+| mmap MAP_PHYS (0x40000000) | rc=0 — **physical memory mappable** |
+| open /dev/mem | rc=0 (fd 3) — **accessible** |
+| /dev/shmem/mem | ENOENT (doesn't exist on this build) |
+| InterruptAttachEvent ×3 | errno 14 (EFAULT) — **probe defect** (NULL sigevent), NOT a fence; retest queued |
+| seteuid/setuid dance | rc=0 ×4 — **SETUID ability granted** |
+| procmgr_ability (7 requests: IO, INTERRUPT, MEM_PHYS, REBOOT, SETUID, CPUMODE, PROT_EXEC) | rc=0 ×7 — **all grantable** |
+| CP15 MIDR read (forked child) | exit=241, **no SIGILL** — reachable |
+
+**Verdict: PL1 REACHABLE.** The Round-6/E1 fence (CP15 SIGILL)
+does not apply to a uid-0 census parent with IO granted. The
+known blockers above stand as enumerated — none is answered by
+this census, but the PREREQUISITE (privileged operations from a
+QNX-root process) is measured, not inferred. The lane proceeds
+to E4 (loader prototype) with the windermere DTB (built) and the
+lineage kernel tree (banked) already in hand.
+
+Honest caveats carried forward:
+- The census ran as the whitelist-exec'd census binary, not
+  inside a launcher-spawned context; the app-uid contrast is
+  Round 6's data. The E4 loader will run in the SAME context
+  the census measured (boot-window root), so the contrast is
+  not a blocker.
+- Q4's interrupt result is unresolved-by-defect; if the loader
+  needs interrupts before handoff, the retest runs first.
+- Persistence (blocker 3) remains the structural gap for
+  runtime Linux; unchanged by this result.

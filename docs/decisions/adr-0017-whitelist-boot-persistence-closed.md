@@ -81,3 +81,26 @@ CLOSE the boot-persistence-via-whitelist-swap lane.
 - Loop incidents #1–#14 logged; the lane was closed in part because
   incident density signalled diminishing returns — the cap decision
   was made BEFORE the final decode pass, per the new rule.
+
+## Amendment (2026-12-20, session 66) — measurement boots exempted
+
+ADR-0017 closed the whitelist boot-PERSISTENCE lane to stop the
+swap-boot campaign (no v5 payloads, no further discriminators on
+the persistence question). Session 66's review established that the
+PL1 census — the ADR-0016 gate, the campaign's actual exit
+condition — cannot run post-boot (marks are inode-bound, minted at
+boot only) and therefore requires a **boot-window measurement**:
+
+> Two measurement reboots are authorised for the PL1 census
+> (session 66, owner-gated): swap census in → reboot #1 (boot
+> mints the census inode; launcher fires it as app-uid too) → root
+> exec → uid-0 truth table → restore stock, hash-verify → reboot
+> #2 → stock re-minted. Stock verified before and after; hashes
+> recorded in note 66.
+
+This is a MEASUREMENT exemption, not a persistence one: the lane
+stays closed — no swap boot whose purpose is persistence, no v5
+payload, no discriminator hunt. A census boot decides whether
+ADR-0016 lives or dies and is the cheapest decisive experiment
+available. Anything beyond it requires a new ADR.
+
