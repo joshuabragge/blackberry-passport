@@ -209,3 +209,43 @@ E4.1-a (read-only dry-run) runs WITHOUT a gate; E4.1-b/c/e (swap + two
 reboots) are **owner-gated** — the request goes to the owner once the
 candidate page is evidenced and the reader dry-run passes.
 
+## ROUND 3 (2026-12-20): device evidence + PROTOCOL REFINEMENT (one swap cycle serves all three probes)
+
+### Device evidence gathered (read-only)
+
+- `pidin info`: **FreeMem 1844MB/3072MB** — 3 GB RAM, QNX 8.0.0 ARM,
+  SMP (procnto-smp-instr).
+- No syspage/asinfo readable from the ksh context; `showmem` not present.
+- **QNX 8.0 has a `preservedmem` daemon** (`/proc/boot/preservedmem`,
+  usage: `preservedmem -n name -U uid:gid -p path -m mode`) — the platform
+  natively supports RAM content preservation across reset. Directly
+  relevant: a warm-reset DRAM-retention mechanism exists on this build.
+
+### Protocol refinement (fewer device mutations, same measurements)
+
+The dry-run reader needs the SAME context as the writer (uid 0 via
+boot-mint) — so separate swap cycles buy nothing. Consolidated plan:
+
+1. Swap `jump_rehearsal` (782392527, 9,077 B) in. ONE reboot (mints trust
+   on the rehearsal inode).
+2. In the minted window:
+   a. Reader dry-run over 3–4 candidate pages (e.g. 0xBFC00000,
+      0xBF000000, 0xBE000000, plus one mid-range control) — record which
+      read all-zeros. READ-ONLY.
+   b. Write phase (`phase1 <page>`) against the cleanest candidate:
+      magic + counter + spinner, `cpsid if`, watchdog fires.
+3. Post-reset (the SAME inode is still at the path; the fresh boot
+   re-mints it trusted): reader again → `RESULT: MAGIC FOUND` = E4.1 PASS.
+4. Restore stock + hash-verify + reboot #2. Device pristine.
+
+Total reboots: 2 (same as census). Total swaps: 2 (writer/reader are the
+same file — one swap in, one restore).
+
+### Gate request (owner)
+
+Approval requested for: swap + reboot #1, the read+write sequence above
+(one spin-induced watchdog reset), post-reset verification, restore +
+reboot #2. Abort conditions as in the command cards (Round 2). No flash,
+no bootloader writes, stock verified at every step.
+
+
